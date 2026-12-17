@@ -1,0 +1,1439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Plan a Kenya tour and contact your guide Sophie directly.">
+<title>Safari with Sophie</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+body{margin:0}
+img{max-width:100%}
+/* layout: scene hero, filterable tour grid, gallery, planner beside live message, contact band */
+:root{--bg:#f4f6f8;--card:#fff;--fg:#17203a;--muted:#545d75;--line:#d9dee8;--red:#b81f34;--sun:#ffb81c;--night:#17203a;--on-night:#f4f6f8;
+--ease:cubic-bezier(0.16,1,0.3,1);
+--display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Figtree",system-ui,sans-serif}
+@media (prefers-color-scheme:dark) and (min-width:769px){:root:not([data-theme="light"]){--bg:#0e1426;--card:#19213a;--fg:#eef1f7;--muted:#aab2c8;--line:#303a58;--red:#e0485c;--night:#080c19;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1426;--card:#19213a;--fg:#eef1f7;--muted:#aab2c8;--line:#303a58;--red:#e0485c;--night:#080c19;color-scheme:dark}
+@media (max-width:768px){:root{--bg:#f4f6f8;--card:#fff;--fg:#17203a;--muted:#545d75;--line:#d9dee8;--red:#b81f34;--sun:#ffb81c;--night:#17203a;--on-night:#f4f6f8;color-scheme:light}}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.6 var(--body);overflow-x:hidden}
+*{box-sizing:border-box}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800}
+h3{font-size:1.3rem;font-weight:600}
+nav{position:relative;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px}
+.brand{font:800 1.25rem var(--display);letter-spacing:-.01em;text-decoration:none;color:var(--fg);min-width:0}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-socials{display:flex;align-items:center;gap:6px}
+.nav-social{width:36px;height:36px;border-radius:999px;border:1.5px solid transparent;background:var(--card);color:#fff;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 3px 10px rgba(23,32,58,.12);transition:transform .18s var(--ease),box-shadow .18s var(--ease),filter .18s var(--ease)}
+.nav-social:hover,.nav-social:focus-visible{transform:translateY(-2px) scale(1.04);box-shadow:0 6px 16px rgba(23,32,58,.2);filter:brightness(1.07)}
+.nav-social svg{width:17px;height:17px}
+.brand-facebook{background:#1877f2;border-color:#1877f2;color:#fff}
+.brand-instagram{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%);border-color:transparent;color:#fff}
+.brand-x{background:#0f1419;border-color:rgba(255,255,255,.22);color:#fff}
+.brand-youtube{background:#ff0000;border-color:#ff0000;color:#fff}
+.brand-tiktok{background:#010101;border-color:#25f4ee;color:#fff}
+.brand-tripadvisor{background:#00af87;border-color:#00af87;color:#fff}
+.brand-website{background:#0f6f86;border-color:#0f6f86;color:#fff}
+.nav-menu-wrap{position:relative}
+.nav-dots-btn{width:40px;height:40px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:transform .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease),background-color .18s var(--ease)}
+.nav-dots-btn:hover,.nav-dots-btn:focus-visible,.nav-dots-btn[aria-expanded="true"]{border-color:var(--red);color:var(--red);background:color-mix(in srgb,var(--red) 8%,var(--card))}
+.nav-dots-btn svg{width:20px;height:20px;display:block}
+.nav-dropdown{position:absolute;right:0;top:calc(100% + 8px);min-width:210px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 16px 36px rgba(23,32,58,.16);display:grid;gap:2px;z-index:45;animation:riseIn .18s var(--ease)}
+.nav-dropdown a{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:10px;color:var(--fg);text-decoration:none;font-weight:600;font-size:.96rem;transition:background-color .15s var(--ease),color .15s var(--ease)}
+.nav-dropdown a:hover,.nav-dropdown a:focus-visible{background:color-mix(in srgb,var(--red) 9%,var(--bg));color:var(--red)}
+.nav-dropdown a.admin-link{margin-top:4px;padding-top:11px;border-top:1px solid var(--line);border-radius:0 0 10px 10px;color:var(--muted);font-size:.93rem}
+.nav-dropdown a.admin-link:hover,.nav-dropdown a.admin-link:focus-visible{color:var(--red)}
+.hero{position:relative;overflow:hidden}
+#scene{display:block;width:100%;height:clamp(135px,16vw,200px);animation:sceneIn .8s var(--ease) both}
+.canopy{transform-box:fill-box;transform-origin:center bottom;animation:breeze 7s ease-in-out infinite}
+.canopy-2{animation-delay:-3.2s;animation-duration:8.5s}
+.sun-glow{transform-box:fill-box;transform-origin:center;animation:sunPulse 5.5s ease-in-out infinite}
+.birds{animation:soar 22s linear infinite}
+.giraffe-head{transform-box:fill-box;transform-origin:20% 90%;animation:giraffeNod 8s ease-in-out infinite}
+.intro{display:grid;gap:28px;padding-block:32px 12px;align-items:center}
+@media (min-width:820px){.intro{grid-template-columns:minmax(0,1.12fr) minmax(300px,.88fr);gap:36px}}
+.intro-copy{display:grid;gap:18px;align-content:center}
+.intro h1{font-size:clamp(2.6rem,7vw,4.7rem);font-weight:800;letter-spacing:-.02em}
+.intro h1 .word-mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+.intro h1 .word{display:inline-block;animation:wordRise .72s var(--ease) both;animation-delay:calc(var(--w,0) * 55ms)}
+.intro h1 .word-lead{position:relative;color:var(--red)}
+.intro h1 .word-lead::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.08em;border-radius:99px;background:linear-gradient(90deg,var(--red),var(--sun));transform-origin:left;animation:lineDraw .65s var(--ease) .35s both}
+.intro p{max-width:56ch;color:var(--muted);margin:0;font-size:1.1rem;animation:riseIn .65s var(--ease) .28s both}
+.intro .row{animation:riseIn .65s var(--ease) .36s both}
+.africa-side{display:flex;justify-content:center;align-items:center;animation:riseIn .75s var(--ease) .24s both}
+.africa-map{width:100%;max-width:410px;height:auto;display:block;filter:drop-shadow(0 18px 34px rgba(23,32,58,.14));transition:transform .4s var(--ease)}
+.africa-map:hover{transform:translateY(-4px) scale(1.015)}
+.kenya-pulse{transform-box:fill-box;transform-origin:center;animation:beacon 2.8s ease-out infinite}
+@keyframes beacon{0%{transform:scale(.85);opacity:.9}75%,100%{transform:scale(2.1);opacity:0}}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:700 1rem var(--body);border:2px solid transparent;border-radius:999px;padding:11px 22px;cursor:pointer;text-decoration:none;display:inline-block;background:var(--red);color:#fff;white-space:nowrap;transition:transform .18s var(--ease),background-color .18s var(--ease),border-color .18s var(--ease),box-shadow .18s var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(184,31,52,.22)}
+.btn:active{transform:translateY(0) scale(.98);box-shadow:none}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--fg);box-shadow:0 6px 16px rgba(23,32,58,.08)}
+.sky{position:absolute;left:0;right:0;top:12px;display:flex;justify-content:center;animation:fadeDown .6s var(--ease) .15s both}
+.sky label{background:var(--night);color:var(--on-night);border-radius:999px;padding:6px 16px;display:flex;gap:10px;align-items:center;font-size:.85rem;box-shadow:0 6px 18px rgba(8,12,25,.25);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.sky label:hover,.sky label:focus-within{transform:translateY(-1px);box-shadow:0 10px 24px rgba(8,12,25,.35)}
+input[type=range]{accent-color:var(--sun);cursor:pointer}
+.check{height:18px;background:repeating-linear-gradient(90deg,transparent 0 18px,rgba(23,32,58,.75) 18px 24px,transparent 24px 30px,rgba(255,184,28,.9) 30px 33px,transparent 33px 48px),#b81f34}
+section{padding-block:56px}
+.section-sub{color:var(--muted);margin:10px 0 0;max-width:60ch}
+.tour-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0 14px}
+.search-box{position:relative;flex:1 1 280px;display:flex;align-items:center;min-width:0}
+.search-icon{position:absolute;left:14px;width:18px;height:18px;color:var(--muted);pointer-events:none}
+input[type=search]{font:400 1rem var(--body);color:var(--fg);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:10px 72px 10px 42px;width:100%;min-width:0;min-height:44px;transition:border-color .18s var(--ease),box-shadow .18s var(--ease)}
+input[type=search]::-webkit-search-cancel-button{display:none}
+input[type=search]:hover{border-color:color-mix(in srgb,var(--fg) 40%,var(--line))}
+input[type=search]:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--sun) 45%,transparent)}
+.search-clear{position:absolute;right:8px;border:0;background:transparent;color:var(--muted);font:600 .85rem var(--body);padding:6px 10px;border-radius:999px;cursor:pointer;transition:color .16s var(--ease),background-color .16s var(--ease)}
+.search-clear:hover{color:var(--fg);background:color-mix(in srgb,var(--line) 45%,transparent)}
+.tour-count{font-size:.9rem;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chips{margin:0 0 24px}
+.chip{font:500 .95rem var(--body);border:1.5px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:7px 16px;min-height:40px;cursor:pointer;transition:background-color .18s var(--ease),color .18s var(--ease),border-color .18s var(--ease),transform .15s var(--ease)}
+.chip:hover{transform:translateY(-1px);border-color:var(--fg)}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.tour-empty{margin-top:18px;padding:24px;border:1px dashed var(--line);border-radius:14px;background:var(--card);display:grid;gap:12px;justify-items:start;animation:riseIn .28s var(--ease)}
+.tour-empty p{margin:0;color:var(--muted);max-width:56ch}
+.tour-request-bar{margin-top:20px;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;animation:riseIn .25s var(--ease)}
+.tour-request-bar span{color:var(--muted);font-size:.95rem}
+.btn.sm-btn{padding:8px 16px;font-size:.9rem}
+.tour{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .24s var(--ease),box-shadow .24s var(--ease),border-color .24s var(--ease);animation:cardIn .42s var(--ease) both;animation-delay:calc(var(--i,0) * 55ms)}
+.tour:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--red) 35%,var(--line));box-shadow:0 14px 28px rgba(23,32,58,.1)}
+.tour svg{display:block;width:100%;height:120px}
+.tour svg circle,.tour svg path{transition:transform .45s var(--ease);transform-box:fill-box;transform-origin:center}
+.tour:hover svg circle{transform:translateY(-3px) scale(1.08)}
+.tour:hover svg path{transform:translateY(2px) scale(1.02)}
+.tour div{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tour p{margin:0;color:var(--muted)}
+.tour small{font-weight:700;color:var(--red)}
+.tour button{margin-top:auto;align-self:flex-start}
+.gallery-grid{margin-top:24px;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.gal-card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .24s var(--ease),box-shadow .24s var(--ease),border-color .24s var(--ease);animation:cardIn .45s var(--ease) both;animation-delay:calc(var(--i,0) * 60ms)}
+.gal-card:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--red) 35%,var(--line));box-shadow:0 14px 28px rgba(23,32,58,.1)}
+.gal-media{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,#3b3a78,#b81f34);overflow:hidden;cursor:pointer;border:0;padding:0;width:100%;display:block;text-align:left}
+.gal-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s var(--ease)}
+.gal-card:hover .gal-media img{transform:scale(1.05)}
+.gal-fallback{position:absolute;inset:0;display:grid;place-items:center;color:#fff;padding:16px;text-align:center;font-weight:700}
+.gal-body{padding:16px;display:grid;gap:6px}
+.gal-meta{font-size:.86rem;font-weight:700;color:var(--red)}
+.gal-body p{margin:0;color:var(--muted);font-size:.95rem}
+.gal-empty{margin-top:20px;padding:24px;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
+.adverts-band{padding-block:34px 12px}
+.adverts-grid{margin-top:16px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.advert-card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--ad-accent,var(--red));border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .24s var(--ease),box-shadow .24s var(--ease);animation:cardIn .42s var(--ease) both;animation-delay:calc(var(--i,0) * 55ms)}
+.advert-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(23,32,58,.1)}
+.advert-media{aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,#17203a,#b81f34)}
+.advert-media img{width:100%;height:100%;object-fit:cover;display:block}
+.advert-body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.advert-meta{font-size:.84rem;font-weight:700;color:var(--ad-accent,var(--red))}
+.advert-offer{font-size:.95rem;font-weight:700;color:var(--fg)}
+.advert-body p{margin:0;color:var(--muted)}
+.advert-actions{margin-top:auto;padding-top:6px}
+.trends-grid{margin-top:20px;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.trend-card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .24s var(--ease),box-shadow .24s var(--ease),border-color .24s var(--ease);animation:cardIn .42s var(--ease) both;animation-delay:calc(var(--i,0) * 55ms)}
+.trend-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--red) 35%,var(--line));box-shadow:0 14px 28px rgba(23,32,58,.1)}
+.trend-media{aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,#3b3a78,#b81f34)}
+.trend-media img{width:100%;height:100%;object-fit:cover;display:block}
+.trend-body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.trend-meta{font-size:.84rem;font-weight:700;color:var(--red)}
+.trend-body p{margin:0;color:var(--muted);font-size:.96rem}
+.trend-more summary{cursor:pointer;font-size:.9rem;font-weight:700;color:var(--fg);user-select:none}
+.trend-more summary:hover{color:var(--red)}
+.trend-full{margin-top:8px;white-space:pre-wrap;color:var(--muted);font-size:.94rem;line-height:1.6}
+.trend-actions{margin-top:auto;padding-top:6px}
+.lightbox{position:fixed;inset:0;background:rgba(8,12,25,.88);display:grid;place-items:center;padding:20px;z-index:50;animation:fadeIn .2s var(--ease)}
+.lightbox-inner{background:var(--card);color:var(--fg);border-radius:16px;max-width:860px;width:100%;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 64px rgba(0,0,0,.45);animation:riseIn .28s var(--ease)}
+.lightbox-inner img{width:100%;max-height:70vh;object-fit:contain;background:#080c19;display:block}
+.lightbox-foot{padding:16px 20px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.lightbox-foot p{margin:4px 0 0;color:var(--muted)}
+.plan{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-top:24px;align-items:start}
+form{display:grid;gap:16px;min-width:0}
+label.f{display:grid;gap:4px;font-weight:700}
+input[type=text],input[type=date],select,textarea{font:400 1rem var(--body);color:var(--fg);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-width:0;transition:border-color .18s var(--ease),box-shadow .18s var(--ease),background-color .18s var(--ease)}
+input[type=text]:hover,input[type=date]:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--fg) 40%,var(--line))}
+input[type=text]:focus,input[type=date]:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--sun) 45%,transparent)}
+.booking-card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0;box-shadow:0 12px 30px rgba(23,32,58,.07);transition:border-color .24s var(--ease),box-shadow .24s var(--ease),transform .24s var(--ease)}
+.booking-card:focus-within{border-color:color-mix(in srgb,var(--red) 40%,var(--line));box-shadow:0 16px 34px rgba(23,32,58,.11)}
+.booking-card.flash,.flash-field{animation:pulseHighlight .65s var(--ease)}
+.booking-head{background:var(--night);color:var(--on-night);padding:18px 20px;display:grid;gap:4px}
+.booking-kicker{font-size:.82rem;font-weight:700;color:var(--sun);letter-spacing:.02em}
+.booking-head h3{font-size:1.35rem;color:var(--on-night)}
+.booking-head-sub{margin:0;color:#c4cbe0;font-size:.92rem}
+.booking-body{padding:18px 20px;display:grid;gap:14px}
+.booking-rows{display:grid;margin:0}
+.booking-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.booking-row:first-child{padding-top:0}
+.booking-row dt{color:var(--muted);font-size:.9rem;font-weight:500;flex-shrink:0}
+.booking-row dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.booking-row dd.is-empty,.booking-notes dd.is-empty{font-weight:400;color:var(--muted)}
+.booking-notes{display:grid;gap:4px;padding:10px 0;border-bottom:1px solid var(--line)}
+.booking-notes dt{color:var(--muted);font-size:.9rem;font-weight:500}
+.booking-notes dd{margin:0;color:var(--fg);white-space:pre-wrap;overflow-wrap:anywhere;font-size:.95rem}
+.booking-msg-wrap{display:grid;gap:6px}
+.booking-msg-wrap summary{cursor:pointer;font-size:.9rem;font-weight:700;color:var(--muted);user-select:none}
+.booking-msg-wrap summary:hover{color:var(--fg)}
+#msg{white-space:pre-wrap;margin:6px 0 0;overflow-wrap:anywhere;font-size:.92rem;color:var(--muted);padding-left:12px;border-left:2px solid var(--line)}
+#status{color:var(--muted);font-size:.92rem;margin:0;min-height:1.4em;transition:opacity .2s var(--ease),transform .2s var(--ease)}
+#status.pop{animation:riseIn .28s var(--ease)}
+.contact{background:var(--night);color:var(--on-night);padding-block:30px}
+.contact .wrap{display:grid;gap:14px}
+.contact-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 18px}
+.contact h2{font-size:clamp(1.45rem,2.8vw,1.9rem)}
+.contact-sub{margin:4px 0 0;color:#c4cbe0;font-size:.94rem}
+.contact-grid{display:grid;gap:14px 20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));padding:12px 0;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14)}
+.contact-item{display:grid;gap:4px;align-content:start}
+.contact-label{font-size:.82rem;font-weight:500;color:#aeb7d0;letter-spacing:.01em}
+.phone-list{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.phone-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums}
+.phone-link{color:var(--on-night);text-decoration:none;font-weight:700;font-size:.98rem;border-bottom:1px solid transparent;transition:color .18s var(--ease),border-color .18s var(--ease)}
+.phone-link:hover,.phone-link:focus-visible{color:var(--sun);border-color:var(--sun)}
+.phone-note{color:#aeb7d0;font-size:.86rem}
+.contact-value{font-weight:700;font-size:.98rem;color:var(--on-night);text-decoration:none;overflow-wrap:anywhere;border-bottom:1px solid transparent;justify-self:start;transition:color .18s var(--ease),border-color .18s var(--ease)}
+a.contact-value:hover,a.contact-value:focus-visible{color:var(--sun);border-color:var(--sun)}
+.contact-subvalue{color:#c4cbe0;font-size:.88rem;margin:0}
+.contact .btn{padding:8px 17px;font-size:.92rem}
+.contact .btn.ghost{color:var(--on-night);border-color:#56618a}
+.contact .btn.ghost:hover{border-color:var(--on-night);box-shadow:0 8px 20px rgba(0,0,0,.28)}
+.socials{display:flex;flex-wrap:wrap;gap:8px}
+.social-link{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border-radius:999px;border:1.5px solid #48537a;color:var(--on-night);text-decoration:none;font-weight:500;font-size:.88rem;transition:transform .18s var(--ease),border-color .18s var(--ease),background-color .18s var(--ease)}
+.social-link:hover{transform:translateY(-2px);border-color:var(--sun);background:rgba(255,255,255,.06)}
+.social-badge{width:24px;height:24px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.social-badge svg{width:13px;height:13px}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes wordRise{from{opacity:0;transform:translateY(112%) rotate(1.5deg)}to{opacity:1;transform:none}}
+@keyframes lineDraw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@keyframes sceneIn{from{opacity:0;transform:scale(1.02)}to{opacity:1;transform:scale(1)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes breeze{0%,100%{transform:rotate(0deg)}50%{transform:rotate(1.4deg)}}
+@keyframes sunPulse{0%,100%{transform:scale(1);opacity:.26}50%{transform:scale(1.14);opacity:.42}}
+@keyframes soar{from{transform:translateX(-140px)}to{transform:translateX(1340px)}}
+@keyframes giraffeNod{0%,100%{transform:rotate(0deg)}45%{transform:rotate(-2.5deg)}75%{transform:rotate(1.5deg)}}
+@keyframes pulseHighlight{0%{box-shadow:0 0 0 0 rgba(255,184,28,.55);border-color:var(--sun)}100%{box-shadow:0 0 0 10px rgba(255,184,28,0);border-color:var(--line)}}
+@media (max-width:680px){
+  nav{padding-block:12px}
+  .brand{font-size:clamp(1.05rem,4.4vw,1.25rem);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nav-right{gap:8px;flex-shrink:0}
+  .nav-social{width:38px;height:38px}
+  .nav-dots-btn{width:40px;height:40px}
+  .nav-dropdown a{min-height:44px}
+  #scene{height:135px;min-height:0}
+  .sky{top:8px}
+  .sky label{padding:5px 12px;gap:8px;font-size:.78rem;max-width:calc(100vw - 24px)}
+  .sky input[type=range]{width:clamp(92px,32vw,150px)}
+  .intro{padding-block:20px 8px;gap:20px}
+  .intro h1{font-size:clamp(2.1rem,9.5vw,3.3rem)}
+  .africa-map{max-width:min(300px,82vw)}
+  section{padding-block:38px}
+  .contact{padding-block:24px}
+  .btn,.chip{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  .booking-head,.booking-body{padding:16px}
+  .lightbox{padding:12px}
+  .lightbox-foot{flex-direction:column;align-items:stretch}
+}
+@media (max-width:480px){
+  .intro .row .btn,.booking-body .row .btn{flex:1 1 auto}
+  .booking-row{flex-direction:column;align-items:flex-start;gap:2px}
+  .booking-row dd{text-align:left}
+}
+@media (max-width:400px){
+  .nav-right{gap:6px}
+  .nav-socials{gap:4px}
+  .nav-social{width:35px;height:35px}
+  .nav-dots-btn{width:38px;height:38px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="wrap">
+  <a class="brand" href="/" id="brandName">Safari with Sophie</a>
+  <div class="nav-right">
+    <div class="nav-socials" id="navSocials" aria-label="Social media links"></div>
+    <div class="nav-menu-wrap" id="navMenuWrap">
+      <button type="button" class="nav-dots-btn" id="navMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDropdown">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <circle cx="12" cy="5" r="2.2"/>
+          <circle cx="12" cy="12" r="2.2"/>
+          <circle cx="12" cy="19" r="2.2"/>
+        </svg>
+      </button>
+      <div class="nav-dropdown" id="navDropdown" hidden role="menu" aria-label="Site navigation">
+        <a href="#tours" role="menuitem">Tours</a>
+        <a href="#trends" id="navTrendsLink" role="menuitem" hidden>Trends</a>
+        <a href="#gallery" role="menuitem">Gallery</a>
+        <a href="#plan" role="menuitem">Plan a trip</a>
+        <a href="#contact" role="menuitem">Contact</a>
+        <a href="/admin" class="admin-link" role="menuitem">Admin</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="hero">
+<svg id="scene" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Savanna with acacia trees and giraffes under a changing sky">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0" stop-color="#3b3a78"/><stop id="s2" offset="1" stop-color="#ffb06a"/></linearGradient></defs>
+<rect width="1200" height="240" fill="url(#g)"/>
+<circle id="sunGlow" class="sun-glow" cx="320" cy="120" r="46" fill="#ffd36b" opacity=".28"/>
+<circle id="sun" cx="320" cy="120" r="30" fill="#ffd36b"/>
+<g class="birds" fill="none" stroke="#20152a" stroke-width="2" stroke-linecap="round" opacity=".55">
+<path d="M0 64q6-6 12 0q6-6 12 0"/>
+<path d="M34 76q5-5 10 0q5-5 10 0"/>
+<path d="M18 88q4-4 8 0q4-4 8 0"/>
+</g>
+<path id="h1" d="M0 172Q200 132 420 166T820 160T1200 148V240H0Z" fill="#7a4a63"/>
+<path id="h2" d="M0 200Q300 176 600 198T1200 188V240H0Z" fill="#3a2438"/>
+<g fill="#20152a" stroke="#20152a">
+<g transform="translate(880 196) scale(.62)"><path d="M-7 0L-3-90L-40-130M0-80L30-135M-2-60L-60-118" fill="none" stroke-width="8"/><path class="canopy" d="M-120-122Q-50-175 5-145Q70-180 125-132Q50-118 0-130Q-60-108-120-122Z"/></g>
+<g transform="translate(180 212) scale(.42)"><path d="M-6 0L0-100M0-80L-35-125M0-85L32-130" fill="none" stroke-width="10"/><path class="canopy canopy-2" d="M-105-122Q0-185 110-125Q0-108-105-122Z"/></g>
+<g id="gir" transform="translate(690 202) scale(.66)"><path d="M-30-48L-34 0M-14-46L-12 0M16-46L14 0M30-50L36 0" fill="none" stroke-width="6"/><ellipse cx="0" cy="-55" rx="38" ry="18"/><path d="M-36-58L-46-28" fill="none" stroke-width="3"/><g class="giraffe-head"><path d="M18-62L52-138L64-134L38-50Z"/><path d="M50-140L76-134L74-124L52-126Z"/><path d="M55-138L53-150M62-137L63-149" fill="none" stroke-width="3"/></g></g>
+<g transform="translate(615 212) scale(.38)"><path d="M-30-48L-34 0M-14-46L-12 0M16-46L14 0M30-50L36 0" fill="none" stroke-width="7"/><ellipse cx="0" cy="-55" rx="38" ry="18"/><path d="M18-62L52-138L64-134L38-50Z"/><path d="M50-140L76-134L74-124L52-126Z"/></g>
+</g>
+</svg>
+<div class="sky"><label for="time"><span>Dawn</span><input type="range" id="time" min="0" max="100" value="15" aria-label="Time of day"><span>Dusk</span></label></div>
+</div>
+<div class="check" aria-hidden="true"></div>
+
+<header class="wrap intro">
+  <div class="intro-copy">
+    <h1 id="heroHeadline">Karibu. See Kenya with Sophie.</h1>
+    <p id="heroSubtitle" hidden></p>
+    <div class="row"><a class="btn" id="heroPrimaryCta" href="#plan">Plan my trip</a><a class="btn ghost" id="heroSecondaryCta" href="#tours">Browse tours</a></div>
+  </div>
+  <aside class="africa-side" aria-label="Map of Africa highlighting Kenya in cultural colors">
+    <svg class="africa-map" viewBox="0 0 420 430" role="img" aria-label="Illustrated map of Africa in traditional crimson, gold, ochre, green, and indigo patterns with Kenya highlighted">
+      <defs>
+        <clipPath id="africaClip">
+          <path d="M126 32L170 28L198 22L216 40L248 48L294 50L314 78L334 114L348 140L392 146L376 184L342 208L334 248L322 296L294 344L256 382L224 396L204 384L194 344L184 294L180 250L168 214L154 196L122 192L88 186L66 164L48 138L62 104L88 68Z"/>
+          <path d="M362 270L382 278L374 344L350 336L354 292Z"/>
+        </clipPath>
+        <pattern id="kentePattern" width="60" height="60" patternUnits="userSpaceOnUse">
+          <rect width="60" height="60" fill="#b81f34"/>
+          <rect y="0" width="60" height="12" fill="#17203a"/>
+          <rect y="12" width="60" height="6" fill="#ffb81c"/>
+          <rect y="28" width="60" height="12" fill="#2d6a4f"/>
+          <rect y="40" width="60" height="6" fill="#e07a2f"/>
+          <rect y="52" width="60" height="8" fill="#17203a"/>
+          <path d="M0 12L15 24L30 12L45 24L60 12" fill="none" stroke="#ffb81c" stroke-width="2.5"/>
+          <path d="M0 46L15 34L30 46L45 34L60 46" fill="none" stroke="#fff3c4" stroke-width="2"/>
+          <rect x="12" y="2" width="8" height="8" transform="rotate(45 16 6)" fill="#ffb81c"/>
+          <rect x="42" y="2" width="8" height="8" transform="rotate(45 46 6)" fill="#b81f34"/>
+        </pattern>
+      </defs>
+      <!-- Subtle warm sun halo behind the continent -->
+      <circle cx="222" cy="208" r="176" fill="none" stroke="#ffb81c" stroke-width="1.5" stroke-dasharray="6 8" opacity=".55"/>
+      <circle cx="222" cy="208" r="150" fill="#ffb81c" opacity=".1"/>
+      <!-- Africa & Madagascar filled with cultural textile pattern -->
+      <g clip-path="url(#africaClip)">
+        <rect width="420" height="430" fill="url(#kentePattern)"/>
+        <rect width="420" height="430" fill="#000" opacity=".06"/>
+      </g>
+      <!-- Continent outline -->
+      <path d="M126 32L170 28L198 22L216 40L248 48L294 50L314 78L334 114L348 140L392 146L376 184L342 208L334 248L322 296L294 344L256 382L224 396L204 384L194 344L184 294L180 250L168 214L154 196L122 192L88 186L66 164L48 138L62 104L88 68Z" fill="none" stroke="#ffb81c" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M362 270L382 278L374 344L350 336L354 292Z" fill="none" stroke="#ffb81c" stroke-width="3" stroke-linejoin="round"/>
+      <!-- Kenya highlighted marker -->
+      <a href="#tours" aria-label="Explore tours in Kenya">
+        <circle class="kenya-pulse" cx="328" cy="202" r="14" fill="#ffb81c" opacity=".75"/>
+        <circle cx="328" cy="202" r="9" fill="#17203a" stroke="#ffb81c" stroke-width="2.5"/>
+        <circle cx="328" cy="202" r="3.5" fill="#b81f34"/>
+        <rect x="252" y="188" width="60" height="24" rx="12" fill="#17203a" stroke="#ffb81c" stroke-width="1.5"/>
+        <text x="282" y="204" text-anchor="middle" fill="#ffb81c" font-family="Bricolage Grotesque, system-ui, sans-serif" font-size="12" font-weight="800">KENYA</text>
+      </a>
+    </svg>
+  </aside>
+</header>
+
+<section id="adverts" class="wrap adverts-band" hidden>
+  <h2 class="reveal">Featured Offers</h2>
+  <div class="adverts-grid" id="advertsGrid"></div>
+</section>
+
+<section id="tours" class="wrap">
+<h2 class="reveal" id="toursHeading">Pick your kind of adventure</h2>
+<div class="tour-controls reveal">
+  <div class="search-box">
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <input type="search" id="tourSearch" placeholder="Search safaris, parks, coast, or enter a place..." aria-label="Search tours by keyword or destination">
+    <button type="button" class="search-clear" id="tourSearchClear" hidden aria-label="Clear search">Clear</button>
+  </div>
+  <span class="tour-count" id="tourCount" role="status"></span>
+</div>
+<div class="row chips reveal" id="chips"></div>
+<div class="grid" id="grid"></div>
+<div class="tour-empty" id="toursEmpty" hidden>
+  <p id="toursEmptyText"></p>
+  <button type="button" class="btn" id="requestCustomBtn">Request a custom tour</button>
+</div>
+<div class="tour-request-bar" id="tourRequestBar" hidden>
+  <span id="tourRequestHint"></span>
+  <button type="button" class="btn ghost sm-btn" id="tourRequestInlineBtn">Request custom tour</button>
+</div>
+</section>
+
+<section id="trends" class="wrap" hidden>
+  <h2 class="reveal">Kenya Tour Trends</h2>
+  <p class="section-sub reveal">Seasonal updates, wildlife movement, and fresh travel ideas across Kenya.</p>
+  <div class="trends-grid" id="trendsGrid"></div>
+</section>
+
+<section id="gallery" class="wrap">
+<h2 class="reveal" id="galleryHeading">Moments from the trail</h2>
+<p class="section-sub reveal" id="gallerySubtitle">Recent mornings across Kenya's parks, reserves, and coast.</p>
+<div class="gallery-grid" id="galleryGrid"></div>
+<p class="gal-empty" id="galleryEmpty" hidden>Photos from recent safaris will appear here soon.</p>
+</section>
+
+<section id="plan" class="wrap">
+<h2 class="reveal" id="planHeading">Build your trip, then send it to Sophie</h2>
+<div class="plan">
+<form id="form" class="reveal">
+<label class="f" for="name">Your name<input type="text" id="name" autocomplete="name"></label>
+<label class="f" for="tour">Tour<select id="tour"></select></label>
+<label class="f" for="date">Arrival date<input type="date" id="date"></label>
+<label class="f" for="days"><span>Days: <output id="daysOut">3</output></span><input type="range" id="days" min="1" max="14" value="3"></label>
+<label class="f" for="people"><span>Travellers: <output id="peopleOut">2</output></span><input type="range" id="people" min="1" max="20" value="2"></label>
+<label class="f" for="notes">Anything she should know?<textarea id="notes" rows="3" placeholder="Children, photography, diet, mobility"></textarea></label>
+</form>
+<div class="booking-card reveal" id="previewCard" aria-live="polite">
+  <div class="check" style="height:8px" aria-hidden="true"></div>
+  <div class="booking-head">
+    <span class="booking-kicker">Booking Summary</span>
+    <h3 id="bkTourTitle">Not sure yet, please advise</h3>
+    <p class="booking-head-sub" id="bkTourMeta">Custom Kenya safari with Sophie</p>
+  </div>
+  <div class="booking-body">
+    <dl class="booking-rows">
+      <div class="booking-row"><dt>Your name</dt><dd id="bkName" class="is-empty">Not entered yet</dd></div>
+      <div class="booking-row"><dt>Tour</dt><dd id="bkTour">Not sure yet, please advise</dd></div>
+      <div class="booking-row"><dt>Arrival date</dt><dd id="bkDate" class="is-empty">Not decided</dd></div>
+      <div class="booking-row"><dt>Length</dt><dd id="bkDays">3 days</dd></div>
+      <div class="booking-row"><dt>Travellers</dt><dd id="bkPeople">2 travellers</dd></div>
+      <div class="booking-notes"><dt>Notes for Sophie</dt><dd id="bkNotes" class="is-empty">None added</dd></div>
+    </dl>
+    <details class="booking-msg-wrap">
+      <summary>Preview message text</summary>
+      <p id="msg"></p>
+    </details>
+    <div class="row">
+      <a class="btn" id="wa" target="_blank" rel="noopener">Send on WhatsApp</a>
+      <a class="btn ghost" id="mailBooking">Email booking</a>
+      <button class="btn ghost" id="copy" type="button">Copy details</button>
+    </div>
+    <p id="status" role="status"></p>
+  </div>
+</div>
+</div>
+</section>
+
+<section id="contact" class="contact">
+<div class="wrap reveal">
+  <div class="contact-top">
+    <div>
+      <h2 id="contactHeading">Talk to Sophie</h2>
+      <p id="contactSubtitle" class="contact-sub">Ask about dates, routes or prices.</p>
+    </div>
+    <div class="row"><a class="btn" id="wa2" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn ghost" id="mail">Email Sophie</a></div>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-item">
+      <span class="contact-label">Phone &amp; WhatsApp</span>
+      <ul class="phone-list" id="showPhoneList"></ul>
+    </div>
+    <div class="contact-item">
+      <span class="contact-label">Email</span>
+      <span id="showEmailWrap"></span>
+    </div>
+    <div class="contact-item" id="contactMetaItem" hidden>
+      <span class="contact-label">Location &amp; hours</span>
+      <span class="contact-value" id="contactLocation" hidden></span>
+      <p class="contact-subvalue" id="contactHours" hidden></p>
+    </div>
+  </div>
+  <div class="socials" id="socialLinks" hidden></div>
+</div>
+</section>
+<div class="check" style="height:12px" aria-hidden="true"></div>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+  <div class="lightbox-inner">
+    <img id="lbImg" alt="" referrerpolicy="no-referrer">
+    <div class="lightbox-foot">
+      <div>
+        <h3 id="lbTitle"></h3>
+        <p id="lbCaption"></p>
+      </div>
+      <button type="button" class="btn ghost" id="lbClose">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let SOPHIE = { whatsapp: "", email: "", phone_display: "", phone_labels: [], location: "Nairobi, Kenya", hours: "Daily, 7:00 AM - 8:00 PM EAT" };
+let TOURS = [
+  { name: "Maasai Mara safari", category: "Wildlife", duration: "3 to 4 days", description: "Big cats on open plains. The wildebeest migration usually passes between July and October.", color_top: "#f7a23b", color_bottom: "#8a3b1f" },
+  { name: "Amboseli elephants", category: "Wildlife", duration: "2 to 3 days", description: "Large elephant herds, with Kilimanjaro behind them on a clear morning.", color_top: "#8fb8e8", color_bottom: "#4a5a3a" },
+  { name: "Nairobi in a day", category: "City and culture", duration: "1 day", description: "Nairobi National Park, the Giraffe Centre and a local lunch.", color_top: "#b9a6e0", color_bottom: "#3d3566" },
+  { name: "Diani beach escape", category: "Coast", duration: "3 to 5 days", description: "White sand, dhow sailing and Swahili cooking on the south coast.", color_top: "#7fe0dc", color_bottom: "#0f6f86" },
+  { name: "Lake Nakuru and rhinos", category: "Wildlife", duration: "1 to 2 days", description: "A Rift Valley park known for rhinos and abundant birdlife.", color_top: "#f4a6b8", color_bottom: "#2f5d6b" },
+  { name: "Hell's Gate on two wheels", category: "Active", duration: "1 day", description: "Cycle among zebra and walk the gorges near Lake Naivasha.", color_top: "#ffd27a", color_bottom: "#a2452a" }
+];
+let GALLERY = [];
+let SOCIALS = [];
+let ADVERTS = [];
+let TRENDS = [];
+let filter = "All";
+
+function safeUrl(raw, allowRelativeAsset) {
+  if (typeof raw !== "string") return "";
+  const val = raw.trim();
+  if (!val) return "";
+  if (allowRelativeAsset && /^\/(assets\/images|api\/media)\/[a-zA-Z0-9._-]+$/.test(val)) return val;
+  try {
+    const u = new URL(val);
+    return (u.protocol === "http:" || u.protocol === "https:") ? u.toString() : "";
+  } catch {
+    return "";
+  }
+}
+
+function makeTourSvg(topColor, bottomColor) {
+  const c1 = /^#[0-9a-fA-F]{6}$/.test(topColor || "") ? topColor : "#f7a23b";
+  const c2 = /^#[0-9a-fA-F]{6}$/.test(bottomColor || "") ? bottomColor : "#8a3b1f";
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 300 120");
+  svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
+  svg.setAttribute("aria-hidden", "true");
+
+  const rect = document.createElementNS(ns, "rect");
+  rect.setAttribute("width", "300");
+  rect.setAttribute("height", "120");
+  rect.setAttribute("fill", c1);
+
+  const circle = document.createElementNS(ns, "circle");
+  circle.setAttribute("cx", "225");
+  circle.setAttribute("cy", "50");
+  circle.setAttribute("r", "24");
+  circle.setAttribute("fill", "#fff3c4");
+
+  const p1 = document.createElementNS(ns, "path");
+  p1.setAttribute("d", "M0 88Q70 40 150 82T300 70V120H0Z");
+  p1.setAttribute("fill", c2);
+  p1.setAttribute("opacity", ".65");
+
+  const p2 = document.createElementNS(ns, "path");
+  p2.setAttribute("d", "M0 104Q90 80 180 100T300 96V120H0Z");
+  p2.setAttribute("fill", c2);
+
+  svg.append(rect, circle, p1, p2);
+  return svg;
+}
+
+let searchQuery = "";
+
+function renderTours() {
+  const categories = ["All", ...new Set(TOURS.map(t => t.category))];
+  if (!categories.includes(filter)) filter = "All";
+
+  const chipsEl = $("chips");
+  chipsEl.textContent = "";
+  categories.forEach(k => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "chip";
+    btn.setAttribute("aria-pressed", String(k === filter));
+    btn.dataset.k = k;
+    btn.textContent = k;
+    chipsEl.appendChild(btn);
+  });
+
+  const q = searchQuery.trim().toLowerCase();
+  $("tourSearchClear").hidden = !q;
+
+  const gridEl = $("grid");
+  gridEl.textContent = "";
+  let vis = 0;
+  TOURS.forEach((t, i) => {
+    if (filter !== "All" && t.category !== filter) return;
+    if (q) {
+      const hay = `${t.name} ${t.category} ${t.duration} ${t.description}`.toLowerCase();
+      if (!hay.includes(q)) return;
+    }
+    const card = document.createElement("article");
+    card.className = "tour";
+    card.style.setProperty("--i", String(vis++));
+    card.appendChild(makeTourSvg(t.color_top, t.color_bottom));
+
+    const body = document.createElement("div");
+    const small = document.createElement("small");
+    small.textContent = t.duration;
+    const h3 = document.createElement("h3");
+    h3.textContent = t.name;
+    const p = document.createElement("p");
+    p.textContent = t.description;
+    const ask = document.createElement("button");
+    ask.type = "button";
+    ask.className = "btn ghost";
+    ask.dataset.i = String(i);
+    ask.textContent = "Ask about this tour";
+
+    body.append(small, h3, p, ask);
+    card.appendChild(body);
+    gridEl.appendChild(card);
+  });
+
+  $("tourCount").textContent = vis === 1 ? "1 tour" : `${vis} tours`;
+
+  const rawQuery = searchQuery.trim();
+  const emptyBox = $("toursEmpty");
+  const reqBar = $("tourRequestBar");
+
+  if (vis === 0) {
+    emptyBox.hidden = false;
+    reqBar.hidden = true;
+    if (rawQuery) {
+      $("toursEmptyText").textContent = `No listed tours match "${rawQuery}". Tell Sophie where you'd like to go and she can plan a custom safari for you.`;
+      $("requestCustomBtn").textContent = `Request a tour to "${rawQuery}"`;
+    } else {
+      $("toursEmptyText").textContent = "No tours match this category right now. Tell Sophie where you want to visit.";
+      $("requestCustomBtn").textContent = "Request a custom tour";
+    }
+  } else {
+    emptyBox.hidden = true;
+    if (rawQuery) {
+      reqBar.hidden = false;
+      $("tourRequestHint").textContent = `Looking for a custom itinerary to "${rawQuery}"?`;
+      $("tourRequestInlineBtn").textContent = `Request tour to "${rawQuery}"`;
+    } else {
+      reqBar.hidden = true;
+    }
+  }
+}
+
+function populateTourSelect() {
+  const sel = $("tour");
+  const prev = sel.value;
+  sel.textContent = "";
+  const first = document.createElement("option");
+  first.textContent = "Not sure yet, please advise";
+  sel.appendChild(first);
+  TOURS.forEach(t => {
+    const opt = document.createElement("option");
+    opt.textContent = t.name;
+    sel.appendChild(opt);
+  });
+  if (prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
+}
+
+function renderGallery() {
+  const grid = $("galleryGrid");
+  const empty = $("galleryEmpty");
+  grid.textContent = "";
+  if (!GALLERY.length) {
+    empty.hidden = false;
+    return;
+  }
+  empty.hidden = true;
+
+  GALLERY.forEach((item, idx) => {
+    const src = safeUrl(item.image_url, true);
+    const card = document.createElement("article");
+    card.className = "gal-card";
+    card.style.setProperty("--i", String(idx));
+
+    const mediaBtn = document.createElement("button");
+    mediaBtn.type = "button";
+    mediaBtn.className = "gal-media";
+    mediaBtn.setAttribute("aria-label", `View ${item.title}`);
+
+    const fallback = document.createElement("div");
+    fallback.className = "gal-fallback";
+    fallback.textContent = item.title;
+    fallback.hidden = Boolean(src);
+
+    if (src) {
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = item.title;
+      img.loading = "lazy";
+      img.referrerPolicy = "no-referrer";
+      img.onerror = () => { img.hidden = true; fallback.hidden = false; };
+      mediaBtn.appendChild(img);
+    }
+    mediaBtn.appendChild(fallback);
+
+    mediaBtn.onclick = () => {
+      if (!src) return;
+      $("lbImg").src = src;
+      $("lbImg").alt = item.title;
+      $("lbTitle").textContent = item.location ? `${item.title} · ${item.location}` : item.title;
+      $("lbCaption").textContent = item.caption || "";
+      $("lightbox").hidden = false;
+      $("lbClose").focus();
+    };
+
+    const body = document.createElement("div");
+    body.className = "gal-body";
+    if (item.location) {
+      const meta = document.createElement("span");
+      meta.className = "gal-meta";
+      meta.textContent = item.location;
+      body.appendChild(meta);
+    }
+    const h3 = document.createElement("h3");
+    h3.textContent = item.title;
+    body.appendChild(h3);
+    if (item.caption) {
+      const p = document.createElement("p");
+      p.textContent = item.caption;
+      body.appendChild(p);
+    }
+
+    card.append(mediaBtn, body);
+    grid.appendChild(card);
+  });
+}
+
+function socialBrandClass(platform) {
+  const p = (platform || "").toLowerCase();
+  if (p.includes("facebook")) return "brand-facebook";
+  if (p.includes("instagram")) return "brand-instagram";
+  if (p === "x" || p.includes("twitter")) return "brand-x";
+  if (p.includes("youtube")) return "brand-youtube";
+  if (p.includes("tiktok")) return "brand-tiktok";
+  if (p.includes("tripadvisor")) return "brand-tripadvisor";
+  return "brand-website";
+}
+
+function socialIconSvg(platform) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "2");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+
+  const p = (platform || "").toLowerCase();
+  const path = document.createElementNS(ns, "path");
+  if (p.includes("instagram")) {
+    const r = document.createElementNS(ns, "rect");
+    r.setAttribute("x", "3"); r.setAttribute("y", "3"); r.setAttribute("width", "18"); r.setAttribute("height", "18"); r.setAttribute("rx", "5");
+    const c = document.createElementNS(ns, "circle");
+    c.setAttribute("cx", "12"); c.setAttribute("cy", "12"); c.setAttribute("r", "4");
+    const d = document.createElementNS(ns, "circle");
+    d.setAttribute("cx", "17.5"); d.setAttribute("cy", "6.5"); d.setAttribute("r", "1.2");
+    d.setAttribute("fill", "currentColor");
+    d.setAttribute("stroke", "none");
+    svg.append(r, c, d);
+    return svg;
+  }
+  if (p.includes("facebook")) {
+    svg.setAttribute("fill", "currentColor");
+    svg.setAttribute("stroke", "none");
+    path.setAttribute("d", "M15 8h2.5V4.5H15a4 4 0 0 0-4 4V11H8.5v3.5H11V21h3.5v-6.5H17l.6-3.5h-3.1V8.5A.5.5 0 0 1 15 8z");
+  } else if (p.includes("youtube")) {
+    path.setAttribute("d", "M22 12s0-4.5-.6-6.2a2.8 2.8 0 0 0-2-2C17.6 3.2 12 3.2 12 3.2s-5.6 0-7.4.6a2.8 2.8 0 0 0-2 2C2 7.5 2 12 2 12s0 4.5.6 6.2a2.8 2.8 0 0 0 2 2c1.8.6 7.4.6 7.4.6s5.6 0 7.4-.6a2.8 2.8 0 0 0 2-2C22 16.5 22 12 22 12zM10 15V9l5 3-5 3z");
+  } else if (p.includes("tiktok")) {
+    path.setAttribute("d", "M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5");
+  } else if (p === "x" || p.includes("twitter")) {
+    svg.setAttribute("fill", "currentColor");
+    svg.setAttribute("stroke", "none");
+    path.setAttribute("d", "M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z");
+  } else if (p.includes("tripadvisor")) {
+    const c1 = document.createElementNS(ns, "circle");
+    c1.setAttribute("cx", "8"); c1.setAttribute("cy", "14"); c1.setAttribute("r", "3.5");
+    const c2 = document.createElementNS(ns, "circle");
+    c2.setAttribute("cx", "16"); c2.setAttribute("cy", "14"); c2.setAttribute("r", "3.5");
+    path.setAttribute("d", "M4 9c5-3 11-3 16 0");
+    svg.append(c1, c2, path);
+    return svg;
+  } else {
+    path.setAttribute("d", "M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71");
+  }
+  svg.appendChild(path);
+  return svg;
+}
+
+function renderSocials() {
+  const wrap = $("socialLinks");
+  const navWrap = $("navSocials");
+  wrap.textContent = "";
+  navWrap.textContent = "";
+  const valid = SOCIALS.filter(s => safeUrl(s.url, false));
+
+  if (!valid.length) {
+    wrap.hidden = true;
+  } else {
+    wrap.hidden = false;
+    valid.forEach(s => {
+      const href = safeUrl(s.url, false);
+      const a = document.createElement("a");
+      a.className = "social-link";
+      a.href = href;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      const badge = document.createElement("span");
+      badge.className = `social-badge ${socialBrandClass(s.platform)}`;
+      badge.appendChild(socialIconSvg(s.platform));
+      a.appendChild(badge);
+      const span = document.createElement("span");
+      span.textContent = s.label || s.platform;
+      a.appendChild(span);
+      wrap.appendChild(a);
+    });
+  }
+
+  // Always show Facebook, Instagram, and X in the top-right corner near the three-dot menu
+  const pinnedPlatforms = ["Facebook", "Instagram", "X"];
+  const usedIds = new Set();
+
+  pinnedPlatforms.forEach(name => {
+    const match = valid.find(s => {
+      const p = (s.platform || "").toLowerCase();
+      if (name === "X") return p === "x" || p.includes("twitter");
+      return p.includes(name.toLowerCase());
+    });
+    const navA = document.createElement("a");
+    navA.className = `nav-social ${socialBrandClass(name)}`;
+    if (match) {
+      usedIds.add(match);
+      const href = safeUrl(match.url, false);
+      const desc = match.label ? `${name}: ${match.label}` : name;
+      navA.href = href;
+      navA.target = "_blank";
+      navA.rel = "noopener noreferrer";
+      navA.setAttribute("aria-label", desc);
+      navA.title = desc;
+    } else {
+      navA.href = "#contact";
+      navA.setAttribute("aria-label", `${name} — follow or contact Sophie`);
+      navA.title = `${name} — connect in Admin or contact Sophie`;
+    }
+    navA.appendChild(socialIconSvg(name));
+    navWrap.appendChild(navA);
+  });
+
+  valid.forEach(s => {
+    if (usedIds.has(s)) return;
+    const href = safeUrl(s.url, false);
+    const navA = document.createElement("a");
+    navA.className = `nav-social ${socialBrandClass(s.platform)}`;
+    navA.href = href;
+    navA.target = "_blank";
+    navA.rel = "noopener noreferrer";
+    const desc = s.label ? `${s.platform}: ${s.label}` : s.platform;
+    navA.setAttribute("aria-label", desc);
+    navA.title = desc;
+    navA.appendChild(socialIconSvg(s.platform));
+    navWrap.appendChild(navA);
+  });
+  navWrap.hidden = false;
+}
+
+function openPlannerWithNote(noteLine) {
+  const clean = String(noteLine || "").trim();
+  if (clean) {
+    const cur = $("notes").value.trim();
+    if (!cur) {
+      $("notes").value = clean;
+    } else if (!cur.toLowerCase().includes(clean.toLowerCase())) {
+      $("notes").value = `${clean}\n${cur}`;
+    }
+  }
+  updateMessage();
+  $("plan").scrollIntoView();
+  setTimeout(() => { flashEl($("notes")); flashEl($("previewCard")); }, 260);
+}
+
+function renderAdverts() {
+  const sec = $("adverts");
+  const grid = $("advertsGrid");
+  grid.textContent = "";
+  const items = ADVERTS.filter(a => a && a.is_active !== false);
+  if (!items.length) {
+    sec.hidden = true;
+    return;
+  }
+  sec.hidden = false;
+  items.forEach((ad, idx) => {
+    const card = document.createElement("article");
+    card.className = "advert-card";
+    card.style.setProperty("--i", String(idx));
+    if (/^#[0-9a-fA-F]{6}$/.test(ad.accent_color || "")) {
+      card.style.setProperty("--ad-accent", ad.accent_color);
+    }
+
+    const safeImg = safeUrl(ad.image_url, true);
+    if (safeImg) {
+      const media = document.createElement("div");
+      media.className = "advert-media";
+      const img = document.createElement("img");
+      img.src = safeImg;
+      img.alt = ad.title;
+      img.loading = "lazy";
+      img.referrerPolicy = "no-referrer";
+      media.appendChild(img);
+      card.appendChild(media);
+    }
+
+    const body = document.createElement("div");
+    body.className = "advert-body";
+
+    if (ad.badge) {
+      const meta = document.createElement("span");
+      meta.className = "advert-meta";
+      meta.textContent = ad.badge;
+      body.appendChild(meta);
+    }
+
+    const h3 = document.createElement("h3");
+    h3.textContent = ad.title;
+    body.appendChild(h3);
+
+    if (ad.offer_text) {
+      const offer = document.createElement("span");
+      offer.className = "advert-offer";
+      offer.textContent = ad.offer_text;
+      body.appendChild(offer);
+    }
+
+    const p = document.createElement("p");
+    p.textContent = ad.summary;
+    body.appendChild(p);
+
+    const actions = document.createElement("div");
+    actions.className = "advert-actions";
+    const extUrl = safeUrl(ad.cta_url, false);
+    if (extUrl) {
+      const a = document.createElement("a");
+      a.className = "btn sm-btn";
+      a.href = extUrl;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = ad.cta_label || "Learn more";
+      actions.appendChild(a);
+    } else {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn sm-btn";
+      btn.textContent = ad.cta_label || "Book this offer";
+      btn.onclick = () => openPlannerWithNote(`Interested in offer: ${ad.title}`);
+      actions.appendChild(btn);
+    }
+
+    body.appendChild(actions);
+    card.appendChild(body);
+    grid.appendChild(card);
+  });
+}
+
+function renderTrends() {
+  const sec = $("trends");
+  const navLink = $("navTrendsLink");
+  const grid = $("trendsGrid");
+  grid.textContent = "";
+  const items = TRENDS.filter(p => p && p.is_published !== false);
+  if (!items.length) {
+    sec.hidden = true;
+    navLink.hidden = true;
+    return;
+  }
+  sec.hidden = false;
+  navLink.hidden = false;
+
+  items.forEach((post, idx) => {
+    const card = document.createElement("article");
+    card.className = "trend-card";
+    card.style.setProperty("--i", String(idx));
+
+    const safeImg = safeUrl(post.image_url, true);
+    if (safeImg) {
+      const media = document.createElement("div");
+      media.className = "trend-media";
+      const img = document.createElement("img");
+      img.src = safeImg;
+      img.alt = post.title;
+      img.loading = "lazy";
+      img.referrerPolicy = "no-referrer";
+      media.appendChild(img);
+      card.appendChild(media);
+    }
+
+    const body = document.createElement("div");
+    body.className = "trend-body";
+
+    const metaText = [post.region, post.season_tag].filter(Boolean).join(" · ");
+    if (metaText) {
+      const meta = document.createElement("span");
+      meta.className = "trend-meta";
+      meta.textContent = metaText;
+      body.appendChild(meta);
+    }
+
+    const h3 = document.createElement("h3");
+    h3.textContent = post.title;
+    body.appendChild(h3);
+
+    const teaser = document.createElement("p");
+    const fullText = post.body || "";
+    const shortPreview = post.summary || (fullText.length > 180 ? `${fullText.slice(0, 177).trim()}...` : fullText);
+    teaser.textContent = shortPreview;
+    body.appendChild(teaser);
+
+    if (fullText && fullText !== shortPreview) {
+      const details = document.createElement("details");
+      details.className = "trend-more";
+      const sum = document.createElement("summary");
+      sum.textContent = "Read full update";
+      const fullP = document.createElement("p");
+      fullP.className = "trend-full";
+      fullP.textContent = fullText;
+      details.append(sum, fullP);
+      body.appendChild(details);
+    }
+
+    const actions = document.createElement("div");
+    actions.className = "trend-actions";
+    const askBtn = document.createElement("button");
+    askBtn.type = "button";
+    askBtn.className = "btn ghost sm-btn";
+    askBtn.textContent = "Plan around this trend";
+    askBtn.onclick = () => openPlannerWithNote(`Kenya tour trend inquiry: ${post.title}`);
+    actions.appendChild(askBtn);
+
+    body.appendChild(actions);
+    card.appendChild(body);
+    grid.appendChild(card);
+  });
+}
+
+function parsePhoneDisplay(entry) {
+  const raw = String(entry || "").trim();
+  const parenMatch = raw.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+  const numberPart = (parenMatch ? parenMatch[1] : raw).trim();
+  const notePart = parenMatch ? parenMatch[2].trim() : "";
+  const telDigits = numberPart.replace(/[^\d+]/g, "");
+  const formatted = /^\d{10,15}$/.test(numberPart) ? `+${numberPart}` : numberPart;
+  const telHref = /^\+?\d{6,20}$/.test(telDigits) ? `tel:${telDigits}` : "";
+  return { display: formatted || raw, note: notePart, telHref };
+}
+
+function applyContacts() {
+  const waDigits = (SOPHIE.whatsapp || "").replace(/[^\d]/g, "");
+  const labels = Array.isArray(SOPHIE.phone_labels) && SOPHIE.phone_labels.length
+    ? SOPHIE.phone_labels.filter(Boolean)
+    : (SOPHIE.phone_display ? [SOPHIE.phone_display] : []);
+  const phoneEntries = labels.length ? labels : (waDigits ? [`+${waDigits} (WhatsApp)`] : []);
+
+  const phoneList = $("showPhoneList");
+  phoneList.textContent = "";
+  if (phoneEntries.length) {
+    phoneEntries.forEach(entry => {
+      const li = document.createElement("li");
+      li.className = "phone-row";
+      const parsed = parsePhoneDisplay(entry);
+
+      if (parsed.telHref) {
+        const a = document.createElement("a");
+        a.className = "phone-link";
+        a.href = parsed.telHref;
+        a.textContent = parsed.display;
+        li.appendChild(a);
+      } else {
+        const strong = document.createElement("strong");
+        strong.className = "phone-link";
+        strong.textContent = parsed.display;
+        li.appendChild(strong);
+      }
+
+      if (parsed.note) {
+        const note = document.createElement("span");
+        note.className = "phone-note";
+        note.textContent = `· ${parsed.note}`;
+        li.appendChild(note);
+      }
+      phoneList.appendChild(li);
+    });
+  } else {
+    const li = document.createElement("li");
+    li.className = "phone-note";
+    li.textContent = "Number coming soon";
+    phoneList.appendChild(li);
+  }
+
+  const emailWrap = $("showEmailWrap");
+  emailWrap.textContent = "";
+  if (SOPHIE.email) {
+    const a = document.createElement("a");
+    a.className = "contact-value";
+    a.href = `mailto:${SOPHIE.email}`;
+    a.textContent = SOPHIE.email;
+    emailWrap.appendChild(a);
+  } else {
+    const span = document.createElement("span");
+    span.className = "phone-note";
+    span.textContent = "Address coming soon";
+    emailWrap.appendChild(span);
+  }
+
+  const hasLoc = Boolean(SOPHIE.location);
+  const hasHours = Boolean(SOPHIE.hours);
+  $("contactMetaItem").hidden = !(hasLoc || hasHours);
+  $("contactLocation").hidden = !hasLoc;
+  $("contactLocation").textContent = SOPHIE.location || "";
+  $("contactHours").hidden = !hasHours;
+  $("contactHours").textContent = SOPHIE.hours || "";
+
+  if (waDigits) {
+    $("wa").hidden = false;
+    $("wa2").hidden = false;
+    $("wa2").href = `https://wa.me/${waDigits}?text=${encodeURIComponent("Hello Sophie, I have a question about a tour.")}`;
+  } else {
+    $("wa").hidden = true;
+    $("wa2").hidden = true;
+    setStatus("WhatsApp sending switches on once Sophie's number is added. You can copy the message for now.");
+  }
+
+  if (SOPHIE.email) {
+    $("mail").hidden = false;
+    $("mail").href = "mailto:" + SOPHIE.email;
+  } else {
+    $("mail").hidden = true;
+  }
+  updateMessage();
+}
+
+function animateHeadline(text) {
+  const h1 = $("heroHeadline");
+  const clean = String(text || "").trim();
+  if (!clean) return;
+  if (h1.dataset.rendered === clean) return;
+  h1.dataset.rendered = clean;
+  h1.setAttribute("aria-label", clean);
+  h1.textContent = "";
+
+  const words = clean.split(/\s+/);
+  words.forEach((word, idx) => {
+    const mask = document.createElement("span");
+    mask.className = "word-mask";
+    mask.setAttribute("aria-hidden", "true");
+
+    const span = document.createElement("span");
+    span.className = idx === 0 ? "word word-lead" : "word";
+    span.style.setProperty("--w", String(idx));
+    span.textContent = word;
+
+    mask.appendChild(span);
+    h1.appendChild(mask);
+    if (idx < words.length - 1) {
+      h1.appendChild(document.createTextNode(" "));
+    }
+  });
+}
+
+function applyContents(c) {
+  if (!c) return;
+  if (c.brand_name) {
+    $("brandName").textContent = c.brand_name;
+    document.title = c.brand_name;
+  }
+  if (c.hero_headline) animateHeadline(c.hero_headline);
+  if (c.hero_subtitle !== undefined) {
+    $("heroSubtitle").textContent = c.hero_subtitle;
+    $("heroSubtitle").hidden = !c.hero_subtitle;
+  }
+  if (c.hero_primary_cta) $("heroPrimaryCta").textContent = c.hero_primary_cta;
+  if (c.hero_secondary_cta) $("heroSecondaryCta").textContent = c.hero_secondary_cta;
+  if (c.tours_heading) $("toursHeading").textContent = c.tours_heading;
+  if (c.gallery_heading) $("galleryHeading").textContent = c.gallery_heading;
+  if (c.gallery_subtitle !== undefined) {
+    $("gallerySubtitle").textContent = c.gallery_subtitle;
+    $("gallerySubtitle").hidden = !c.gallery_subtitle;
+  }
+  if (c.plan_heading) $("planHeading").textContent = c.plan_heading;
+  if (c.contact_heading) $("contactHeading").textContent = c.contact_heading;
+  if (c.contact_subtitle !== undefined) $("contactSubtitle").textContent = c.contact_subtitle;
+}
+
+function requestCustomDestination(rawDest) {
+  const dest = String(rawDest || "").trim();
+  $("tour").value = "Not sure yet, please advise";
+  if (dest) {
+    const reqLine = `Custom tour request: ${dest}`;
+    const currentNotes = $("notes").value.trim();
+    if (!currentNotes) {
+      $("notes").value = reqLine;
+    } else if (!currentNotes.toLowerCase().includes(dest.toLowerCase())) {
+      $("notes").value = `${reqLine}\n${currentNotes}`;
+    }
+  }
+  updateMessage();
+  $("plan").scrollIntoView();
+  setTimeout(() => { flashEl($("notes")); flashEl($("previewCard")); }, 260);
+}
+
+$("tourSearch").oninput = e => {
+  searchQuery = e.target.value;
+  renderTours();
+};
+
+$("tourSearchClear").onclick = () => {
+  searchQuery = "";
+  $("tourSearch").value = "";
+  renderTours();
+  $("tourSearch").focus();
+};
+
+$("requestCustomBtn").onclick = () => requestCustomDestination(searchQuery);
+$("tourRequestInlineBtn").onclick = () => requestCustomDestination(searchQuery);
+
+$("chips").onclick = e => {
+  const k = e.target.dataset.k;
+  if (k) {
+    filter = k;
+    renderTours();
+    $("chips").querySelector(`[data-k="${CSS.escape(k)}"]`)?.focus();
+  }
+};
+
+function flashEl(el) {
+  el.classList.remove("flash", "flash-field");
+  void el.offsetWidth;
+  el.classList.add(el.id === "previewCard" ? "flash" : "flash-field");
+}
+
+$("grid").onclick = e => {
+  const i = e.target.dataset.i;
+  if (i !== undefined && TOURS[Number(i)]) {
+    $("tour").value = TOURS[Number(i)].name;
+    updateMessage();
+    $("plan").scrollIntoView();
+    setTimeout(() => { flashEl($("tour")); flashEl($("previewCard")); }, 260);
+  }
+};
+
+const waUrl = text => {
+  const digits = (SOPHIE.whatsapp || "").replace(/[^\d]/g, "");
+  return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
+};
+
+function message() {
+  const d = +$("days").value, p = +$("people").value;
+  return [
+    "Hello Sophie,", "",
+    "I'd like to plan a trip with you.",
+    `Tour: ${$("tour").value}`,
+    `Arrival: ${$("date").value || "not decided"}`,
+    `Length: ${d} ${d === 1 ? "day" : "days"}`,
+    `Travellers: ${p}`,
+    $("notes").value.trim() && `Notes: ${$("notes").value.trim()}`,
+    "", $("name").value.trim() || "(your name)"
+  ].filter((x, i, a) => x !== "" || a[i - 1] !== "").join("\n");
+}
+
+function formatBookingDate(iso) {
+  if (!iso) return "";
+  const parts = iso.split("-");
+  if (parts.length !== 3) return iso;
+  const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+  if (Number.isNaN(dt.getTime())) return iso;
+  return dt.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+}
+
+function updateMessage() {
+  const d = +$("days").value;
+  const p = +$("people").value;
+  const nameVal = $("name").value.trim();
+  const tourVal = $("tour").value;
+  const dateVal = $("date").value;
+  const notesVal = $("notes").value.trim();
+
+  $("daysOut").value = String(d);
+  $("peopleOut").value = String(p);
+
+  const matchedTour = TOURS.find(t => t.name === tourVal);
+  $("bkTourTitle").textContent = tourVal || "Custom Kenya safari";
+  $("bkTourMeta").textContent = matchedTour
+    ? `${matchedTour.category} · Suggested ${matchedTour.duration}`
+    : "Tailored itinerary with Sophie";
+
+  $("bkName").textContent = nameVal || "Not entered yet";
+  $("bkName").classList.toggle("is-empty", !nameVal);
+
+  $("bkTour").textContent = tourVal;
+
+  const formattedDate = formatBookingDate(dateVal);
+  $("bkDate").textContent = formattedDate || "Not decided";
+  $("bkDate").classList.toggle("is-empty", !formattedDate);
+
+  $("bkDays").textContent = `${d} ${d === 1 ? "day" : "days"}`;
+  $("bkPeople").textContent = `${p} ${p === 1 ? "traveller" : "travellers"}`;
+
+  $("bkNotes").textContent = notesVal || "None added";
+  $("bkNotes").classList.toggle("is-empty", !notesVal);
+
+  const fullMsg = message();
+  $("msg").textContent = fullMsg;
+  if ((SOPHIE.whatsapp || "").replace(/[^\d]/g, "")) {
+    $("wa").href = waUrl(fullMsg);
+  }
+  if (SOPHIE.email) {
+    $("mailBooking").hidden = false;
+    $("mailBooking").href = `mailto:${SOPHIE.email}?subject=${encodeURIComponent(`Safari booking inquiry: ${tourVal}`)}&body=${encodeURIComponent(fullMsg)}`;
+  } else {
+    $("mailBooking").hidden = true;
+  }
+}
+
+$("form").oninput = updateMessage;
+$("form").onsubmit = e => e.preventDefault();
+
+function setStatus(text) {
+  const s = $("status");
+  s.textContent = text;
+  s.classList.remove("pop");
+  void s.offsetWidth;
+  s.classList.add("pop");
+}
+
+$("copy").onclick = () => {
+  const fail = () => { getSelection().selectAllChildren($("msg")); setStatus("Message selected. Press copy on your device."); };
+  try { navigator.clipboard.writeText(message()).then(() => setStatus("Message copied."), fail); } catch { fail(); }
+};
+
+$("lbClose").onclick = () => { $("lightbox").hidden = true; };
+$("lightbox").onclick = e => { if (e.target === $("lightbox")) $("lightbox").hidden = true; };
+
+function setNavMenuOpen(open) {
+  $("navDropdown").hidden = !open;
+  $("navMenuBtn").setAttribute("aria-expanded", String(open));
+}
+
+$("navMenuBtn").onclick = e => {
+  e.stopPropagation();
+  setNavMenuOpen($("navDropdown").hidden);
+};
+
+$("navDropdown").onclick = e => {
+  if (e.target.closest("a")) setNavMenuOpen(false);
+};
+
+document.addEventListener("click", e => {
+  if (!$("navDropdown").hidden && !$("navMenuWrap").contains(e.target)) {
+    setNavMenuOpen(false);
+  }
+});
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    if (!$("lightbox").hidden) $("lightbox").hidden = true;
+    if (!$("navDropdown").hidden) {
+      setNavMenuOpen(false);
+      $("navMenuBtn").focus();
+    }
+  }
+});
+
+const mix = (a, b, t) => "#" + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, "0")).join("");
+function sky() {
+  const v = $("time").value / 100, pick = (a, b, c) => v < .5 ? mix(a, b, v * 2) : mix(b, c, v * 2 - 1);
+  $("s1").setAttribute("stop-color", pick("#3b3a78", "#3f8fd2", "#2b1f55"));
+  $("s2").setAttribute("stop-color", pick("#ffb06a", "#cdeaff", "#f2603b"));
+  const sx = 200 + v * 800, sy = 155 - Math.sin(v * Math.PI) * 75;
+  $("sun").setAttribute("cx", sx); $("sun").setAttribute("cy", sy);
+  $("sunGlow").setAttribute("cx", sx); $("sunGlow").setAttribute("cy", sy);
+  $("h1").setAttribute("fill", pick("#7a4a63", "#b98a45", "#6b2f4a"));
+  $("h2").setAttribute("fill", pick("#3a2438", "#6d5a2a", "#2e1730"));
+}
+$("time").oninput = sky;
+
+const reveals = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+  }, { threshold: 0.05, rootMargin: "0px 0px -12px 0px" });
+  reveals.forEach(el => io.observe(el));
+} else {
+  reveals.forEach(el => el.classList.add("in"));
+}
+
+async function fetchJsonSafe(url) {
+  try {
+    const res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) return null;
+    const ct = (res.headers.get("content-type") || "").toLowerCase();
+    if (ct && !ct.includes("json")) return null;
+    const data = await res.json();
+    return data && typeof data === "object" ? data : null;
+  } catch {
+    return null;
+  }
+}
+
+async function hydrateFromServer() {
+  try {
+    const data = (await fetchJsonSafe("/api/site")) || (await fetchJsonSafe("./site-data.json"));
+    if (!data) return;
+    if (data.contents) applyContents(data.contents);
+    if (data.contacts) {
+      SOPHIE = { ...SOPHIE, ...data.contacts };
+    }
+    if (Array.isArray(data.tours) && data.tours.length) {
+      TOURS = data.tours;
+    }
+    if (Array.isArray(data.gallery)) {
+      GALLERY = data.gallery;
+    }
+    if (Array.isArray(data.socialLinks)) {
+      SOCIALS = data.socialLinks;
+    }
+    if (Array.isArray(data.adverts)) {
+      ADVERTS = data.adverts;
+    }
+    if (Array.isArray(data.trendPosts)) {
+      TRENDS = data.trendPosts;
+    }
+    populateTourSelect();
+    renderAdverts();
+    renderTours();
+    renderTrends();
+    renderGallery();
+    renderSocials();
+    applyContacts();
+  } catch {
+    // Keep initial defaults if offline
+  }
+}
+
+animateHeadline($("heroHeadline").textContent);
+populateTourSelect();
+renderTours();
+renderGallery();
+renderSocials();
+applyContacts();
+sky();
+hydrateFromServer();
+</script>
+
+</body>
+</html>

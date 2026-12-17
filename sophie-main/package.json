@@ -1,0 +1,17 @@
+{
+  "name": "safari-with-sophie",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js",
+    "lint": "node --check server.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
+    "cookie-parser": "^1.4.7",
+    "express": "^4.21.2"
+  }
+}

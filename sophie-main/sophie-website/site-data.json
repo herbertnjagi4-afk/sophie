@@ -1,0 +1,92 @@
+{
+  "contents": {
+    "brand_name": "Safari with Sophie",
+    "hero_headline": "Karibu. See Kenya with Sophie.",
+    "hero_subtitle": "",
+    "hero_primary_cta": "Plan my trip",
+    "hero_secondary_cta": "Browse tours",
+    "tours_heading": "Pick your kind of adventure",
+    "gallery_heading": "Moments from the trail",
+    "gallery_subtitle": "Recent mornings across Kenya's parks, reserves, and coast.",
+    "plan_heading": "Build your trip, then send it to Sophie",
+    "contact_heading": "Talk to Sophie",
+    "contact_subtitle": "Ask about dates, routes or prices."
+  },
+  "contacts": {
+    "whatsapp": "254714387339",
+    "email": "herbertnjagi24@gmail.com",
+    "phone_display": "+254714387339 · +254703670410",
+    "phone_labels": [
+      "+254714387339",
+      "+254703670410"
+    ],
+    "location": "Nairobi, Kenya",
+    "hours": "Daily, 7:00 AM - 8:00 PM EAT"
+  },
+  "socialLinks": [],
+  "gallery": [],
+  "tours": [
+    {
+      "id": "67022712-4ace-49d1-88cd-cc58f3719853",
+      "name": "Maasai Mara safari",
+      "category": "Wildlife",
+      "duration": "3 to 4 days",
+      "description": "Big cats on open plains. The wildebeest migration usually passes between July and October.",
+      "color_top": "#f7a23b",
+      "color_bottom": "#8a3b1f",
+      "sort_order": 1
+    },
+    {
+      "id": "f7e0eab3-0272-428c-8766-11c5ceac9cd4",
+      "name": "Amboseli elephants",
+      "category": "Wildlife",
+      "duration": "2 to 3 days",
+      "description": "Large elephant herds, with Kilimanjaro behind them on a clear morning.",
+      "color_top": "#8fb8e8",
+      "color_bottom": "#4a5a3a",
+      "sort_order": 2
+    },
+    {
+      "id": "caf5814f-35f0-4303-b606-c426fc25b3cf",
+      "name": "Nairobi in a day",
+      "category": "City and culture",
+      "duration": "1 day",
+      "description": "Nairobi National Park, the Giraffe Centre and a local lunch.",
+      "color_top": "#b9a6e0",
+      "color_bottom": "#3d3566",
+      "sort_order": 3
+    },
+    {
+      "id": "0f3be520-8e80-4fba-bf84-b4427e14fa92",
+      "name": "Diani beach escape",
+      "category": "Coast",
+      "duration": "3 to 5 days",
+      "description": "White sand, dhow sailing and Swahili cooking on the south coast.",
+      "color_top": "#7fe0dc",
+      "color_bottom": "#0f6f86",
+      "sort_order": 4
+    },
+    {
+      "id": "e47d3d57-8750-4bf7-947c-b6a861090021",
+      "name": "Lake Nakuru and rhinos",
+      "category": "Wildlife",
+      "duration": "1 to 2 days",
+      "description": "A Rift Valley park known for rhinos and abundant birdlife.",
+      "color_top": "#f4a6b8",
+      "color_bottom": "#2f5d6b",
+      "sort_order": 5
+    },
+    {
+      "id": "700af47c-2696-46f3-9459-3648fa71c9ec",
+      "name": "Hell's Gate on two wheels",
+      "category": "Active",
+      "duration": "1 day",
+      "description": "Cycle among zebra and walk the gorges near Lake Naivasha.",
+      "color_top": "#ffd27a",
+      "color_bottom": "#a2452a",
+      "sort_order": 6
+    }
+  ],
+  "adverts": [],
+  "trendPosts": []
+}

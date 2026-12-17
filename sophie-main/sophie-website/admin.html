@@ -1,0 +1,2800 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Admin portal for Safari with Sophie.">
+<title>Admin Portal · Safari with Sophie</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+:root{--bg:#f4f6f8;--card:#fff;--fg:#17203a;--muted:#545d75;--line:#d9dee8;--red:#b81f34;--sun:#ffb81c;--night:#17203a;--on-night:#f4f6f8;
+--ease:cubic-bezier(0.16,1,0.3,1);
+--display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Figtree",system-ui,sans-serif}
+@media (prefers-color-scheme:dark) and (min-width:769px){:root:not([data-theme="light"]){--bg:#0e1426;--card:#19213a;--fg:#eef1f7;--muted:#aab2c8;--line:#303a58;--red:#e0485c;--night:#080c19;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1426;--card:#19213a;--fg:#eef1f7;--muted:#aab2c8;--line:#303a58;--red:#e0485c;--night:#080c19;color-scheme:dark}
+@media (max-width:768px){:root{--bg:#f4f6f8;--card:#fff;--fg:#17203a;--muted:#545d75;--line:#d9dee8;--red:#b81f34;--sun:#ffb81c;--night:#17203a;--on-night:#f4f6f8;color-scheme:light}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.55 var(--body);overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.7rem,3.5vw,2.3rem);font-weight:800}
+h2{font-size:1.35rem;font-weight:700}
+h3{font-size:1.1rem;font-weight:600}
+.check{height:12px;background:repeating-linear-gradient(90deg,transparent 0 18px,rgba(23,32,58,.75) 18px 24px,transparent 24px 30px,rgba(255,184,28,.9) 30px 33px,transparent 33px 48px),#b81f34}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-block:14px}
+.brand{font:800 1.2rem var(--display);color:var(--fg);text-decoration:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:700 .95rem var(--body);border:2px solid transparent;border-radius:999px;padding:9px 18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s var(--ease),border-color .16s var(--ease),box-shadow .16s var(--ease)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(184,31,52,.2)}
+.btn:active{transform:scale(.98);box-shadow:none}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--fg);box-shadow:none}
+.btn.danger{background:transparent;color:var(--red);border-color:color-mix(in srgb,var(--red) 45%,var(--line))}
+.btn.danger:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.btn.sm{padding:6px 13px;font-size:.86rem}
+main{padding-block:34px 72px}
+.auth-wrap{max-width:440px;margin:48px auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;display:grid;gap:16px;animation:riseIn .4s var(--ease)}
+.muted{color:var(--muted);margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 24px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.tab{font:600 .95rem var(--body);border:1.5px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:8px 18px;cursor:pointer;white-space:nowrap;transition:background-color .18s var(--ease),color .18s var(--ease),border-color .18s var(--ease),transform .15s var(--ease)}
+.tab:hover{border-color:var(--fg);transform:translateY(-1px)}
+.tab[aria-selected="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.panel{display:grid;gap:24px;animation:riseIn .28s var(--ease)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:16px}
+.grid-2{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+label.f{display:grid;gap:5px;font-weight:700;font-size:.94rem}
+label.f small{font-weight:400;color:var(--muted)}
+input[type=text],input[type=password],input[type=email],input[type=url],input[type=color],select,textarea{
+  font:400 1rem var(--body);color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-width:0;transition:border-color .18s var(--ease),box-shadow .18s var(--ease)
+}
+input[type=color]{height:44px;padding:4px 6px;cursor:pointer}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--sun) 45%,transparent)}
+.banner{padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:.93rem;font-weight:500;animation:riseIn .22s var(--ease)}
+.banner.ok{border-color:#2a7d4f;color:#1d623b}
+@media (prefers-color-scheme:dark) and (min-width:769px){.banner.ok{color:#8ae2ad}}
+.banner.err{border-color:var(--red);color:var(--red)}
+.items-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.item-card{background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s var(--ease),border-color .2s var(--ease)}
+.item-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--fg) 35%,var(--line))}
+.item-thumb{aspect-ratio:4/3;background:linear-gradient(135deg,#3b3a78,#b81f34);overflow:hidden}
+.item-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.item-body{padding:14px;display:grid;gap:8px;flex:1}
+.item-body p{margin:0;color:var(--muted);font-size:.92rem}
+.item-meta{font-size:.82rem;font-weight:700;color:var(--red)}
+.item-actions{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+.list-stack{display:grid;gap:12px}
+.list-row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 16px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.list-row-info{display:grid;gap:2px;min-width:0}
+.list-row-info a{color:var(--red);text-decoration:none;overflow-wrap:anywhere;font-size:.92rem}
+.upload-box{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.preview-thumb{width:120px;height:90px;border-radius:10px;border:1px solid var(--line);overflow:hidden;background:var(--bg);display:grid;place-items:center;font-size:.8rem;color:var(--muted)}
+.preview-thumb img{width:100%;height:100%;object-fit:cover}
+.check-group{display:flex;flex-wrap:wrap;gap:8px}
+.check-opt{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);font-weight:600;font-size:.9rem;cursor:pointer;user-select:none;transition:border-color .16s var(--ease),background-color .16s var(--ease)}
+.check-opt:has(input:checked){border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--bg))}
+.check-opt input{margin:0;accent-color:var(--red)}
+.toggle-row{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.94rem;cursor:pointer}
+.toggle-row input{width:18px;height:18px;accent-color:var(--red);margin:0}
+.ai-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px;border-radius:12px;background:color-mix(in srgb,var(--sun) 12%,var(--bg));border:1px solid color-mix(in srgb,var(--sun) 45%,var(--line))}
+.ai-bar select{flex:1 1 240px}
+.post-card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px}
+.post-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.post-badge{font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--fg);color:var(--bg)}
+.studio-layout{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
+.flyer-preview-wrap{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:12px;justify-items:center}
+#flyerCanvas{width:100%;max-width:460px;height:auto;border-radius:10px;display:block;box-shadow:0 12px 30px rgba(23,32,58,.14)}
+.status-tag{font-size:.78rem;font-weight:700;color:var(--muted)}
+.status-tag.live{color:#1d623b}
+@media (prefers-color-scheme:dark) and (min-width:769px){.status-tag.live{color:#8ae2ad}}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (max-width:640px){
+  .wrap{padding:0 14px}
+  main{padding-block:22px 52px}
+  .auth-wrap{margin:20px auto;padding:20px}
+  .card{padding:16px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:10px}
+  .tab,.btn{min-height:42px}
+  #phoneLabelsList input{min-width:0;flex:1}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="check" aria-hidden="true"></div>
+<header>
+  <div class="wrap topbar">
+    <a class="brand" href="/">Safari with Sophie · Admin</a>
+    <div class="row">
+      <a class="btn ghost sm" href="/">View public site</a>
+      <button type="button" class="btn ghost sm" id="logoutBtn" hidden>Sign out</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="authSection" class="auth-wrap" hidden>
+    <h1 id="authTitle">Admin Sign In</h1>
+    <p class="muted" id="authHint">Enter your admin passcode to manage gallery photos, site contents, contacts, and social links.</p>
+    <form id="authForm" class="list-stack">
+      <label class="f" for="passcodeInput">Admin passcode
+        <input type="password" id="passcodeInput" autocomplete="current-password" required minlength="4">
+      </label>
+      <label class="f" for="passcodeConfirm" id="confirmWrap" hidden>Confirm passcode
+        <input type="password" id="passcodeConfirm" autocomplete="new-password" minlength="8">
+      </label>
+      <div id="authNotice" class="banner err" hidden role="alert"></div>
+      <button type="submit" class="btn" id="authSubmit">Sign in</button>
+    </form>
+  </section>
+
+  <section id="portalSection" hidden>
+    <div class="row" style="justify-content:space-between;align-items:flex-end">
+      <div>
+        <h1>Manage Website</h1>
+        <p class="muted">Changes save directly and appear on the public Safari with Sophie site.</p>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Admin sections">
+      <button type="button" class="tab" role="tab" aria-selected="true" data-tab="gallery">Gallery</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="contents">Site Contents & Tours</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="adverts">Adverts</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="trends">Kenya Tour Trends</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="studio">Flyer & Post Studio</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="contacts">Contacts</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="social">Social Media</button>
+    </div>
+
+    <div id="schemaNotice" class="banner err" hidden role="alert" style="margin-bottom:14px">
+      Run the updated <code>supabase/schema.sql</code> in your Supabase SQL Editor to enable saving Adverts, Kenya Tour Trends, and connected Facebook Pages in Supabase.
+    </div>
+    <div id="globalNotice" class="banner" hidden role="status" style="margin-bottom:18px"></div>
+
+    <!-- TAB 1: GALLERY -->
+    <div id="tab-gallery" class="panel" role="tabpanel">
+      <form id="galleryForm" class="card">
+        <div class="row" style="justify-content:space-between">
+          <h2 id="galleryFormHeading">Add Gallery Photo</h2>
+          <button type="button" class="btn ghost sm" id="galleryCancelBtn" hidden>Cancel edit</button>
+        </div>
+        <div class="grid-2">
+          <label class="f" for="galTitle">Photo title
+            <input type="text" id="galTitle" maxlength="120" required placeholder="e.g. Sunrise over the Mara River">
+          </label>
+          <label class="f" for="galLocation">Location
+            <input type="text" id="galLocation" maxlength="100" placeholder="e.g. Maasai Mara">
+          </label>
+        </div>
+        <label class="f" for="galCaption">Caption
+          <textarea id="galCaption" rows="2" maxlength="400" placeholder="Short description for visitors"></textarea>
+        </label>
+        <div class="grid-2">
+          <label class="f" for="galUrl">Image URL <small>Paste an https:// link or upload an image file</small>
+            <input type="text" id="galUrl" maxlength="500" required placeholder="https://... or upload below">
+          </label>
+          <div class="f">
+            <span>Upload image from device <small>(JPEG, PNG, WebP, GIF up to 4 MB)</small></span>
+            <div class="upload-box">
+              <input type="file" id="galFile" accept="image/jpeg,image/png,image/webp,image/gif">
+              <div class="preview-thumb" id="galPreview">Preview</div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <button type="submit" class="btn" id="gallerySaveBtn">Add to Gallery</button>
+        </div>
+      </form>
+
+      <div class="card">
+        <h2>Gallery Items</h2>
+        <div id="adminGalleryGrid" class="items-grid"></div>
+        <p class="muted" id="adminGalleryEmpty" hidden>No gallery photos yet. Add your first photo above.</p>
+      </div>
+    </div>
+
+    <!-- TAB 2: SITE CONTENTS & TOURS -->
+    <div id="tab-contents" class="panel" role="tabpanel" hidden>
+      <form id="contentsForm" class="card">
+        <h2>Edit Site Contents</h2>
+        <div class="grid-2">
+          <label class="f" for="cBrand">Brand name
+            <input type="text" id="cBrand" maxlength="80" required>
+          </label>
+          <label class="f" for="cHeadline">Hero headline
+            <input type="text" id="cHeadline" maxlength="160" required>
+          </label>
+        </div>
+        <label class="f" for="cSubtitle">Hero intro text
+          <textarea id="cSubtitle" rows="3" maxlength="500"></textarea>
+        </label>
+        <div class="grid-2">
+          <label class="f" for="cPrimaryCta">Primary hero button
+            <input type="text" id="cPrimaryCta" maxlength="40" required>
+          </label>
+          <label class="f" for="cSecondaryCta">Secondary hero button
+            <input type="text" id="cSecondaryCta" maxlength="40" required>
+          </label>
+        </div>
+        <div class="grid-2">
+          <label class="f" for="cToursHeading">Tours section heading
+            <input type="text" id="cToursHeading" maxlength="120" required>
+          </label>
+          <label class="f" for="cGalleryHeading">Gallery section heading
+            <input type="text" id="cGalleryHeading" maxlength="120" required>
+          </label>
+        </div>
+        <label class="f" for="cGallerySub">Gallery subtitle
+          <input type="text" id="cGallerySub" maxlength="280">
+        </label>
+        <div class="grid-2">
+          <label class="f" for="cPlanHeading">Trip planner heading
+            <input type="text" id="cPlanHeading" maxlength="140" required>
+          </label>
+          <label class="f" for="cContactHeading">Contact section heading
+            <input type="text" id="cContactHeading" maxlength="120" required>
+          </label>
+        </div>
+        <label class="f" for="cContactSub">Contact subtitle
+          <input type="text" id="cContactSub" maxlength="280">
+        </label>
+        <div class="row">
+          <button type="submit" class="btn">Save Site Contents</button>
+        </div>
+      </form>
+
+      <form id="tourForm" class="card">
+        <div class="row" style="justify-content:space-between">
+          <h2 id="tourFormHeading">Add Tour</h2>
+          <button type="button" class="btn ghost sm" id="tourCancelBtn" hidden>Cancel edit</button>
+        </div>
+        <div class="grid-2">
+          <label class="f" for="tName">Tour name
+            <input type="text" id="tName" maxlength="100" required placeholder="e.g. Samburu wildlife trail">
+          </label>
+          <label class="f" for="tCategory">Category
+            <input type="text" id="tCategory" maxlength="60" required placeholder="e.g. Wildlife, Coast, Active">
+          </label>
+        </div>
+        <div class="grid-2">
+          <label class="f" for="tDuration">Duration
+            <input type="text" id="tDuration" maxlength="40" required placeholder="e.g. 3 days">
+          </label>
+          <div class="grid-2">
+            <label class="f" for="tColorTop">Sky color
+              <input type="color" id="tColorTop" value="#f7a23b">
+            </label>
+            <label class="f" for="tColorBottom">Hill color
+              <input type="color" id="tColorBottom" value="#8a3b1f">
+            </label>
+          </div>
+        </div>
+        <label class="f" for="tDesc">Description
+          <textarea id="tDesc" rows="2" maxlength="400" required></textarea>
+        </label>
+        <div class="row">
+          <button type="submit" class="btn" id="tourSaveBtn">Add Tour</button>
+        </div>
+      </form>
+
+      <div class="card">
+        <h2>Current Tours</h2>
+        <div id="adminToursList" class="list-stack"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: CONTACTS -->
+    <div id="tab-contacts" class="panel" role="tabpanel" hidden>
+      <form id="contactsForm" class="card">
+        <h2>Edit Contact Details</h2>
+        <div class="grid-2">
+          <label class="f" for="kWhatsapp">WhatsApp number <small>International digits only, e.g. 254712345678</small>
+            <input type="text" id="kWhatsapp" maxlength="24" placeholder="2547XXXXXXXX">
+          </label>
+          <label class="f" for="kEmail">Email address
+            <input type="email" id="kEmail" maxlength="160" placeholder="sophie@example.com">
+          </label>
+        </div>
+        <div class="f">
+          <div class="row" style="justify-content:space-between">
+            <span>Display phone labels <small>Add one or more formatted numbers shown on the contact band</small></span>
+            <button type="button" class="btn ghost sm" id="addPhoneLabelBtn">+ Add phone label</button>
+          </div>
+          <div id="phoneLabelsList" class="list-stack" style="margin-top:6px"></div>
+        </div>
+        <div class="grid-2">
+          <label class="f" for="kLocation">Base location
+            <input type="text" id="kLocation" maxlength="120" placeholder="Nairobi, Kenya">
+          </label>
+          <label class="f" for="kHours">Availability hours
+            <input type="text" id="kHours" maxlength="120" placeholder="Daily, 7:00 AM - 8:00 PM EAT">
+          </label>
+        </div>
+        <div class="row">
+          <button type="submit" class="btn">Save Contacts</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- TAB 4: SOCIAL MEDIA -->
+    <div id="tab-social" class="panel" role="tabpanel" hidden>
+      <div class="card">
+        <div class="row" style="justify-content:space-between;align-items:flex-start">
+          <div>
+            <h2>Facebook Pages · Direct Posting</h2>
+            <p class="muted">Connect a Facebook Page so you can publish flyers, adverts, and Kenya tour trends directly from this portal.</p>
+          </div>
+          <div class="row">
+            <button type="button" class="btn" id="fbConnectOauthBtn">Connect Facebook Account</button>
+            <button type="button" class="btn ghost sm" id="fbDisconnectOauthBtn" hidden>Disconnect Account</button>
+          </div>
+        </div>
+
+        <div class="ai-bar" style="justify-content:space-between">
+          <div style="min-width:0;flex:1 1 280px">
+            <strong style="font-size:.9rem;display:block">Facebook OAuth Redirect URI</strong>
+            <span id="fbCallbackUrlText" class="muted" style="font-size:.84rem;word-break:break-all"></span>
+          </div>
+          <button type="button" class="btn ghost sm" id="copyFbCallbackBtn">Copy Callback URL</button>
+        </div>
+
+        <div id="fbOauthStatusBanner" class="banner" hidden></div>
+
+        <div id="fbOauthPagesWrap" class="list-stack" hidden>
+          <h3>Select a Facebook Page to add</h3>
+          <div id="fbOauthPagesList" class="list-stack"></div>
+        </div>
+
+        <details id="fbManualTokenDetails" style="border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)">
+          <summary style="cursor:pointer;font-weight:700;font-size:.94rem">Or add a Page using Page ID &amp; Page Access Token</summary>
+          <form id="fbTokenForm" class="list-stack" style="margin-top:12px">
+            <div class="grid-2">
+              <label class="f" for="fbPageIdInput">Facebook Page ID <small>Numeric ID from your Page's About section</small>
+                <input type="text" id="fbPageIdInput" maxlength="30" pattern="\d{4,30}" required placeholder="e.g. 123456789012345">
+              </label>
+              <label class="f" for="fbPageTokenInput">Page Access Token <small>Verified server-side and never shown again</small>
+                <input type="password" id="fbPageTokenInput" maxlength="1024" required autocomplete="off" placeholder="Paste Meta Page Access Token">
+              </label>
+            </div>
+            <label class="toggle-row">
+              <input type="checkbox" id="fbAddToMenuCheck" checked>
+              <span>Also add this Facebook Page icon to the public website menu bar</span>
+            </label>
+            <div class="row">
+              <button type="submit" class="btn sm" id="fbTokenSaveBtn">Verify &amp; Add Facebook Page</button>
+            </div>
+          </form>
+        </details>
+
+        <div>
+          <h3 style="margin-bottom:10px">Connected Facebook Pages</h3>
+          <div id="fbConnectedPagesList" class="list-stack"></div>
+          <p class="muted" id="fbConnectedPagesEmpty" hidden>No Facebook Pages connected yet. Connect via Facebook above or add your Page ID &amp; Access Token.</p>
+        </div>
+      </div>
+
+      <form id="socialForm" class="card">
+        <div class="row" style="justify-content:space-between">
+          <h2 id="socialFormHeading">Add Social Media Link</h2>
+          <button type="button" class="btn ghost sm" id="socialCancelBtn" hidden>Cancel edit</button>
+        </div>
+        <div class="grid-2">
+          <label class="f" for="sPlatform">Platform
+            <select id="sPlatform">
+              <option value="Instagram">Instagram</option>
+              <option value="Facebook">Facebook</option>
+              <option value="TikTok">TikTok</option>
+              <option value="YouTube">YouTube</option>
+              <option value="X">X</option>
+              <option value="TripAdvisor">TripAdvisor</option>
+              <option value="Website">Website</option>
+            </select>
+          </label>
+          <label class="f" for="sLabel">Display label
+            <input type="text" id="sLabel" maxlength="80" required placeholder="e.g. @safariwithsophie">
+          </label>
+        </div>
+        <label class="f" for="sUrl">Profile URL
+          <input type="url" id="sUrl" maxlength="500" required placeholder="https://instagram.com/safariwithsophie">
+        </label>
+        <div class="row">
+          <button type="submit" class="btn" id="socialSaveBtn">Add Social Link</button>
+        </div>
+      </form>
+
+      <div class="card">
+        <h2>Active Social Links</h2>
+        <div id="adminSocialList" class="list-stack"></div>
+        <p class="muted" id="adminSocialEmpty" hidden>No social links added yet.</p>
+      </div>
+    </div>
+
+    <!-- TAB 5: ADVERTS -->
+    <div id="tab-adverts" class="panel" role="tabpanel" hidden>
+      <form id="advertForm" class="card">
+        <div class="row" style="justify-content:space-between">
+          <h2 id="advertFormHeading">Create Advert / Special Offer</h2>
+          <button type="button" class="btn ghost sm" id="advertCancelBtn" hidden>Cancel edit</button>
+        </div>
+        <div class="grid-2">
+          <label class="f" for="adTitle">Advert headline
+            <input type="text" id="adTitle" maxlength="120" required placeholder="e.g. Great Migration Early-Bird Safari">
+          </label>
+          <label class="f" for="adBadge">Offer label <small>Optional short tag</small>
+            <input type="text" id="adBadge" maxlength="40" placeholder="e.g. Seasonal Offer">
+          </label>
+        </div>
+        <label class="f" for="adSummary">Advert description
+          <textarea id="adSummary" rows="2" maxlength="400" required placeholder="Highlight what makes this offer special for travellers."></textarea>
+        </label>
+        <div class="grid-2">
+          <label class="f" for="adOfferText">Deal / highlight <small>Optional</small>
+            <input type="text" id="adOfferText" maxlength="120" placeholder="e.g. Save 15% on 4-day Mara bookings before June">
+          </label>
+          <label class="f" for="adCtaLabel">Button text
+            <input type="text" id="adCtaLabel" maxlength="40" placeholder="Book this offer">
+          </label>
+        </div>
+        <div class="grid-2">
+          <label class="f" for="adCtaUrl">Destination link <small>Leave blank to open the Trip Planner</small>
+            <input type="text" id="adCtaUrl" maxlength="500" placeholder="https://... (optional)">
+          </label>
+          <label class="f" for="adAccent">Accent color
+            <input type="color" id="adAccent" value="#b81f34">
+          </label>
+        </div>
+        <div class="grid-2">
+          <label class="f" for="adImageUrl">Banner image URL <small>Optional — paste https:// link or upload</small>
+            <input type="text" id="adImageUrl" maxlength="500" placeholder="https://... (optional)">
+          </label>
+          <div class="f">
+            <span>Upload advert image <small>(up to 4 MB)</small></span>
+            <div class="upload-box">
+              <input type="file" id="adFile" accept="image/jpeg,image/png,image/webp,image/gif">
+              <div class="preview-thumb" id="adPreview">Preview</div>
+            </div>
+          </div>
+        </div>
+        <label class="toggle-row">
+          <input type="checkbox" id="adActive" checked>
+          <span>Show this advert on the public website</span>
+        </label>
+        <div class="row">
+          <button type="submit" class="btn" id="advertSaveBtn">Publish Advert</button>
+        </div>
+      </form>
+
+      <div class="card">
+        <h2>Managed Adverts</h2>
+        <div id="adminAdvertsList" class="items-grid"></div>
+        <p class="muted" id="adminAdvertsEmpty" hidden>No adverts created yet. Add a seasonal promotion or special safari offer above.</p>
+      </div>
+    </div>
+
+    <!-- TAB 6: KENYA TOUR TRENDS -->
+    <div id="tab-trends" class="panel" role="tabpanel" hidden>
+      <form id="trendForm" class="card">
+        <div class="row" style="justify-content:space-between">
+          <h2 id="trendFormHeading">Create Kenya Tour Trend Post</h2>
+          <button type="button" class="btn ghost sm" id="trendCancelBtn" hidden>Cancel edit</button>
+        </div>
+
+        <div class="ai-bar">
+          <select id="trendTemplateSelect" aria-label="Choose a Kenya tour trend starter template">
+            <option value="">Optional: load a Kenya trend post starter...</option>
+            <option value="migration">Maasai Mara · Great Migration Season Update</option>
+            <option value="coast">Diani & South Coast · Beach & Dhow Getaway</option>
+            <option value="amboseli">Amboseli · Clear Kilimanjaro Mornings</option>
+            <option value="conservancy">Laikipia & Mara Conservancies · Low-Crowd Safaris</option>
+          </select>
+          <button type="button" class="btn ghost sm" id="loadTrendTemplateBtn">Load Starter</button>
+        </div>
+
+        <div class="grid-2">
+          <label class="f" for="trTitle">Post title
+            <input type="text" id="trTitle" maxlength="160" required placeholder="e.g. Why conservancies near Maasai Mara are trending this season">
+          </label>
+          <label class="f" for="trRegion">Kenya region
+            <input type="text" id="trRegion" maxlength="80" placeholder="e.g. Maasai Mara, Kenyan Coast, Samburu">
+          </label>
+        </div>
+        <div class="grid-2">
+          <label class="f" for="trSeasonTag">Trend / season tag <small>Optional</small>
+            <input type="text" id="trSeasonTag" maxlength="60" placeholder="e.g. Migration Update, Eco Travel">
+          </label>
+          <label class="f" for="trSummary">Short teaser summary <small>Optional</small>
+            <input type="text" id="trSummary" maxlength="320" placeholder="1-sentence overview shown on the trend card">
+          </label>
+        </div>
+        <label class="f" for="trBody">Full trend post
+          <textarea id="trBody" rows="5" maxlength="4000" required placeholder="Share what is happening on the ground in Kenya, wildlife sightings, weather, or traveller tips."></textarea>
+        </label>
+        <div class="grid-2">
+          <label class="f" for="trImageUrl">Post image URL <small>Optional — paste link or upload</small>
+            <input type="text" id="trImageUrl" maxlength="500" placeholder="https://... (optional)">
+          </label>
+          <div class="f">
+            <span>Upload trend photo <small>(up to 4 MB)</small></span>
+            <div class="upload-box">
+              <input type="file" id="trFile" accept="image/jpeg,image/png,image/webp,image/gif">
+              <div class="preview-thumb" id="trPreview">Preview</div>
+            </div>
+          </div>
+        </div>
+        <label class="toggle-row">
+          <input type="checkbox" id="trPublished" checked>
+          <span>Publish on public site</span>
+        </label>
+        <div class="row">
+          <button type="submit" class="btn" id="trendSaveBtn">Publish Trend Post</button>
+        </div>
+      </form>
+
+      <div class="card">
+        <h2>Kenya Tour Trend Posts</h2>
+        <div id="adminTrendsList" class="list-stack"></div>
+        <p class="muted" id="adminTrendsEmpty" hidden>No Kenya tour trend posts yet. Write a post or load a starter template above.</p>
+      </div>
+    </div>
+
+    <!-- TAB 7: FLYER & POST STUDIO -->
+    <div id="tab-studio" class="panel" role="tabpanel" hidden>
+      <div class="card">
+        <div>
+          <h2>Flyer &amp; Social Post Studio</h2>
+          <p class="muted">Design downloadable safari flyers and generate formatted posts for Instagram, Facebook, TikTok, X, and WhatsApp—directly in your browser.</p>
+        </div>
+
+        <label class="f" for="stSourceSelect">Start from an existing tour, advert, or trend <small>Optional shortcut</small>
+          <select id="stSourceSelect">
+            <option value="">Custom flyer &amp; post</option>
+          </select>
+        </label>
+
+        <div class="studio-layout">
+          <form id="studioForm" class="list-stack">
+            <div class="grid-2">
+              <label class="f" for="stFormat">Flyer size
+                <select id="stFormat">
+                  <option value="1080x1080">Square Post (1080 × 1080)</option>
+                  <option value="1080x1350">Portrait Flyer / Story (1080 × 1350)</option>
+                  <option value="1200x675">Wide Banner (1200 × 675)</option>
+                </select>
+              </label>
+              <label class="f" for="stTheme">Color palette
+                <select id="stTheme">
+                  <option value="savanna">Savanna Night &amp; Gold</option>
+                  <option value="crimson">Maasai Crimson</option>
+                  <option value="coast">Swahili Coast Teal</option>
+                  <option value="earth">Acacia Ochre &amp; Sand</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="grid-2">
+              <label class="f" for="stBadge">Kicker / badge
+                <input type="text" id="stBadge" maxlength="40" value="SPECIAL SAFARI OFFER" placeholder="e.g. KENYA TOUR TREND">
+              </label>
+              <label class="f" for="stHighlight">Offer / duration tag
+                <input type="text" id="stHighlight" maxlength="80" value="3 to 4 Days · Private Guide" placeholder="e.g. Save 15% · July - Oct">
+              </label>
+            </div>
+
+            <label class="f" for="stHeadline">Main headline
+              <input type="text" id="stHeadline" maxlength="100" required value="Maasai Mara Safari" placeholder="e.g. Discover Kenya with Sophie">
+            </label>
+
+            <label class="f" for="stRegion">Park or region <small>Used in social posts &amp; hashtags</small>
+              <input type="text" id="stRegion" maxlength="60" value="Maasai Mara, Kenya" placeholder="e.g. Diani Beach, Amboseli">
+            </label>
+
+            <label class="f" for="stDetails">Flyer highlights / description
+              <textarea id="stDetails" rows="3" maxlength="320" placeholder="Big cats on open plains, sunrise game drives, and handpicked camps planned directly with Sophie.">Big cats on open plains, sunrise game drives, and handpicked camps planned directly with Sophie.</textarea>
+            </label>
+
+            <div class="grid-2">
+              <label class="f" for="stBgSelect">Background visual
+                <select id="stBgSelect">
+                  <option value="">Savanna sunset illustration</option>
+                </select>
+              </label>
+              <label class="f" for="stBgFile">Or upload background photo
+                <input type="file" id="stBgFile" accept="image/jpeg,image/png,image/webp,image/gif">
+              </label>
+            </div>
+
+            <div class="grid-2">
+              <label class="f" for="stCta">Call to action
+                <input type="text" id="stCta" maxlength="100" value="Message Sophie to plan your dates" placeholder="e.g. Book via WhatsApp today">
+              </label>
+              <label class="f" for="stContactLine">Footer contact line
+                <input type="text" id="stContactLine" maxlength="120" placeholder="Phone / WhatsApp &amp; Email">
+              </label>
+            </div>
+          </form>
+
+          <div class="flyer-preview-wrap">
+            <canvas id="flyerCanvas" width="1080" height="1080" aria-label="Live safari flyer preview"></canvas>
+            <div class="row" style="justify-content:center">
+              <button type="button" class="btn" id="downloadFlyerBtn">Download Flyer (PNG)</button>
+              <button type="button" class="btn ghost sm" id="flyerToAdvertBtn">Save to Adverts</button>
+              <button type="button" class="btn ghost sm" id="flyerToGalleryBtn">Save to Gallery</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h2>Social Media Post Generator</h2>
+          <p class="muted">Create tailored posts from the flyer details above—ready to copy for each platform or publish to Tour Trends.</p>
+        </div>
+        <div class="grid-2">
+          <div class="f">
+            <span>Target platforms</span>
+            <div class="check-group" id="stPlatforms">
+              <label class="check-opt"><input type="checkbox" value="Instagram" checked> Instagram</label>
+              <label class="check-opt"><input type="checkbox" value="Facebook" checked> Facebook</label>
+              <label class="check-opt"><input type="checkbox" value="TikTok" checked> TikTok</label>
+              <label class="check-opt"><input type="checkbox" value="X"> X</label>
+              <label class="check-opt"><input type="checkbox" value="WhatsApp" checked> WhatsApp Status</label>
+              <label class="check-opt"><input type="checkbox" value="LinkedIn"> LinkedIn</label>
+            </div>
+          </div>
+          <label class="f" for="stPostStyle">Post style
+            <select id="stPostStyle">
+              <option value="story">Warm Storyteller</option>
+              <option value="offer">Special Offer / Promo</option>
+              <option value="trend">Kenya Tour Trend Update</option>
+              <option value="quick">Short &amp; Punchy</option>
+            </select>
+          </label>
+        </div>
+        <div class="row">
+          <button type="button" class="btn" id="generatePostsBtn">Generate Social Posts</button>
+        </div>
+        <div id="generatedPostsList" class="list-stack"></div>
+      </div>
+
+      <form id="fbPublishCard" class="card">
+        <div class="row" style="justify-content:space-between;align-items:flex-start">
+          <div>
+            <h2>Post Directly to Facebook Page</h2>
+            <p class="muted">Publish your post—with your designed flyer or photo—directly to a connected Facebook Page.</p>
+          </div>
+          <button type="button" class="btn ghost sm" id="fbManagePagesShortcutBtn">Manage Facebook Pages</button>
+        </div>
+
+        <div id="fbNoPageNotice" class="banner err" hidden>
+          No Facebook Page is connected yet. Add your Facebook Page in the <strong>Social Media</strong> tab to publish directly from here.
+        </div>
+
+        <div class="grid-2">
+          <label class="f" for="fbPublishPageSelect">Target Facebook Page
+            <select id="fbPublishPageSelect"></select>
+          </label>
+          <label class="f" for="fbPublishAttachment">Media attachment
+            <select id="fbPublishAttachment">
+              <option value="flyer">Attach designed Flyer from Studio above</option>
+              <option value="url">Attach image URL below</option>
+              <option value="none">Text / link post only (no image)</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="f" for="fbPublishMessage">Facebook post message
+          <textarea id="fbPublishMessage" rows="5" maxlength="5000" placeholder="Write your post or click 'Post to Facebook Page' on any generated post above..."></textarea>
+        </label>
+
+        <div class="grid-2">
+          <label class="f" for="fbPublishLink">Optional booking or website link
+            <input type="url" id="fbPublishLink" maxlength="500" placeholder="https://...">
+          </label>
+          <label class="f" for="fbPublishImageUrl">Attached image URL <small>Used when 'Attach image URL' is selected</small>
+            <input type="text" id="fbPublishImageUrl" maxlength="500" placeholder="https://... or /assets/images/...">
+          </label>
+        </div>
+
+        <div id="fbPublishResultBanner" class="banner ok" hidden></div>
+
+        <div class="row">
+          <button type="submit" class="btn" id="fbPublishBtn">Publish Directly to Facebook</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+// Token kept strictly in memory (never stored in localStorage/sessionStorage)
+let adminToken = localStorage.getItem("sws_admin_token") || null;
+let authNeedsSetup = false;
+let siteState = { contents: {}, contacts: {}, gallery: [], socialLinks: [], tours: [], adverts: [], trendPosts: [] };
+let editingGalleryId = null;
+let editingSocialId = null;
+let editingTourId = null;
+let editingAdvertId = null;
+let editingTrendId = null;
+let studioBgImage = null;
+let studioBgSrc = "";
+let fbPagesState = [];
+let fbAuthState = { oauthConfigured: false, connected: false, userName: "", availablePages: [] };
+let fbPopupRef = null;
+let fbPollTimer = null;
+
+function safeUrl(raw, allowRelativeAsset) {
+  if (typeof raw !== "string") return "";
+  const val = raw.trim();
+  if (!val) return "";
+  if (allowRelativeAsset && /^\/(assets\/images|api\/media)\/[a-zA-Z0-9._-]+$/.test(val)) return val;
+  try {
+    const u = new URL(val);
+    return (u.protocol === "http:" || u.protocol === "https:") ? u.toString() : "";
+  } catch {
+    return "";
+  }
+}
+
+function showNotice(text, kind = "ok") {
+  const el = $("globalNotice");
+  el.textContent = text;
+  el.className = `banner ${kind}`;
+  el.hidden = false;
+}
+
+function clearNotice() {
+  $("globalNotice").hidden = true;
+}
+
+async function api(url, options = {}) {
+  const headers = { ...(options.headers || {}) };
+  if (options.body && !headers["Content-Type"]) {
+    headers["Content-Type"] = "application/json";
+  }
+  if (adminToken) {
+    headers["Authorization"] = `Bearer ${adminToken}`;
+  }
+  const res = await fetch(url, { credentials: "include", cache: "no-store", ...options, headers });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const err = new Error(data.error || "Request failed.");
+    const isAuthEndpoint = url === "/api/admin/login" || url === "/api/admin/setup";
+    if (res.status === 401 && !isAuthEndpoint) {
+      err.isAuthError = true;
+      const wasLoggedIn = Boolean(adminToken || !$("portalSection").hidden);
+      adminToken = null;
+      localStorage.removeItem("sws_admin_token");
+      if (wasLoggedIn && !$("portalSection").hidden) {
+        showAuthGate();
+      }
+    }
+    throw err;
+  }
+  return data;
+}
+
+function showAuthGate(noticeMsg = "") {
+  $("portalSection").hidden = true;
+  $("logoutBtn").hidden = true;
+  $("authSection").hidden = false;
+  if (noticeMsg) {
+    $("authNotice").textContent = noticeMsg;
+    $("authNotice").hidden = false;
+  } else {
+    $("authNotice").hidden = true;
+  }
+  $("passcodeInput").value = "";
+  $("passcodeConfirm").value = "";
+
+  if (authNeedsSetup) {
+    $("authTitle").textContent = "Create Admin Passcode";
+    $("authHint").textContent = "Set your admin passcode (at least 8 characters) to lock this portal before managing content.";
+    $("confirmWrap").hidden = false;
+    $("passcodeConfirm").required = true;
+    $("passcodeInput").minLength = 8;
+    $("passcodeInput").autocomplete = "new-password";
+    $("authSubmit").textContent = "Save Passcode & Enter";
+  } else {
+    $("authTitle").textContent = "Admin Sign In";
+    $("authHint").textContent = "Enter your admin passcode to manage gallery photos, site contents, contacts, and social links.";
+    $("confirmWrap").hidden = true;
+    $("passcodeConfirm").required = false;
+    $("passcodeInput").minLength = 4;
+    $("passcodeInput").autocomplete = "current-password";
+    $("authSubmit").textContent = "Sign in";
+  }
+}
+
+async function showPortal() {
+  await loadSiteData();
+  $("authSection").hidden = true;
+  $("portalSection").hidden = false;
+  $("logoutBtn").hidden = false;
+}
+
+async function initAuth() {
+  try {
+    const status = await api("/api/admin/status");
+    authNeedsSetup = Boolean(status.needsSetup);
+    if (status.authenticated) {
+      if (status.token && !adminToken) {
+        adminToken = status.token;
+        localStorage.setItem("sws_admin_token", status.token);
+      }
+      await showPortal();
+    } else {
+      adminToken = null;
+      localStorage.removeItem("sws_admin_token");
+      showAuthGate();
+    }
+  } catch (err) {
+    adminToken = null;
+    localStorage.removeItem("sws_admin_token");
+    showAuthGate(err.message || "Unable to load admin portal.");
+  }
+}
+
+$("authForm").onsubmit = async e => {
+  e.preventDefault();
+  $("authNotice").hidden = true;
+  const passcode = $("passcodeInput").value;
+  if (authNeedsSetup && passcode !== $("passcodeConfirm").value) {
+    $("authNotice").textContent = "Passcodes do not match.";
+    $("authNotice").hidden = false;
+    return;
+  }
+
+  $("authSubmit").disabled = true;
+  const origLabel = $("authSubmit").textContent;
+  $("authSubmit").textContent = "Signing in...";
+  try {
+    const endpoint = authNeedsSetup ? "/api/admin/setup" : "/api/admin/login";
+    const data = await api(endpoint, { method: "POST", body: JSON.stringify({ passcode }) });
+    adminToken = data.token;
+    localStorage.setItem("sws_admin_token", data.token);
+    authNeedsSetup = false;
+    await showPortal();
+  } catch (err) {
+    adminToken = null;
+    localStorage.removeItem("sws_admin_token");
+    $("authNotice").textContent = err.message;
+    $("authNotice").hidden = false;
+  } finally {
+    $("authSubmit").disabled = false;
+    $("authSubmit").textContent = origLabel;
+  }
+};
+
+$("logoutBtn").onclick = async () => {
+  try { await api("/api/admin/logout", { method: "POST" }); } catch {}
+  adminToken = null;
+  localStorage.removeItem("sws_admin_token");
+  showAuthGate();
+};
+
+function switchTab(target) {
+  clearNotice();
+  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.tab === target)));
+  document.querySelectorAll("[role='tabpanel']").forEach(p => { p.hidden = p.id !== `tab-${target}`; });
+}
+
+// Tabs
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.onclick = () => switchTab(tab.dataset.tab);
+});
+
+async function loadSiteData() {
+  const data = await api("/api/site");
+  siteState = data;
+  let fbSchemaNeedsUpdate = false;
+  try {
+    fbSchemaNeedsUpdate = await loadFacebookData();
+  } catch (err) {
+    console.warn("Facebook data load skipped:", err?.message || err);
+  }
+  $("schemaNotice").hidden = !(data.schemaNeedsUpdate || fbSchemaNeedsUpdate);
+  fillContentsForm();
+  fillContactsForm();
+  renderAdminGallery();
+  renderAdminSocials();
+  renderAdminTours();
+  renderAdminAdverts();
+  renderAdminTrends();
+  populateStudioSources();
+  initStudioContactLine();
+  drawFlyer();
+}
+
+// 1. GALLERY
+function updateGalPreview(url) {
+  const box = $("galPreview");
+  box.textContent = "";
+  const safe = safeUrl(url, true);
+  if (!safe) {
+    box.textContent = "Preview";
+    return;
+  }
+  const img = document.createElement("img");
+  img.src = safe;
+  img.alt = "Gallery preview";
+  img.referrerPolicy = "no-referrer";
+  img.onerror = () => { box.textContent = "Invalid URL"; };
+  box.appendChild(img);
+}
+
+$("galUrl").oninput = e => updateGalPreview(e.target.value);
+
+$("galFile").onchange = async e => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  if (file.size > 4 * 1024 * 1024) {
+    showNotice("Please choose an image smaller than 4 MB.", "err");
+    e.target.value = "";
+    return;
+  }
+  clearNotice();
+  $("gallerySaveBtn").disabled = true;
+  try {
+    const base64 = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const res = String(reader.result || "");
+        resolve(res.split(",")[1] || "");
+      };
+      reader.onerror = () => reject(new Error("Could not read file."));
+      reader.readAsDataURL(file);
+    });
+    const uploaded = await api("/api/admin/upload", {
+      method: "POST",
+      body: JSON.stringify({ filename: file.name, mimeType: file.type, dataBase64: base64 })
+    });
+    $("galUrl").value = uploaded.url;
+    updateGalPreview(uploaded.url);
+    showNotice("Image uploaded and ready to add to gallery.", "ok");
+  } catch (err) {
+    showNotice(err.message, "err");
+  } finally {
+    $("gallerySaveBtn").disabled = false;
+  }
+};
+
+function resetGalleryForm() {
+  editingGalleryId = null;
+  $("galleryForm").reset();
+  $("galleryFormHeading").textContent = "Add Gallery Photo";
+  $("gallerySaveBtn").textContent = "Add to Gallery";
+  $("galleryCancelBtn").hidden = true;
+  updateGalPreview("");
+}
+
+$("galleryCancelBtn").onclick = resetGalleryForm;
+
+$("galleryForm").onsubmit = async e => {
+  e.preventDefault();
+  clearNotice();
+  const payload = {
+    title: $("galTitle").value,
+    location: $("galLocation").value,
+    caption: $("galCaption").value,
+    image_url: $("galUrl").value
+  };
+  try {
+    if (editingGalleryId) {
+      await api(`/api/admin/gallery/${encodeURIComponent(editingGalleryId)}`, {
+        method: "PUT",
+        body: JSON.stringify(payload)
+      });
+      showNotice("Gallery item updated.", "ok");
+    } else {
+      await api("/api/admin/gallery", { method: "POST", body: JSON.stringify(payload) });
+      showNotice("Gallery item added.", "ok");
+    }
+    resetGalleryForm();
+    await loadSiteData();
+  } catch (err) {
+    showNotice(err.message, "err");
+  }
+};
+
+function renderAdminGallery() {
+  const grid = $("adminGalleryGrid");
+  const empty = $("adminGalleryEmpty");
+  grid.textContent = "";
+  const items = siteState.gallery || [];
+  empty.hidden = items.length > 0;
+
+  items.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "item-card";
+
+    const thumb = document.createElement("div");
+    thumb.className = "item-thumb";
+    const src = safeUrl(item.image_url, true);
+    if (src) {
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = item.title;
+      img.referrerPolicy = "no-referrer";
+      thumb.appendChild(img);
+    }
+
+    const body = document.createElement("div");
+    body.className = "item-body";
+    if (item.location) {
+      const meta = document.createElement("span");
+      meta.className = "item-meta";
+      meta.textContent = item.location;
+      body.appendChild(meta);
+    }
+    const h3 = document.createElement("h3");
+    h3.textContent = item.title;
+    body.appendChild(h3);
+    if (item.caption) {
+      const p = document.createElement("p");
+      p.textContent = item.caption;
+      body.appendChild(p);
+    }
+
+    const actions = document.createElement("div");
+    actions.className = "item-actions";
+    const editBtn = document.createElement("button");
+    editBtn.type = "button";
+    editBtn.className = "btn ghost sm";
+    editBtn.textContent = "Edit";
+    editBtn.onclick = () => {
+      editingGalleryId = item.id;
+      $("galTitle").value = item.title || "";
+      $("galLocation").value = item.location || "";
+      $("galCaption").value = item.caption || "";
+      $("galUrl").value = item.image_url || "";
+      updateGalPreview(item.image_url || "");
+      $("galleryFormHeading").textContent = "Edit Gallery Photo";
+      $("gallerySaveBtn").textContent = "Save Changes";
+      $("galleryCancelBtn").hidden = false;
+      $("galTitle").focus();
+    };
+
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "btn danger sm";
+    delBtn.textContent = "Delete";
+    delBtn.onclick = async () => {
+      try {
+        await api(`/api/admin/gallery/${encodeURIComponent(item.id)}`, { method: "DELETE" });
+        if (editingGalleryId === item.id) resetGalleryForm();
+        showNotice("Gallery photo removed.", "ok");
+        await loadSiteData();
+      } catch (err) {
+        showNotice(err.message, "err");
+      }
+    };
+
+    actions.append(editBtn, delBtn);
+    body.appendChild(actions);
+    card.append(thumb, body);
+    grid.appendChild(card);
+  });
+}
+
+// 2. SITE CONTENTS & TOURS
+function fillContentsForm() {
+  const c = siteState.contents || {};
+  $("cBrand").value = c.brand_name || "";
+  $("cHeadline").value = c.hero_headline || "";
+  $("cSubtitle").value = c.hero_subtitle || "";
+  $("cPrimaryCta").value = c.hero_primary_cta || "";
+  $("cSecondaryCta").value = c.hero_secondary_cta || "";
+  $("cToursHeading").value = c.tours_heading || "";
+  $("cGalleryHeading").value = c.gallery_heading || "";
+  $("cGallerySub").value = c.gallery_subtitle || "";
+  $("cPlanHeading").value = c.plan_heading || "";
+  $("cContactHeading").value = c.contact_heading || "";
+  $("cContactSub").value = c.contact_subtitle || "";
+}
+
+$("contentsForm").onsubmit = async e => {
+  e.preventDefault();
+  clearNotice();
+  const payload = {
+    brand_name: $("cBrand").value,
+    hero_headline: $("cHeadline").value,
+    hero_subtitle: $("cSubtitle").value,
+    hero_primary_cta: $("cPrimaryCta").value,
+    hero_secondary_cta: $("cSecondaryCta").value,
+    tours_heading: $("cToursHeading").value,
+    gallery_heading: $("cGalleryHeading").value,
+    gallery_subtitle: $("cGallerySub").value,
+    plan_heading: $("cPlanHeading").value,
+    contact_heading: $("cContactHeading").value,
+    contact_subtitle: $("cContactSub").value
+  };
+  try {
+    await api("/api/admin/contents", { method: "PUT", body: JSON.stringify(payload) });
+    showNotice("Site contents saved.", "ok");
+    await loadSiteData();
+  } catch (err) {
+    showNotice(err.message, "err");
+  }
+};
+
+function resetTourForm() {
+  editingTourId = null;
+  $("tourForm").reset();
+  $("tColorTop").value = "#f7a23b";
+  $("tColorBottom").value = "#8a3b1f";
+  $("tourFormHeading").textContent = "Add Tour";
+  $("tourSaveBtn").textContent = "Add Tour";
+  $("tourCancelBtn").hidden = true;
+}
+
+$("tourCancelBtn").onclick = resetTourForm;
+
+$("tourForm").onsubmit = async e => {
+  e.preventDefault();
+  clearNotice();
+  const payload = {
+    name: $("tName").value,
+    category: $("tCategory").value,
+    duration: $("tDuration").value,
+    description: $("tDesc").value,
+    color_top: $("tColorTop").value,
+    color_bottom: $("tColorBottom").value
+  };
+  try {
+    if (editingTourId) {
+      await api(`/api/admin/tours/${encodeURIComponent(editingTourId)}`, {
+        method: "PUT",
+        body: JSON.stringify(payload)
+      });
+      showNotice("Tour updated.", "ok");
+    } else {
+      await api("/api/admin/tours", { method: "POST", body: JSON.stringify(payload) });
+      showNotice("Tour added.", "ok");
+    }
+    resetTourForm();
+    await loadSiteData();
+  } catch (err) {
+    showNotice(err.message, "err");
+  }
+};
+
+function renderAdminTours() {
+  const list = $("adminToursList");
+  list.textContent = "";
+  (siteState.tours || []).forEach(t => {
+    const row = document.createElement("div");
+    row.className = "list-row";
+    const info = document.createElement("div");
+    info.className = "list-row-info";
+    const title = document.createElement("strong");
+    title.textContent = `${t.name} · ${t.category} (${t.duration})`;
+    const desc = document.createElement("span");
+    desc.className = "muted";
+    desc.textContent = t.description;
+    info.append(title, desc);
+
+    const actions = document.createElement("div");
+    actions.className = "row";
+    const editBtn = document.createElement("button");
+    editBtn.type = "button";
+    editBtn.className = "btn ghost sm";
+    editBtn.textContent = "Edit";
+    editBtn.onclick = () => {
+      editingTourId = t.id;
+      $("tName").value = t.name || "";
+      $("tCategory").value = t.category || "";
+      $("tDuration").value = t.duration || "";
+      $("tDesc").value = t.description || "";
+      $("tColorTop").value = t.color_top || "#f7a23b";
+      $("tColorBottom").value = t.color_bottom || "#8a3b1f";
+      $("tourFormHeading").textContent = "Edit Tour";
+      $("tourSaveBtn").textContent = "Save Tour";
+      $("tourCancelBtn").hidden = false;
+      $("tName").focus();
+    };
+
+    const studioBtn = document.createElement("button");
+    studioBtn.type = "button";
+    studioBtn.className = "btn ghost sm";
+    studioBtn.textContent = "Flyer & Post";
+    studioBtn.onclick = () => openStudioWithData({
+      badge: `${(t.category || "SAFARI").toUpperCase()} TOUR`,
+      headline: t.name,
+      highlight: t.duration,
+      region: `${t.name}, Kenya`,
+      details: t.description
+    });
+
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "btn danger sm";
+    delBtn.textContent = "Delete";
+    delBtn.onclick = async () => {
+      try {
+        await api(`/api/admin/tours/${encodeURIComponent(t.id)}`, { method: "DELETE" });
+        if (editingTourId === t.id) resetTourForm();
+        showNotice("Tour deleted.", "ok");
+        await loadSiteData();
+      } catch (err) {
+        showNotice(err.message, "err");
+      }
+    };
+
+    actions.append(editBtn, studioBtn, delBtn);
+    row.append(info, actions);
+    list.appendChild(row);
+  });
+}
+
+// 3. CONTACTS
+function addPhoneLabelRow(value = "", focusNew = false) {
+  const list = $("phoneLabelsList");
+  if (list.children.length >= 10) {
+    showNotice("You can add up to 10 display phone labels.", "err");
+    return;
+  }
+  const row = document.createElement("div");
+  row.className = "row";
+  row.style.flexWrap = "nowrap";
+
+  const input = document.createElement("input");
+  input.type = "text";
+  input.maxLength = 60;
+  input.placeholder = "+254 712 345 678 (WhatsApp)";
+  input.value = value;
+  input.setAttribute("aria-label", "Display phone label");
+
+  const removeBtn = document.createElement("button");
+  removeBtn.type = "button";
+  removeBtn.className = "btn danger sm";
+  removeBtn.textContent = "Remove";
+  removeBtn.onclick = () => {
+    row.remove();
+    if ($("phoneLabelsList").children.length === 0) addPhoneLabelRow("");
+  };
+
+  row.append(input, removeBtn);
+  list.appendChild(row);
+  if (focusNew) input.focus();
+}
+
+$("addPhoneLabelBtn").onclick = () => addPhoneLabelRow("", true);
+
+function fillContactsForm() {
+  const k = siteState.contacts || {};
+  $("kWhatsapp").value = k.whatsapp || "";
+  $("kEmail").value = k.email || "";
+  $("kLocation").value = k.location || "";
+  $("kHours").value = k.hours || "";
+
+  const list = $("phoneLabelsList");
+  list.textContent = "";
+  const labels = Array.isArray(k.phone_labels) && k.phone_labels.length
+    ? k.phone_labels
+    : (k.phone_display ? [k.phone_display] : []);
+  if (labels.length) {
+    labels.forEach(lbl => addPhoneLabelRow(lbl));
+  } else {
+    addPhoneLabelRow("");
+  }
+}
+
+$("contactsForm").onsubmit = async e => {
+  e.preventDefault();
+  clearNotice();
+  const phone_labels = [...$("phoneLabelsList").querySelectorAll("input")]
+    .map(inp => inp.value.trim())
+    .filter(Boolean);
+  const payload = {
+    whatsapp: $("kWhatsapp").value,
+    phone_labels,
+    email: $("kEmail").value,
+    location: $("kLocation").value,
+    hours: $("kHours").value
+  };
+  try {
+    await api("/api/admin/contacts", { method: "PUT", body: JSON.stringify(payload) });
+    showNotice("Contact details updated.", "ok");
+    await loadSiteData();
+  } catch (err) {
+    showNotice(err.message, "err");
+  }
+};
+
+// 4. SOCIAL MEDIA
+function resetSocialForm() {
+  editingSocialId = null;
+  $("socialForm").reset();
+  $("socialFormHeading").textContent = "Add Social Media Link";
+  $("socialSaveBtn").textContent = "Add Social Link";
+  $("socialCancelBtn").hidden = true;
+}
+
+$("socialCancelBtn").onclick = resetSocialForm;
+
+$("socialForm").onsubmit = async e => {
+  e.preventDefault();
+  clearNotice();
+  const payload = {
+    platform: $("sPlatform").value,
+    label: $("sLabel").value,
+    url: $("sUrl").value
+  };
+  try {
+    if (editingSocialId) {
+      await api(`/api/admin/social/${encodeURIComponent(editingSocialId)}`, {
+        method: "PUT",
+        body: JSON.stringify(payload)
+      });
+      showNotice("Social link updated.", "ok");
+    } else {
+      await api("/api/admin/social", { method: "POST", body: JSON.stringify(payload) });
+      showNotice("Social link added.", "ok");
+    }
+    resetSocialForm();
+    await loadSiteData();
+  } catch (err) {
+    showNotice(err.message, "err");
+  }
+};
+
+function renderAdminSocials() {
+  const list = $("adminSocialList");
+  const empty = $("adminSocialEmpty");
+  list.textContent = "";
+  const items = siteState.socialLinks || [];
+  empty.hidden = items.length > 0;
+
+  items.forEach(s => {
+    const row = document.createElement("div");
+    row.className = "list-row";
+    const info = document.createElement("div");
+    info.className = "list-row-info";
+    const strong = document.createElement("strong");
+    strong.textContent = `${s.platform} · ${s.label}`;
+    const link = document.createElement("a");
+    const safe = safeUrl(s.url, false);
+    link.href = safe || "#";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = s.url;
+    info.append(strong, link);
+
+    const actions = document.createElement("div");
+    actions.className = "row";
+    const editBtn = document.createElement("button");
+    editBtn.type = "button";
+    editBtn.className = "btn ghost sm";
+    editBtn.textContent = "Edit";
+    editBtn.onclick = () => {
+      editingSocialId = s.id;
+      $("sPlatform").value = s.platform || "Instagram";
+      $("sLabel").value = s.label || "";
+      $("sUrl").value = s.url || "";
+      $("socialFormHeading").textContent = "Edit Social Media Link";
+      $("socialSaveBtn").textContent = "Save Social Link";
+      $("socialCancelBtn").hidden = false;
+      $("sLabel").focus();
+    };
+
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "btn danger sm";
+    delBtn.textContent = "Delete";
+    delBtn.onclick = async () => {
+      try {
+        await api(`/api/admin/social/${encodeURIComponent(s.id)}`, { method: "DELETE" });
+        if (editingSocialId === s.id) resetSocialForm();
+        showNotice("Social link removed.", "ok");
+        await loadSiteData();
+      } catch (err) {
+        showNotice(err.message, "err");
+      }
+    };
+
+    actions.append(editBtn, delBtn);
+    row.append(info, actions);
+    list.appendChild(row);
+  });
+}
+
+// Shared image preview & device upload binder
+function updateThumbPreview(boxEl, url) {
+  boxEl.textContent = "";
+  const safe = safeUrl(url, true);
+  if (!safe) {
+    boxEl.textContent = "Preview";
+    return;
+  }
+  const img = document.createElement("img");
+  img.src = safe;
+  img.alt = "Image preview";
+  img.referrerPolicy = "no-referrer";
+  img.onerror = () => { boxEl.textContent = "Invalid URL"; };
+  boxEl.appendChild(img);
+}
+
+function bindImageUploader(fileInput, urlInput, previewBox, disableBtn) {
+  urlInput.oninput = e => updateThumbPreview(previewBox, e.target.value);
+  fileInput.onchange = async e => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 4 * 1024 * 1024) {
+      showNotice("Please choose an image smaller than 4 MB.", "err");
+      e.target.value = "";
+      return;
+    }
+    clearNotice();
+    disableBtn.disabled = true;
+    try {
+      const base64 = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const res = String(reader.result || "");
+          resolve(res.split(",")[1] || "");
+        };
+        reader.onerror = () => reject(new Error("Could not read file."));
+        reader.readAsDataURL(file);
+      });
+      const uploaded = await api("/api/admin/upload", {
+        method: "POST",
+        body: JSON.stringify({ filename: file.name, mimeType: file.type, dataBase64: base64 })
+      });
+      urlInput.value = uploaded.url;
+      updateThumbPreview(previewBox, uploaded.url);
+      showNotice("Image uploaded and attached.", "ok");
+    } catch (err) {
+      showNotice(err.message, "err");
+    } finally {
+      disableBtn.disabled = false;
+    }
+  };
+}
+
+function openStudioWithData({ badge = "", headline = "", highlight = "", region = "", details = "", imageUrl = "" }) {
+  if (badge) $("stBadge").value = badge;
+  if (headline) $("stHeadline").value = headline;
+  if (highlight) $("stHighlight").value = highlight;
+  if (region) $("stRegion").value = region;
+  if (details) $("stDetails").value = details;
+  if (imageUrl) {
+    loadStudioBgFromUrl(imageUrl);
+  }
+  switchTab("studio");
+  drawFlyer();
+  generateStudioPosts();
+}
+
+// 5. ADVERTS
+bindImageUploader($("adFile"), $("adImageUrl"), $("adPreview"), $("advertSaveBtn"));
+
+function resetAdvertForm() {
+  editingAdvertId = null;
+  $("advertForm").reset();
+  $("adAccent").value = "#b81f34";
+  $("adActive").checked = true;
+  $("advertFormHeading").textContent = "Create Advert / Special Offer";
+  $("advertSaveBtn").textContent = "Publish Advert";
+  $("advertCancelBtn").hidden = true;
+  updateThumbPreview($("adPreview"), "");
+}
+
+$("advertCancelBtn").onclick = resetAdvertForm;
+
+$("advertForm").onsubmit = async e => {
+  e.preventDefault();
+  clearNotice();
+  const payload = {
+    title: $("adTitle").value,
+    badge: $("adBadge").value,
+    summary: $("adSummary").value,
+    offer_text: $("adOfferText").value,
+    cta_label: $("adCtaLabel").value,
+    cta_url: $("adCtaUrl").value,
+    image_url: $("adImageUrl").value,
+    accent_color: $("adAccent").value,
+    is_active: $("adActive").checked
+  };
+  try {
+    if (editingAdvertId) {
+      await api(`/api/admin/adverts/${encodeURIComponent(editingAdvertId)}`, {
+        method: "PUT",
+        body: JSON.stringify(payload)
+      });
+      showNotice("Advert updated.", "ok");
+    } else {
+      await api("/api/admin/adverts", { method: "POST", body: JSON.stringify(payload) });
+      showNotice("Advert published.", "ok");
+    }
+    resetAdvertForm();
+    await loadSiteData();
+  } catch (err) {
+    showNotice(err.message, "err");
+  }
+};
+
+function renderAdminAdverts() {
+  const list = $("adminAdvertsList");
+  const empty = $("adminAdvertsEmpty");
+  list.textContent = "";
+  const items = siteState.adverts || [];
+  empty.hidden = items.length > 0;
+
+  items.forEach(ad => {
+    const card = document.createElement("article");
+    card.className = "item-card";
+
+    const safeImg = safeUrl(ad.image_url, true);
+    if (safeImg) {
+      const thumb = document.createElement("div");
+      thumb.className = "item-thumb";
+      const img = document.createElement("img");
+      img.src = safeImg;
+      img.alt = ad.title;
+      img.referrerPolicy = "no-referrer";
+      thumb.appendChild(img);
+      card.appendChild(thumb);
+    }
+
+    const body = document.createElement("div");
+    body.className = "item-body";
+
+    const status = document.createElement("span");
+    status.className = `status-tag ${ad.is_active !== false ? "live" : ""}`;
+    status.textContent = [ad.is_active !== false ? "Live" : "Paused", ad.badge].filter(Boolean).join(" · ");
+    body.appendChild(status);
+
+    const h3 = document.createElement("h3");
+    h3.textContent = ad.title;
+    body.appendChild(h3);
+
+    if (ad.offer_text) {
+      const offer = document.createElement("span");
+      offer.className = "item-meta";
+      offer.textContent = ad.offer_text;
+      body.appendChild(offer);
+    }
+
+    const p = document.createElement("p");
+    p.textContent = ad.summary;
+    body.appendChild(p);
+
+    const actions = document.createElement("div");
+    actions.className = "item-actions";
+    actions.style.flexWrap = "wrap";
+
+    const editBtn = document.createElement("button");
+    editBtn.type = "button";
+    editBtn.className = "btn ghost sm";
+    editBtn.textContent = "Edit";
+    editBtn.onclick = () => {
+      editingAdvertId = ad.id;
+      $("adTitle").value = ad.title || "";
+      $("adBadge").value = ad.badge || "";
+      $("adSummary").value = ad.summary || "";
+      $("adOfferText").value = ad.offer_text || "";
+      $("adCtaLabel").value = ad.cta_label || "";
+      $("adCtaUrl").value = ad.cta_url || "";
+      $("adImageUrl").value = ad.image_url || "";
+      $("adAccent").value = ad.accent_color || "#b81f34";
+      $("adActive").checked = ad.is_active !== false;
+      updateThumbPreview($("adPreview"), ad.image_url || "");
+      $("advertFormHeading").textContent = "Edit Advert";
+      $("advertSaveBtn").textContent = "Save Advert";
+      $("advertCancelBtn").hidden = false;
+      $("adTitle").focus();
+    };
+
+    const studioBtn = document.createElement("button");
+    studioBtn.type = "button";
+    studioBtn.className = "btn ghost sm";
+    studioBtn.textContent = "Flyer & Post";
+    studioBtn.onclick = () => {
+      openStudioWithData({
+        badge: ad.badge || "FEATURED OFFER",
+        headline: ad.title,
+        highlight: ad.offer_text || ad.cta_label || "",
+        region: "Kenya",
+        details: ad.summary,
+        imageUrl: ad.image_url || ""
+      });
+    };
+
+    const fbPostBtn = document.createElement("button");
+    fbPostBtn.type = "button";
+    fbPostBtn.className = "btn ghost sm";
+    fbPostBtn.textContent = "Post to Facebook";
+    fbPostBtn.onclick = () => {
+      openFacebookPublisherWith({
+        badge: ad.badge || "FEATURED OFFER",
+        headline: ad.title,
+        highlight: ad.offer_text || ad.cta_label || "",
+        region: "Kenya",
+        details: ad.summary,
+        imageUrl: ad.image_url || "",
+        link: ad.cta_url || "",
+        message: [
+          ad.badge ? `${ad.badge}: ${ad.title}` : ad.title,
+          ad.offer_text ? `✨ ${ad.offer_text}` : "",
+          ad.summary,
+          `👉 ${ad.cta_label || "Book with Sophie"}`,
+          "#SafariWithSophie #KenyaSafari #MagicalKenya"
+        ].filter(Boolean).join("\n\n")
+      });
+    };
+
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "btn danger sm";
+    delBtn.textContent = "Delete";
+    delBtn.onclick = async () => {
+      try {
+        await api(`/api/admin/adverts/${encodeURIComponent(ad.id)}`, { method: "DELETE" });
+        if (editingAdvertId === ad.id) resetAdvertForm();
+        showNotice("Advert deleted.", "ok");
+        await loadSiteData();
+      } catch (err) {
+        showNotice(err.message, "err");
+      }
+    };
+
+    actions.append(editBtn, studioBtn, fbPostBtn, delBtn);
+    body.appendChild(actions);
+    card.appendChild(body);
+    list.appendChild(card);
+  });
+}
+
+// 6. KENYA TOUR TRENDS
+bindImageUploader($("trFile"), $("trImageUrl"), $("trPreview"), $("trendSaveBtn"));
+
+const TREND_STARTERS = {
+  migration: {
+    title: "Maasai Mara River Crossings & Conservancy Sightings",
+    region: "Maasai Mara",
+    season_tag: "Migration Season",
+    summary: "Herds are building along the Talek and Mara Rivers, while neighbouring conservancies offer quiet big-cat sightings away from crowds.",
+    body: "Morning and late-afternoon game drives across the Mara reserve and surrounding conservancies are delivering memorable wildlife viewing. Alongside river crossings, pride activity near the open plains remains strong.\n\nBooking a private guide early allows flexible pacing at sunrise and sunset, plus easy combinations with Lake Nakuru or Amboseli."
+  },
+  coast: {
+    title: "Nairobi-to-Diani Rail & Swahili Coast Escapes",
+    region: "Diani & South Coast",
+    season_tag: "Coast Trend",
+    summary: "More travellers are pairing a 3-day bush safari with an easy SGR train hop to Diani's white sand and traditional dhow sails.",
+    body: "Combining wildlife parks with a few unhurried days on the Kenyan coast is one of this season's favourite itineraries. Travellers enjoy coral-reef snorkelling, sunset dhow sailing, and Swahili coastal cuisine.\n\nDiani Beach pairs naturally after Maasai Mara or Tsavo/Amboseli without long return road transfers."
+  },
+  amboseli: {
+    title: "Clear Kilimanjaro Mornings & Large Elephant Herds in Amboseli",
+    region: "Amboseli National Park",
+    season_tag: "Wildlife Highlight",
+    summary: "Crisp early mornings are framing Mount Kilimanjaro behind Amboseli's elephant families crossing the swamps.",
+    body: "Amboseli continues to stand out for photography and family-friendly safaris. Early starts between 6:30 AM and 9:00 AM give the best chance of cloud-free views of Kilimanjaro.\n\nTwo to three days in the park allows unhurried drives around Observation Hill and the seasonal wetlands."
+  },
+  conservancy: {
+    title: "Community Conservancies & Walking Safaris Rising in Popularity",
+    region: "Laikipia & Samburu",
+    season_tag: "Eco Travel",
+    summary: "Travellers are increasingly choosing guided walks, cycling in Hell's Gate, and community conservancy stays across Kenya.",
+    body: "Beyond classic game drives, visitors are asking for active and conservation-focused experiences: guided bush walks, cycling alongside plains wildlife in Hell's Gate, and visiting northern Kenya's Samburu and Laikipia reserves.\n\nThese routes support local communities directly while offering peaceful wildlife encounters."
+  }
+};
+
+function resetTrendForm() {
+  editingTrendId = null;
+  $("trendForm").reset();
+  $("trPublished").checked = true;
+  $("trendFormHeading").textContent = "Create Kenya Tour Trend Post";
+  $("trendSaveBtn").textContent = "Publish Trend Post";
+  $("trendCancelBtn").hidden = true;
+  updateThumbPreview($("trPreview"), "");
+}
+
+$("trendCancelBtn").onclick = resetTrendForm;
+
+$("loadTrendTemplateBtn").onclick = () => {
+  const key = $("trendTemplateSelect").value;
+  if (!key || !TREND_STARTERS[key]) {
+    showNotice("Select a starter template first.", "err");
+    return;
+  }
+  const t = TREND_STARTERS[key];
+  $("trTitle").value = t.title;
+  $("trRegion").value = t.region;
+  $("trSeasonTag").value = t.season_tag;
+  $("trSummary").value = t.summary;
+  $("trBody").value = t.body;
+  showNotice("Starter template loaded. Customise it and click Publish Trend Post.", "ok");
+};
+
+$("trendForm").onsubmit = async e => {
+  e.preventDefault();
+  clearNotice();
+  const payload = {
+    title: $("trTitle").value,
+    region: $("trRegion").value,
+    season_tag: $("trSeasonTag").value,
+    summary: $("trSummary").value,
+    body: $("trBody").value,
+    image_url: $("trImageUrl").value,
+    is_published: $("trPublished").checked
+  };
+  try {
+    if (editingTrendId) {
+      await api(`/api/admin/trends/${encodeURIComponent(editingTrendId)}`, {
+        method: "PUT",
+        body: JSON.stringify(payload)
+      });
+      showNotice("Kenya tour trend post updated.", "ok");
+    } else {
+      await api("/api/admin/trends", { method: "POST", body: JSON.stringify(payload) });
+      showNotice("Kenya tour trend post published.", "ok");
+    }
+    resetTrendForm();
+    await loadSiteData();
+  } catch (err) {
+    showNotice(err.message, "err");
+  }
+};
+
+function renderAdminTrends() {
+  const list = $("adminTrendsList");
+  const empty = $("adminTrendsEmpty");
+  list.textContent = "";
+  const items = siteState.trendPosts || [];
+  empty.hidden = items.length > 0;
+
+  items.forEach(post => {
+    const row = document.createElement("div");
+    row.className = "list-row";
+    const info = document.createElement("div");
+    info.className = "list-row-info";
+
+    const meta = document.createElement("span");
+    meta.className = `status-tag ${post.is_published !== false ? "live" : ""}`;
+    meta.textContent = [post.is_published !== false ? "Published" : "Draft", post.region, post.season_tag].filter(Boolean).join(" · ");
+
+    const title = document.createElement("strong");
+    title.textContent = post.title;
+
+    const teaser = document.createElement("span");
+    teaser.className = "muted";
+    teaser.textContent = post.summary || (post.body || "").slice(0, 140);
+
+    info.append(meta, title, teaser);
+
+    const actions = document.createElement("div");
+    actions.className = "row";
+
+    const editBtn = document.createElement("button");
+    editBtn.type = "button";
+    editBtn.className = "btn ghost sm";
+    editBtn.textContent = "Edit";
+    editBtn.onclick = () => {
+      editingTrendId = post.id;
+      $("trTitle").value = post.title || "";
+      $("trRegion").value = post.region || "";
+      $("trSeasonTag").value = post.season_tag || "";
+      $("trSummary").value = post.summary || "";
+      $("trBody").value = post.body || "";
+      $("trImageUrl").value = post.image_url || "";
+      $("trPublished").checked = post.is_published !== false;
+      updateThumbPreview($("trPreview"), post.image_url || "");
+      $("trendFormHeading").textContent = "Edit Kenya Tour Trend Post";
+      $("trendSaveBtn").textContent = "Save Trend Post";
+      $("trendCancelBtn").hidden = false;
+      $("trTitle").focus();
+    };
+
+    const studioBtn = document.createElement("button");
+    studioBtn.type = "button";
+    studioBtn.className = "btn ghost sm";
+    studioBtn.textContent = "Flyer & Post";
+    studioBtn.onclick = () => {
+      openStudioWithData({
+        badge: post.season_tag ? post.season_tag.toUpperCase() : "KENYA TOUR TREND",
+        headline: post.title,
+        highlight: post.region || "Kenya",
+        region: post.region || "Kenya",
+        details: post.summary || (post.body || "").slice(0, 220),
+        imageUrl: post.image_url || ""
+      });
+    };
+
+    const fbPostBtn = document.createElement("button");
+    fbPostBtn.type = "button";
+    fbPostBtn.className = "btn ghost sm";
+    fbPostBtn.textContent = "Post to Facebook";
+    fbPostBtn.onclick = () => {
+      openFacebookPublisherWith({
+        badge: post.season_tag ? post.season_tag.toUpperCase() : "KENYA TOUR TREND",
+        headline: post.title,
+        highlight: post.region || "Kenya",
+        region: post.region || "Kenya",
+        details: post.summary || (post.body || "").slice(0, 220),
+        imageUrl: post.image_url || "",
+        link: `${window.location.origin}/#trends`,
+        message: [
+          `Kenya Tour Trend · ${post.region || "Kenya"}`,
+          post.title,
+          post.summary || post.body,
+          "#KenyaTravelTrends #SafariWithSophie #MagicalKenya"
+        ].filter(Boolean).join("\n\n")
+      });
+    };
+
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "btn danger sm";
+    delBtn.textContent = "Delete";
+    delBtn.onclick = async () => {
+      try {
+        await api(`/api/admin/trends/${encodeURIComponent(post.id)}`, { method: "DELETE" });
+        if (editingTrendId === post.id) resetTrendForm();
+        showNotice("Trend post deleted.", "ok");
+        await loadSiteData();
+      } catch (err) {
+        showNotice(err.message, "err");
+      }
+    };
+
+    actions.append(editBtn, studioBtn, fbPostBtn, delBtn);
+    row.append(info, actions);
+    list.appendChild(row);
+  });
+}
+
+// 7. FLYER & POST STUDIO (Client-side Canvas + Post Templates)
+const FLYER_THEMES = {
+  savanna: { bgTop: "#17203a", bgBot: "#2a1f36", accent: "#ffb81c", ribbon: "#b81f34", fg: "#ffffff", sub: "#d4dbee", footBg: "rgba(11,16,32,0.88)" },
+  crimson: { bgTop: "#5c101b", bgBot: "#1c1218", accent: "#ffb81c", ribbon: "#b81f34", fg: "#ffffff", sub: "#f2d8dc", footBg: "rgba(24,10,14,0.88)" },
+  coast:   { bgTop: "#0b4f62", bgBot: "#0c2533", accent: "#fff3c4", ribbon: "#0f6f86", fg: "#ffffff", sub: "#cdeff2", footBg: "rgba(8,26,36,0.88)" },
+  earth:   { bgTop: "#faf6ef", bgBot: "#f0e5d4", accent: "#b81f34", ribbon: "#ffb81c", fg: "#17203a", sub: "#4d566d", footBg: "rgba(23,32,58,0.94)", footFg: "#ffffff", light: true }
+};
+
+function initStudioContactLine() {
+  if ($("stContactLine").value.trim()) return;
+  const k = siteState.contacts || {};
+  const phone = Array.isArray(k.phone_labels) && k.phone_labels.length
+    ? k.phone_labels[0]
+    : (k.whatsapp ? `+${k.whatsapp}` : "");
+  const parts = [phone, k.email, k.location].filter(Boolean);
+  $("stContactLine").value = parts.join("  ·  ") || "Nairobi, Kenya  ·  Ask Sophie directly";
+}
+
+function populateStudioSources() {
+  const sel = $("stSourceSelect");
+  sel.textContent = "";
+  const base = document.createElement("option");
+  base.value = "";
+  base.textContent = "Custom flyer & post";
+  sel.appendChild(base);
+
+  const addGroup = (label, items, mapFn) => {
+    if (!items.length) return;
+    const grp = document.createElement("optgroup");
+    grp.label = label;
+    items.forEach((item, idx) => {
+      const opt = document.createElement("option");
+      const m = mapFn(item);
+      opt.value = `${label}:${idx}`;
+      opt.textContent = m.label;
+      opt._payload = m;
+      grp.appendChild(opt);
+    });
+    sel.appendChild(grp);
+  };
+
+  addGroup("Tours", siteState.tours || [], t => ({
+    label: `${t.name} (${t.duration})`,
+    badge: `${(t.category || "SAFARI").toUpperCase()} TOUR`,
+    headline: t.name,
+    highlight: t.duration,
+    region: `${t.name}, Kenya`,
+    details: t.description,
+    imageUrl: ""
+  }));
+  addGroup("Adverts", siteState.adverts || [], a => ({
+    label: a.title,
+    badge: a.badge || "SPECIAL OFFER",
+    headline: a.title,
+    highlight: a.offer_text || a.cta_label || "",
+    region: "Kenya",
+    details: a.summary,
+    imageUrl: a.image_url || ""
+  }));
+  addGroup("Kenya Tour Trends", siteState.trendPosts || [], p => ({
+    label: `${p.title} (${p.region})`,
+    badge: (p.season_tag || "KENYA TOUR TREND").toUpperCase(),
+    headline: p.title,
+    highlight: p.region || "Kenya",
+    region: p.region || "Kenya",
+    details: p.summary || (p.body || "").slice(0, 240),
+    imageUrl: p.image_url || ""
+  }));
+
+  const bgSel = $("stBgSelect");
+  const prevBg = bgSel.value;
+  bgSel.textContent = "";
+  const defBg = document.createElement("option");
+  defBg.value = "";
+  defBg.textContent = "Savanna sunset illustration";
+  bgSel.appendChild(defBg);
+  (siteState.gallery || []).forEach(g => {
+    const safe = safeUrl(g.image_url, true);
+    if (!safe) return;
+    const opt = document.createElement("option");
+    opt.value = safe;
+    opt.textContent = g.location ? `${g.title} (${g.location})` : g.title;
+    bgSel.appendChild(opt);
+  });
+  if (prevBg && [...bgSel.options].some(o => o.value === prevBg)) bgSel.value = prevBg;
+}
+
+function loadStudioBgFromUrl(url) {
+  const safe = safeUrl(url, true);
+  if (!safe) {
+    studioBgImage = null;
+    studioBgSrc = "";
+    drawFlyer();
+    return;
+  }
+  const img = new Image();
+  if (!safe.startsWith("/")) img.crossOrigin = "anonymous";
+  img.onload = () => {
+    studioBgImage = img;
+    studioBgSrc = safe;
+    drawFlyer();
+  };
+  img.onerror = () => {
+    studioBgImage = null;
+    studioBgSrc = "";
+    drawFlyer();
+    showNotice("Could not load that image into the flyer canvas (try uploading from your device or choosing a gallery photo).", "err");
+  };
+  img.src = safe;
+}
+
+$("stSourceSelect").onchange = e => {
+  const opt = e.target.selectedOptions[0];
+  if (!opt || !opt._payload) return;
+  openStudioWithData(opt._payload);
+};
+
+$("stBgSelect").onchange = e => loadStudioBgFromUrl(e.target.value);
+
+$("stBgFile").onchange = e => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      studioBgImage = img;
+      studioBgSrc = "local-file";
+      drawFlyer();
+    };
+    img.src = String(reader.result || "");
+  };
+  reader.readAsDataURL(file);
+};
+
+function wrapCanvasLines(ctx, text, maxWidth, maxLines) {
+  const words = String(text || "").trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  const lines = [];
+  let current = words[0];
+  for (let i = 1; i < words.length; i++) {
+    const test = `${current} ${words[i]}`;
+    if (ctx.measureText(test).width <= maxWidth) {
+      current = test;
+    } else {
+      lines.push(current);
+      current = words[i];
+      if (lines.length === maxLines - 1) {
+        const rest = [current, ...words.slice(i + 1)].join(" ");
+        let trimmed = rest;
+        while (trimmed.length > 3 && ctx.measureText(`${trimmed}…`).width > maxWidth) {
+          trimmed = trimmed.slice(0, -1).trim();
+        }
+        lines.push(trimmed === rest ? trimmed : `${trimmed}…`);
+        return lines;
+      }
+    }
+  }
+  lines.push(current);
+  return lines;
+}
+
+function drawCheckStrip(ctx, x, y, w, h) {
+  ctx.save();
+  ctx.fillStyle = "#b81f34";
+  ctx.fillRect(x, y, w, h);
+  for (let px = x; px < x + w; px += 48) {
+    ctx.fillStyle = "rgba(23,32,58,0.78)";
+    ctx.fillRect(px + 18, y, 6, h);
+    ctx.fillStyle = "rgba(255,184,28,0.92)";
+    ctx.fillRect(px + 30, y, 3, h);
+  }
+  ctx.restore();
+}
+
+function drawFlyer() {
+  const canvas = $("flyerCanvas");
+  const [wStr, hStr] = ($("stFormat").value || "1080x1080").split("x");
+  const W = Number(wStr) || 1080;
+  const H = Number(hStr) || 1080;
+  canvas.width = W;
+  canvas.height = H;
+
+  const ctx = canvas.getContext("2d");
+  const theme = FLYER_THEMES[$("stTheme").value] || FLYER_THEMES.savanna;
+  const isWide = W > H;
+  const pad = Math.round(W * 0.068);
+
+  // Background gradient
+  const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+  bgGrad.addColorStop(0, theme.bgTop);
+  bgGrad.addColorStop(1, theme.bgBot);
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, W, H);
+
+  if (studioBgImage) {
+    const scale = Math.max(W / studioBgImage.width, H / studioBgImage.height);
+    const dw = studioBgImage.width * scale;
+    const dh = studioBgImage.height * scale;
+    ctx.drawImage(studioBgImage, (W - dw) / 2, (H - dh) / 2, dw, dh);
+
+    const scrim = ctx.createLinearGradient(0, 0, 0, H);
+    scrim.addColorStop(0, theme.light ? "rgba(250,246,239,0.78)" : "rgba(12,18,36,0.68)");
+    scrim.addColorStop(0.55, theme.light ? "rgba(250,246,239,0.86)" : "rgba(12,18,36,0.76)");
+    scrim.addColorStop(1, theme.light ? "rgba(250,246,239,0.95)" : "rgba(10,14,28,0.92)");
+    ctx.fillStyle = scrim;
+    ctx.fillRect(0, 0, W, H);
+  } else {
+    // Savanna sunset sun & hills illustration
+    ctx.save();
+    ctx.fillStyle = theme.light ? "rgba(255,184,28,0.34)" : "rgba(255,184,28,0.22)";
+    ctx.beginPath();
+    ctx.arc(W * 0.78, H * 0.28, W * 0.14, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = theme.light ? "rgba(255,184,28,0.55)" : "rgba(255,211,107,0.35)";
+    ctx.beginPath();
+    ctx.arc(W * 0.78, H * 0.28, W * 0.085, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = theme.light ? "rgba(138,59,31,0.12)" : "rgba(0,0,0,0.22)";
+    ctx.beginPath();
+    ctx.moveTo(0, H * 0.72);
+    ctx.quadraticCurveTo(W * 0.32, H * 0.62, W * 0.65, H * 0.7);
+    ctx.quadraticCurveTo(W * 0.85, H * 0.74, W, H * 0.66);
+    ctx.lineTo(W, H);
+    ctx.lineTo(0, H);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Top & bottom Maasai ribbon stripe
+  drawCheckStrip(ctx, 0, 0, W, 16);
+
+  // Brand line
+  const brand = (siteState.contents?.brand_name || "Safari with Sophie").toUpperCase();
+  ctx.fillStyle = theme.accent;
+  ctx.font = `800 ${Math.round(W * 0.026)}px "Bricolage Grotesque", system-ui, sans-serif`;
+  ctx.fillText(brand, pad, pad + 18);
+
+  // Badge pill
+  const badgeText = ($("stBadge").value || "").trim().toUpperCase();
+  let cursorY = pad + (isWide ? 48 : 66);
+  if (badgeText) {
+    ctx.font = `700 ${Math.round(W * 0.021)}px "Figtree", system-ui, sans-serif`;
+    const bw = Math.min(W - pad * 2, ctx.measureText(badgeText).width + 34);
+    const bh = Math.round(W * 0.042);
+    ctx.fillStyle = theme.ribbon;
+    ctx.beginPath();
+    ctx.roundRect(pad, cursorY, bw, bh, 999);
+    ctx.fill();
+    ctx.fillStyle = theme.light ? "#17203a" : "#ffffff";
+    ctx.fillText(badgeText, pad + 17, cursorY + bh * 0.67);
+    cursorY += bh + (isWide ? 24 : 36);
+  }
+
+  // Headline
+  const headSize = Math.round(W * (isWide ? 0.058 : 0.072));
+  ctx.font = `800 ${headSize}px "Bricolage Grotesque", system-ui, sans-serif`;
+  ctx.fillStyle = theme.fg;
+  const headLines = wrapCanvasLines(ctx, $("stHeadline").value || "Discover Kenya", W - pad * 2, isWide ? 2 : 3);
+  headLines.forEach(line => {
+    ctx.fillText(line, pad, cursorY + headSize * 0.85);
+    cursorY += headSize * 1.08;
+  });
+  cursorY += isWide ? 10 : 18;
+
+  // Offer / duration highlight
+  const highlight = ($("stHighlight").value || "").trim();
+  if (highlight) {
+    const hlSize = Math.round(W * (isWide ? 0.026 : 0.032));
+    ctx.font = `700 ${hlSize}px "Figtree", system-ui, sans-serif`;
+    ctx.fillStyle = theme.accent;
+    const hlLines = wrapCanvasLines(ctx, highlight, W - pad * 2, 2);
+    hlLines.forEach(line => {
+      ctx.fillText(line, pad, cursorY + hlSize);
+      cursorY += hlSize * 1.32;
+    });
+    cursorY += isWide ? 10 : 16;
+  }
+
+  // Accent rule
+  ctx.fillStyle = theme.accent;
+  ctx.fillRect(pad, cursorY, Math.round(W * 0.14), 6);
+  cursorY += isWide ? 24 : 36;
+
+  // Details paragraph
+  const details = ($("stDetails").value || "").trim();
+  if (details) {
+    const bodySize = Math.round(W * (isWide ? 0.022 : 0.028));
+    ctx.font = `500 ${bodySize}px "Figtree", system-ui, sans-serif`;
+    ctx.fillStyle = theme.sub;
+    const maxBodyLines = isWide ? 3 : 5;
+    const bodyLines = wrapCanvasLines(ctx, details, W - pad * 2, maxBodyLines);
+    bodyLines.forEach(line => {
+      if (cursorY + bodySize < H - Math.round(H * 0.22)) {
+        ctx.fillText(line, pad, cursorY + bodySize);
+        cursorY += bodySize * 1.42;
+      }
+    });
+  }
+
+  // Footer CTA & Contact box
+  const footH = Math.round(H * (isWide ? 0.2 : 0.17));
+  const footY = H - footH;
+  ctx.fillStyle = theme.footBg;
+  ctx.fillRect(0, footY, W, footH);
+  drawCheckStrip(ctx, 0, H - 10, W, 10);
+
+  const footFg = theme.footFg || "#ffffff";
+  const ctaText = ($("stCta").value || "Plan your trip with Sophie").trim();
+  const contactLine = ($("stContactLine").value || "").trim();
+
+  const ctaSize = Math.round(W * (isWide ? 0.024 : 0.03));
+  ctx.font = `700 ${ctaSize}px "Bricolage Grotesque", system-ui, sans-serif`;
+  ctx.fillStyle = theme.light ? "#ffb81c" : theme.accent;
+  ctx.fillText(ctaText, pad, footY + footH * 0.42);
+
+  if (contactLine) {
+    const cSize = Math.round(W * (isWide ? 0.019 : 0.024));
+    ctx.font = `500 ${cSize}px "Figtree", system-ui, sans-serif`;
+    ctx.fillStyle = footFg;
+    const cLines = wrapCanvasLines(ctx, contactLine, W - pad * 2, 1);
+    if (cLines[0]) ctx.fillText(cLines[0], pad, footY + footH * 0.72);
+  }
+}
+
+["stFormat", "stTheme", "stBadge", "stHighlight", "stHeadline", "stRegion", "stDetails", "stCta", "stContactLine"].forEach(id => {
+  $(id).addEventListener("input", drawFlyer);
+  $(id).addEventListener("change", drawFlyer);
+});
+
+$("downloadFlyerBtn").onclick = () => {
+  drawFlyer();
+  const canvas = $("flyerCanvas");
+  const slug = ($("stHeadline").value || "safari-flyer").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const a = document.createElement("a");
+  a.download = `${slug || "safari-flyer"}.png`;
+  a.href = canvas.toDataURL("image/png");
+  a.click();
+  showNotice("Flyer downloaded as PNG.", "ok");
+};
+
+async function uploadFlyerCanvas(btnEl) {
+  drawFlyer();
+  const dataUrl = $("flyerCanvas").toDataURL("image/jpeg", 0.92);
+  const base64 = dataUrl.split(",")[1] || "";
+  const slug = ($("stHeadline").value || "flyer").toLowerCase().replace(/[^a-z0-9]+/g, "_").slice(0, 28) || "flyer";
+  btnEl.disabled = true;
+  try {
+    const uploaded = await api("/api/admin/upload", {
+      method: "POST",
+      body: JSON.stringify({ filename: `${slug}.jpg`, mimeType: "image/jpeg", dataBase64: base64 })
+    });
+    return uploaded.url;
+  } finally {
+    btnEl.disabled = false;
+  }
+}
+
+$("flyerToAdvertBtn").onclick = async () => {
+  clearNotice();
+  try {
+    const url = await uploadFlyerCanvas($("flyerToAdvertBtn"));
+    resetAdvertForm();
+    $("adTitle").value = ($("stHeadline").value || "").slice(0, 120);
+    $("adBadge").value = ($("stBadge").value || "").slice(0, 40);
+    $("adOfferText").value = ($("stHighlight").value || "").slice(0, 120);
+    $("adSummary").value = ($("stDetails").value || "").slice(0, 400);
+    $("adImageUrl").value = url;
+    updateThumbPreview($("adPreview"), url);
+    switchTab("adverts");
+    showNotice("Flyer uploaded and attached to a new Advert. Review and click Publish Advert.", "ok");
+  } catch (err) {
+    showNotice(err.message, "err");
+  }
+};
+
+$("flyerToGalleryBtn").onclick = async () => {
+  clearNotice();
+  try {
+    const url = await uploadFlyerCanvas($("flyerToGalleryBtn"));
+    resetGalleryForm();
+    $("galTitle").value = ($("stHeadline").value || "").slice(0, 120);
+    $("galLocation").value = ($("stRegion").value || "").slice(0, 100);
+    $("galCaption").value = ($("stDetails").value || "").slice(0, 400);
+    $("galUrl").value = url;
+    updateGalPreview(url);
+    switchTab("gallery");
+    showNotice("Flyer uploaded and attached to a new Gallery item. Click Add to Gallery to publish.", "ok");
+  } catch (err) {
+    showNotice(err.message, "err");
+  }
+};
+
+function buildPostForPlatform(platform, style) {
+  const headline = ($("stHeadline").value || "Kenya Safari").trim();
+  const badge = ($("stBadge").value || "").trim();
+  const highlight = ($("stHighlight").value || "").trim();
+  const region = ($("stRegion").value || "Kenya").trim();
+  const details = ($("stDetails").value || "").trim();
+  const cta = ($("stCta").value || "Message Sophie to plan your trip").trim();
+  const contact = ($("stContactLine").value || "").trim();
+
+  const regionTag = region.split(",")[0].trim().replace(/[^a-zA-Z0-9]/g, "");
+  const baseTags = ["#KenyaSafari", "#SafariWithSophie", "#MagicalKenya", "#ExploreKenya", regionTag ? `#${regionTag}` : "#EastAfrica"].filter(Boolean);
+  if (style === "offer") baseTags.push("#SafariOffer");
+  if (style === "trend") baseTags.push("#KenyaTravelTrends");
+
+  const opener = style === "offer"
+    ? `${badge ? badge + ": " : ""}${headline}`
+    : style === "trend"
+      ? `Kenya Tour Update — ${headline}`
+      : style === "quick"
+        ? headline
+        : `Karibu! ${headline}`;
+
+  const contactBit = contact ? ` (${contact})` : "";
+
+  if (platform === "X") {
+    const core = `${opener}${highlight ? ` · ${highlight}` : ""}. ${details}`;
+    const shortCore = core.length > 175 ? `${core.slice(0, 172).trim()}...` : core;
+    return {
+      hook: opener,
+      body: `${shortCore}\n\n${cta}\n${baseTags.slice(0, 3).join(" ")}`
+    };
+  }
+  if (platform === "WhatsApp") {
+    return {
+      hook: opener,
+      body: [
+        `*${opener}*`,
+        highlight ? `_${highlight}_` : "",
+        details,
+        `${cta}${contactBit}`
+      ].filter(Boolean).join("\n\n")
+    };
+  }
+  if (platform === "TikTok") {
+    return {
+      hook: `POV: ${headline} in ${region}`,
+      body: [
+        `POV: ${headline}${highlight ? ` (${highlight})` : ""}`,
+        details,
+        `${cta}`,
+        baseTags.slice(0, 5).join(" ")
+      ].filter(Boolean).join("\n\n")
+    };
+  }
+  if (platform === "LinkedIn") {
+    return {
+      hook: `${opener} | ${region}`,
+      body: [
+        opener,
+        highlight ? `Key highlight: ${highlight}` : "",
+        details,
+        `Travellers looking for direct, locally guided itineraries in ${region} can reach out directly: ${cta}${contactBit}.`,
+        baseTags.slice(0, 4).join(" ")
+      ].filter(Boolean).join("\n\n")
+    };
+  }
+  // Instagram / Facebook
+  return {
+    hook: opener,
+    body: [
+      opener,
+      highlight ? `✨ ${highlight}` : "",
+      details,
+      `📍 ${region}`,
+      `👉 ${cta}${contactBit}`,
+      baseTags.join(" ")
+    ].filter(Boolean).join("\n\n")
+  };
+}
+
+function generateStudioPosts() {
+  const list = $("generatedPostsList");
+  list.textContent = "";
+  const platforms = [...$("stPlatforms").querySelectorAll("input:checked")].map(c => c.value);
+  if (!platforms.length) {
+    showNotice("Select at least one platform to generate posts.", "err");
+    return;
+  }
+  const style = $("stPostStyle").value;
+
+  platforms.forEach(platform => {
+    const generated = buildPostForPlatform(platform, style);
+    const box = document.createElement("article");
+    box.className = "post-card";
+
+    const head = document.createElement("div");
+    head.className = "post-head";
+    const badge = document.createElement("span");
+    badge.className = "post-badge";
+    badge.textContent = platform;
+
+    const copyBtn = document.createElement("button");
+    copyBtn.type = "button";
+    copyBtn.className = "btn sm";
+    copyBtn.textContent = "Copy Post";
+    head.append(badge, copyBtn);
+
+    const hook = document.createElement("strong");
+    hook.textContent = generated.hook;
+
+    const textarea = document.createElement("textarea");
+    textarea.rows = 5;
+    textarea.value = generated.body;
+    textarea.setAttribute("aria-label", `${platform} generated post`);
+
+    copyBtn.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(textarea.value);
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => { copyBtn.textContent = "Copy Post"; }, 1800);
+      } catch {
+        textarea.select();
+        showNotice("Post text selected — press copy on your device.", "ok");
+      }
+    };
+
+    const quickRow = document.createElement("div");
+    quickRow.className = "row";
+
+    if (platform === "Facebook") {
+      const fbDirectBtn = document.createElement("button");
+      fbDirectBtn.type = "button";
+      fbDirectBtn.className = "btn sm";
+      fbDirectBtn.textContent = "Send to Facebook Publisher";
+      fbDirectBtn.onclick = () => {
+        $("fbPublishMessage").value = textarea.value;
+        $("fbPublishAttachment").value = "flyer";
+        $("fbPublishCard").scrollIntoView({ behavior: "smooth", block: "center" });
+        $("fbPublishMessage").focus();
+      };
+      quickRow.appendChild(fbDirectBtn);
+    }
+
+    const toTrendBtn = document.createElement("button");
+    toTrendBtn.type = "button";
+    toTrendBtn.className = "btn ghost sm";
+    toTrendBtn.textContent = "Publish to Tour Trends";
+    toTrendBtn.onclick = () => {
+      resetTrendForm();
+      $("trTitle").value = ($("stHeadline").value || generated.hook).slice(0, 160);
+      $("trRegion").value = ($("stRegion").value || "Kenya").slice(0, 80);
+      $("trSeasonTag").value = ($("stBadge").value || "").slice(0, 60);
+      $("trSummary").value = ($("stDetails").value || "").slice(0, 320);
+      $("trBody").value = textarea.value;
+      switchTab("trends");
+      $("trTitle").focus();
+    };
+
+    const toAdBtn = document.createElement("button");
+    toAdBtn.type = "button";
+    toAdBtn.className = "btn ghost sm";
+    toAdBtn.textContent = "Send to Adverts";
+    toAdBtn.onclick = () => {
+      resetAdvertForm();
+      $("adTitle").value = ($("stHeadline").value || generated.hook).slice(0, 120);
+      $("adBadge").value = ($("stBadge").value || "").slice(0, 40);
+      $("adOfferText").value = ($("stHighlight").value || "").slice(0, 120);
+      $("adSummary").value = ($("stDetails").value || textarea.value).slice(0, 400);
+      switchTab("adverts");
+      $("adTitle").focus();
+    };
+
+    quickRow.append(toTrendBtn, toAdBtn);
+    box.append(head, hook, textarea, quickRow);
+    list.appendChild(box);
+  });
+}
+
+$("generatePostsBtn").onclick = () => {
+  clearNotice();
+  generateStudioPosts();
+  showNotice("Social media posts generated and ready to copy or publish.", "ok");
+};
+
+// 8. FACEBOOK PAGE CONNECTION & DIRECT PUBLISHING
+$("fbCallbackUrlText").textContent = `${window.location.origin}/auth/callback`;
+
+$("copyFbCallbackBtn").onclick = async () => {
+  const cbUrl = `${window.location.origin}/auth/callback`;
+  try {
+    await navigator.clipboard.writeText(cbUrl);
+    $("copyFbCallbackBtn").textContent = "Copied!";
+    setTimeout(() => { $("copyFbCallbackBtn").textContent = "Copy Callback URL"; }, 1800);
+  } catch {
+    showNotice(`Copy callback URL: ${cbUrl}`, "ok");
+  }
+};
+
+function stopFbOauthPolling() {
+  if (fbPollTimer !== null) {
+    window.clearInterval(fbPollTimer);
+    fbPollTimer = null;
+  }
+}
+
+window.addEventListener("message", async event => {
+  if (event.origin !== window.location.origin) return;
+  if (!fbPopupRef || event.source !== fbPopupRef) return;
+  if (event.data?.type === "OAUTH_AUTH_SUCCESS") {
+    stopFbOauthPolling();
+    fbPopupRef = null;
+    $("fbConnectOauthBtn").disabled = false;
+    $("fbConnectOauthBtn").textContent = "Connect Facebook Account";
+    showNotice("Facebook account connected! Choose which Page to add below.", "ok");
+    await loadSiteData();
+  } else if (event.data?.type === "OAUTH_AUTH_ERROR") {
+    stopFbOauthPolling();
+    fbPopupRef = null;
+    $("fbConnectOauthBtn").disabled = false;
+    $("fbConnectOauthBtn").textContent = "Connect Facebook Account";
+    showNotice(event.data.error || "Facebook connection failed.", "err");
+  }
+});
+
+async function loadFacebookData() {
+  const [statusRes, pagesRes] = await Promise.all([
+    api("/api/auth/status"),
+    api("/api/admin/facebook/pages")
+  ]);
+  fbAuthState = statusRes;
+  fbPagesState = pagesRes.pages || [];
+  renderFacebookConnectionUi();
+  renderFacebookPublishTargets();
+  return Boolean(pagesRes.schemaNeedsUpdate);
+}
+
+function renderFacebookConnectionUi() {
+  const statusBanner = $("fbOauthStatusBanner");
+  const pagesWrap = $("fbOauthPagesWrap");
+  const pagesList = $("fbOauthPagesList");
+  const disconnectBtn = $("fbDisconnectOauthBtn");
+
+  disconnectBtn.hidden = !fbAuthState.connected;
+  if (fbAuthState.connected) {
+    statusBanner.className = "banner ok";
+    statusBanner.textContent = `Connected to Facebook as ${fbAuthState.userName || "Account"}.`;
+    statusBanner.hidden = false;
+  } else if (!fbAuthState.oauthConfigured) {
+    statusBanner.className = "banner";
+    statusBanner.textContent = "To connect via Facebook login popup, add FACEBOOK_APP_ID and FACEBOOK_APP_SECRET in Settings > Secrets and register the Callback URL above in your Meta App. Or add a Page directly below using its Page ID & Access Token.";
+    statusBanner.hidden = false;
+  } else {
+    statusBanner.hidden = true;
+  }
+
+  pagesList.textContent = "";
+  const avail = fbAuthState.availablePages || [];
+  pagesWrap.hidden = !fbAuthState.connected || avail.length === 0;
+  avail.forEach(p => {
+    const alreadyAdded = fbPagesState.some(saved => saved.page_id === p.page_id);
+    const row = document.createElement("div");
+    row.className = "list-row";
+    const info = document.createElement("div");
+    info.className = "list-row-info";
+    const nameEl = document.createElement("strong");
+    nameEl.textContent = p.page_name;
+    const metaEl = document.createElement("span");
+    metaEl.className = "muted";
+    metaEl.textContent = [p.page_category, `ID: ${p.page_id}`].filter(Boolean).join(" · ");
+    info.append(nameEl, metaEl);
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = alreadyAdded ? "btn ghost sm" : "btn sm";
+    btn.textContent = alreadyAdded ? "Refresh / Update Page" : "+ Add Page";
+    btn.onclick = async () => {
+      btn.disabled = true;
+      clearNotice();
+      try {
+        await api("/api/admin/facebook/pages/from-oauth", {
+          method: "POST",
+          body: JSON.stringify({
+            page_id: p.page_id,
+            addToMenuBar: $("fbAddToMenuCheck").checked
+          })
+        });
+        showNotice(`Facebook Page "${p.page_name}" added and ready for direct posting.`, "ok");
+        await loadSiteData();
+      } catch (err) {
+        showNotice(err.message, "err");
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    row.append(info, btn);
+    pagesList.appendChild(row);
+  });
+
+  const savedList = $("fbConnectedPagesList");
+  const savedEmpty = $("fbConnectedPagesEmpty");
+  savedList.textContent = "";
+  savedEmpty.hidden = fbPagesState.length > 0;
+
+  fbPagesState.forEach(p => {
+    const row = document.createElement("div");
+    row.className = "list-row";
+
+    const left = document.createElement("div");
+    left.className = "row";
+    left.style.flex = "1 1 240px";
+    const safePic = safeUrl(p.picture_url, false);
+    if (safePic) {
+      const avatar = document.createElement("img");
+      avatar.src = safePic;
+      avatar.alt = p.page_name;
+      avatar.width = 42;
+      avatar.height = 42;
+      avatar.referrerPolicy = "no-referrer";
+      avatar.style.borderRadius = "999px";
+      avatar.style.objectFit = "cover";
+      left.appendChild(avatar);
+    }
+
+    const info = document.createElement("div");
+    info.className = "list-row-info";
+    const title = document.createElement("strong");
+    title.textContent = p.page_name;
+    const sub = document.createElement("span");
+    sub.className = "muted";
+    sub.textContent = [p.page_category || "Facebook Page", `ID: ${p.page_id}`, p.connection_type === "oauth" ? "OAuth" : "Page Token"].join(" · ");
+    info.append(title, sub);
+    const safeLink = safeUrl(p.page_url, false);
+    if (safeLink) {
+      const a = document.createElement("a");
+      a.href = safeLink;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = safeLink;
+      info.appendChild(a);
+    }
+    left.appendChild(info);
+
+    const actions = document.createElement("div");
+    actions.className = "row";
+
+    const postBtn = document.createElement("button");
+    postBtn.type = "button";
+    postBtn.className = "btn sm";
+    postBtn.textContent = "Post Now";
+    postBtn.onclick = () => {
+      switchTab("studio");
+      $("fbPublishPageSelect").value = p.page_id;
+      $("fbPublishCard").scrollIntoView({ behavior: "smooth", block: "center" });
+      $("fbPublishMessage").focus();
+    };
+
+    const removeBtn = document.createElement("button");
+    removeBtn.type = "button";
+    removeBtn.className = "btn danger sm";
+    removeBtn.textContent = "Remove";
+    removeBtn.onclick = async () => {
+      try {
+        await api(`/api/admin/facebook/pages/${encodeURIComponent(p.id)}`, { method: "DELETE" });
+        showNotice("Facebook Page disconnected.", "ok");
+        await loadSiteData();
+      } catch (err) {
+        showNotice(err.message, "err");
+      }
+    };
+
+    actions.append(postBtn, removeBtn);
+    row.append(left, actions);
+    savedList.appendChild(row);
+  });
+}
+
+function renderFacebookPublishTargets() {
+  const sel = $("fbPublishPageSelect");
+  const prev = sel.value;
+  sel.textContent = "";
+  const hasPages = fbPagesState.length > 0;
+  $("fbNoPageNotice").hidden = hasPages;
+  $("fbPublishBtn").disabled = !hasPages;
+
+  if (!hasPages) {
+    const opt = document.createElement("option");
+    opt.value = "";
+    opt.textContent = "No Facebook Page connected yet";
+    sel.appendChild(opt);
+    return;
+  }
+
+  fbPagesState.forEach(p => {
+    const opt = document.createElement("option");
+    opt.value = p.page_id;
+    opt.textContent = `${p.page_name} (ID: ${p.page_id})`;
+    sel.appendChild(opt);
+  });
+  if (prev && [...sel.options].some(o => o.value === prev)) {
+    sel.value = prev;
+  }
+}
+
+$("fbConnectOauthBtn").onclick = async () => {
+  clearNotice();
+  const btn = $("fbConnectOauthBtn");
+  btn.disabled = true;
+  btn.textContent = "Connecting...";
+  try {
+    const { url } = await api("/api/auth/url");
+    const popup = window.open(url, "facebook_oauth_popup", "width=620,height=720");
+    if (!popup) {
+      btn.disabled = false;
+      btn.textContent = "Connect Facebook Account";
+      showNotice("Please allow popups for this website to connect your Facebook account.", "err");
+      return;
+    }
+    fbPopupRef = popup;
+    stopFbOauthPolling();
+    fbPollTimer = window.setInterval(async () => {
+      if (!popup.closed) return;
+      stopFbOauthPolling();
+      fbPopupRef = null;
+      btn.disabled = false;
+      btn.textContent = "Connect Facebook Account";
+      try {
+        await loadSiteData();
+      } catch {}
+    }, 500);
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = "Connect Facebook Account";
+    showNotice(err.message, "err");
+  }
+};
+
+$("fbDisconnectOauthBtn").onclick = async () => {
+  clearNotice();
+  try {
+    await api("/api/auth/logout", { method: "POST" });
+    showNotice("Facebook OAuth session disconnected.", "ok");
+    await loadSiteData();
+  } catch (err) {
+    showNotice(err.message, "err");
+  }
+};
+
+$("fbTokenForm").onsubmit = async e => {
+  e.preventDefault();
+  clearNotice();
+  const btn = $("fbTokenSaveBtn");
+  btn.disabled = true;
+  try {
+    const res = await api("/api/admin/facebook/pages", {
+      method: "POST",
+      body: JSON.stringify({
+        page_id: $("fbPageIdInput").value,
+        page_access_token: $("fbPageTokenInput").value,
+        addToMenuBar: $("fbAddToMenuCheck").checked
+      })
+    });
+    $("fbTokenForm").reset();
+    $("fbAddToMenuCheck").checked = true;
+    showNotice(`Facebook Page "${res.page.page_name}" verified and connected.`, "ok");
+    await loadSiteData();
+  } catch (err) {
+    showNotice(err.message, "err");
+  } finally {
+    btn.disabled = false;
+  }
+};
+
+$("fbManagePagesShortcutBtn").onclick = () => {
+  switchTab("social");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+function openFacebookPublisherWith({ badge = "", headline = "", highlight = "", region = "", details = "", imageUrl = "", link = "", message = "" }) {
+  openStudioWithData({ badge, headline, highlight, region, details, imageUrl });
+  $("fbPublishMessage").value = message;
+  $("fbPublishLink").value = link;
+  $("fbPublishImageUrl").value = imageUrl;
+  $("fbPublishAttachment").value = imageUrl ? "url" : "flyer";
+  $("fbPublishResultBanner").hidden = true;
+  $("fbPublishCard").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+$("fbPublishCard").onsubmit = async e => {
+  e.preventDefault();
+  clearNotice();
+  const resultBanner = $("fbPublishResultBanner");
+  resultBanner.hidden = true;
+
+  const pageId = $("fbPublishPageSelect").value;
+  if (!pageId) {
+    showNotice("Connect and select a Facebook Page first.", "err");
+    return;
+  }
+
+  const mode = $("fbPublishAttachment").value;
+  const payload = {
+    page_id: pageId,
+    message: $("fbPublishMessage").value,
+    link: $("fbPublishLink").value
+  };
+
+  if (mode === "flyer") {
+    drawFlyer();
+    const dataUrl = $("flyerCanvas").toDataURL("image/jpeg", 0.92);
+    payload.image_base64 = dataUrl.split(",")[1] || "";
+    payload.image_mime = "image/jpeg";
+  } else if (mode === "url") {
+    payload.image_url = $("fbPublishImageUrl").value;
+  }
+
+  const btn = $("fbPublishBtn");
+  btn.disabled = true;
+  btn.textContent = "Publishing to Facebook...";
+  try {
+    const res = await api("/api/admin/facebook/publish", {
+      method: "POST",
+      body: JSON.stringify(payload)
+    });
+
+    resultBanner.textContent = "";
+    resultBanner.className = "banner ok";
+    const msgSpan = document.createElement("span");
+    msgSpan.textContent = `Published directly to ${res.page_name}! `;
+    resultBanner.appendChild(msgSpan);
+    const viewUrl = safeUrl(res.post_url, false);
+    if (viewUrl) {
+      const a = document.createElement("a");
+      a.href = viewUrl;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = "View post on Facebook";
+      a.style.fontWeight = "700";
+      a.style.color = "inherit";
+      resultBanner.appendChild(a);
+    }
+    resultBanner.hidden = false;
+    showNotice(`Posted directly to ${res.page_name}.`, "ok");
+  } catch (err) {
+    showNotice(err.message, "err");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Publish Directly to Facebook";
+  }
+};
+
+initAuth();
+</script>
+</body>
+</html>
