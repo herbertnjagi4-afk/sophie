@@ -1,4 +1,4 @@
--- Safari with Sophie - Supabase Schema
+-- Sophie Adventures - Supabase Schema
 -- Run this script in your Supabase Dashboard -> SQL Editor
 
 create extension if not exists pgcrypto;
@@ -6,7 +6,7 @@ create extension if not exists pgcrypto;
 -- 1. Site Contents (single row id = 1)
 create table if not exists public.site_contents (
   id integer primary key default 1 check (id = 1),
-  brand_name text not null default 'Safari with Sophie',
+  brand_name text not null default 'Sophie Adventures',
   hero_headline text not null default 'Karibu. See Kenya with Sophie.',
   hero_subtitle text not null default '',
   hero_primary_cta text not null default 'Plan my trip',
@@ -15,7 +15,7 @@ create table if not exists public.site_contents (
   gallery_heading text not null default 'Moments from the trail',
   gallery_subtitle text not null default 'Recent mornings across Kenya''s parks, reserves, and coast.',
   plan_heading text not null default 'Build your trip, then send it to Sophie',
-  contact_heading text not null default 'Talk to Sophie',
+  contact_heading text not null default 'Sophie Adventures',
   contact_subtitle text not null default 'Ask about dates, routes or prices.',
   updated_at timestamptz not null default now()
 );

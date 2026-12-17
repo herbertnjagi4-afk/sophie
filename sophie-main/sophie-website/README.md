@@ -1,4 +1,4 @@
-# Safari with Sophie
+# Sophie Adventures
 
 A one-page website where tourists browse tours and contact Sophie directly.
 

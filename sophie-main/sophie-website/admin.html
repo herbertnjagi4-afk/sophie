@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Admin portal for Safari with Sophie.">
-<title>Admin Portal · Safari with Sophie</title>
+<meta name="description" content="Admin portal for Sophie Adventures.">
+<title>Admin Portal · Sophie Adventures</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 [hidden]{display:none!important}
@@ -24,7 +24,13 @@ h3{font-size:1.1rem;font-weight:600}
 .check{height:12px;background:repeating-linear-gradient(90deg,transparent 0 18px,rgba(23,32,58,.75) 18px 24px,transparent 24px 30px,rgba(255,184,28,.9) 30px 33px,transparent 33px 48px),#b81f34}
 header{background:var(--card);border-bottom:1px solid var(--line)}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-block:14px}
-.brand{font:800 1.2rem var(--display);color:var(--fg);text-decoration:none}
+.brand{display:inline-flex;align-items:center;gap:9px;color:var(--fg);text-decoration:none;line-height:.92}
+.admin-brand-name{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.admin-sophie{font:800 1.16rem var(--display);letter-spacing:-.045em;color:var(--fg)}
+.admin-sophie::first-letter{font-family:Georgia,"Times New Roman",serif;font-size:1.38em;font-style:italic;color:var(--red);margin-right:.015em}
+.admin-adventures{display:flex;align-items:center;gap:5px;font:800 .54rem var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--red)}
+.admin-adventures::before{content:"";width:15px;height:2px;border-radius:999px;background:var(--sun)}
+.admin-brand-badge{font:700 .64rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-left:2px;padding-left:8px;border-left:1px solid var(--line)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .btn{font:700 .95rem var(--body);border:2px solid transparent;border-radius:999px;padding:9px 18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s var(--ease),border-color .16s var(--ease),box-shadow .16s var(--ease)}
 .btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(184,31,52,.2)}
@@ -107,7 +113,16 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box
 <div class="check" aria-hidden="true"></div>
 <header>
   <div class="wrap topbar">
-    <a class="brand" href="/">Safari with Sophie · Admin</a>
+    <a class="brand" href="/" aria-label="Sophie Adventures admin">
+      <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" fill="#b81f34"/>
+        <circle cx="24" cy="24" r="17" stroke="#fff" stroke-opacity=".78" stroke-width="1.5"/>
+        <path d="M10.5 30.5c5.3-7.1 9.1-10.6 13.3-10.6 4.5 0 8.2 3.5 13.7 10.6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="24" cy="15.5" r="3.2" fill="#ffb81c"/>
+      </svg>
+      <span class="admin-brand-name"><span class="admin-sophie">Sophie</span><span class="admin-adventures">Adventures</span></span>
+      <span class="admin-brand-badge">Admin</span>
+    </a>
     <div class="row">
       <a class="btn ghost sm" href="/">View public site</a>
       <button type="button" class="btn ghost sm" id="logoutBtn" hidden>Sign out</button>
@@ -135,7 +150,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box
     <div class="row" style="justify-content:space-between;align-items:flex-end">
       <div>
         <h1>Manage Website</h1>
-        <p class="muted">Changes save directly and appear on the public Safari with Sophie site.</p>
+        <p class="muted">Changes save directly and appear on the public Sophie Adventures site.</p>
       </div>
     </div>
 
@@ -1093,7 +1108,10 @@ function fillContentsForm() {
   $("cGalleryHeading").value = c.gallery_heading || "";
   $("cGallerySub").value = c.gallery_subtitle || "";
   $("cPlanHeading").value = c.plan_heading || "";
-  $("cContactHeading").value = c.contact_heading || "";
+  $("cContactHeading").value =
+    c.contact_heading && c.contact_heading !== "Talk to Sophie"
+      ? c.contact_heading
+      : c.brand_name || "Sophie Adventures";
   $("cContactSub").value = c.contact_subtitle || "";
 }
 
@@ -2083,7 +2101,7 @@ function drawFlyer() {
   drawCheckStrip(ctx, 0, 0, W, 16);
 
   // Brand line
-  const brand = (siteState.contents?.brand_name || "Safari with Sophie").toUpperCase();
+  const brand = (siteState.contents?.brand_name || "Sophie Adventures").toUpperCase();
   ctx.fillStyle = theme.accent;
   ctx.font = `800 ${Math.round(W * 0.026)}px "Bricolage Grotesque", system-ui, sans-serif`;
   ctx.fillText(brand, pad, pad + 18);

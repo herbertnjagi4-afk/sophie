@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Plan a Kenya tour and contact your guide Sophie directly.">
-<title>Safari with Sophie</title>
+<title>Sophie Adventures</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 [hidden]{display:none!important}
@@ -25,7 +25,13 @@ h1,h2,h3{font-family:var(--display);line-height:1.08;text-wrap:balance;margin:0}
 h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800}
 h3{font-size:1.3rem;font-weight:600}
 nav{position:relative;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px}
-.brand{font:800 1.25rem var(--display);letter-spacing:-.01em;text-decoration:none;color:var(--fg);min-width:0}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);min-width:0}
+.brand-mark{width:42px;height:42px;flex:0 0 42px;color:var(--red);filter:drop-shadow(0 5px 10px rgba(184,31,52,.14))}
+.brand-copy{display:flex;flex-direction:column;align-items:flex-start;gap:1px;line-height:.9;white-space:nowrap}
+.brand-sophie{position:relative;font:800 1.28rem var(--display);letter-spacing:-.045em;color:var(--fg)}
+.brand-sophie::first-letter{font-family:Georgia,"Times New Roman",serif;font-size:1.38em;font-style:italic;font-weight:800;color:var(--red);margin-right:.015em}
+.brand-adventures{display:flex;align-items:center;gap:5px;font:800 .61rem var(--body);letter-spacing:.28em;text-transform:uppercase;color:var(--red);padding-left:1px}
+.brand-adventures::before{content:"";width:18px;height:2px;border-radius:999px;background:var(--sun);box-shadow:0 0 0 1px rgba(184,31,52,.08)}
 .nav-right{display:flex;align-items:center;gap:10px}
 .nav-socials{display:flex;align-items:center;gap:6px}
 .nav-social{width:36px;height:36px;border-radius:999px;border:1.5px solid transparent;background:var(--card);color:#fff;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 3px 10px rgba(23,32,58,.12);transition:transform .18s var(--ease),box-shadow .18s var(--ease),filter .18s var(--ease)}
@@ -222,7 +228,12 @@ a.contact-value:hover,a.contact-value:focus-visible{color:var(--sun);border-colo
 @keyframes pulseHighlight{0%{box-shadow:0 0 0 0 rgba(255,184,28,.55);border-color:var(--sun)}100%{box-shadow:0 0 0 10px rgba(255,184,28,0);border-color:var(--line)}}
 @media (max-width:680px){
   nav{padding-block:12px}
-  .brand{font-size:clamp(1.05rem,4.4vw,1.25rem);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand{max-width:calc(100vw - 126px)}
+  .brand-mark{width:36px;height:36px;flex-basis:36px}
+  .brand-sophie{font-size:clamp(.94rem,4vw,1.12rem)}
+  .brand-sophie::first-letter{font-size:1.34em}
+  .brand-adventures{font-size:.52rem;letter-spacing:.21em}
+  .brand-adventures::before{width:12px;height:1.5px}
   .nav-right{gap:8px;flex-shrink:0}
   .nav-social{width:38px;height:38px}
   .nav-dots-btn{width:40px;height:40px}
@@ -262,7 +273,17 @@ a.contact-value:hover,a.contact-value:focus-visible{color:var(--sun);border-colo
 <body>
 
 <nav class="wrap">
-  <a class="brand" href="/" id="brandName">Safari with Sophie</a>
+  <a class="brand" href="/" id="brandName" aria-label="Sophie Adventures">
+    <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <circle cx="24" cy="24" r="22" fill="currentColor"/>
+      <circle cx="24" cy="24" r="17" stroke="#fff" stroke-opacity=".78" stroke-width="1.5"/>
+      <path d="M10.5 30.5c5.3-7.1 9.1-10.6 13.3-10.6 4.5 0 8.2 3.5 13.7 10.6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M17.5 26.8c2.2-3 4.1-4.6 6.5-4.6 2.5 0 4.7 1.8 7.1 4.8" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="24" cy="15.5" r="3.2" fill="#ffb81c"/>
+      <path d="M24 8.5v-3M17.3 10.2l-2-2.3M30.7 10.2l2-2.3" stroke="#ffb81c" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    <span class="brand-copy"><span class="brand-sophie">Sophie</span><span class="brand-adventures">Adventures</span></span>
+  </a>
   <div class="nav-right">
     <div class="nav-socials" id="navSocials" aria-label="Social media links"></div>
     <div class="nav-menu-wrap" id="navMenuWrap">
@@ -444,7 +465,7 @@ a.contact-value:hover,a.contact-value:focus-visible{color:var(--sun);border-colo
 <div class="wrap reveal">
   <div class="contact-top">
     <div>
-      <h2 id="contactHeading">Talk to Sophie</h2>
+      <h2 id="contactHeading">Sophie Adventures</h2>
       <p id="contactSubtitle" class="contact-sub">Ask about dates, routes or prices.</p>
     </div>
     <div class="row"><a class="btn" id="wa2" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn ghost" id="mail">Email Sophie</a></div>
@@ -1154,7 +1175,17 @@ function animateHeadline(text) {
 function applyContents(c) {
   if (!c) return;
   if (c.brand_name) {
-    $("brandName").textContent = c.brand_name;
+    const words = c.brand_name.trim().split(/\s+/);
+    const first = words.shift() || "";
+    const rest = words.join(" ");
+    const sophie = $("brandName").querySelector(".brand-sophie");
+    const adventures = $("brandName").querySelector(".brand-adventures");
+    if (sophie) sophie.textContent = first;
+    if (adventures) {
+      adventures.textContent = rest || "Adventures";
+      adventures.hidden = !rest;
+    }
+    $("brandName").setAttribute("aria-label", c.brand_name);
     document.title = c.brand_name;
   }
   if (c.hero_headline) animateHeadline(c.hero_headline);
@@ -1171,7 +1202,11 @@ function applyContents(c) {
     $("gallerySubtitle").hidden = !c.gallery_subtitle;
   }
   if (c.plan_heading) $("planHeading").textContent = c.plan_heading;
-  if (c.contact_heading) $("contactHeading").textContent = c.contact_heading;
+  if (c.contact_heading && c.contact_heading !== "Talk to Sophie") {
+    $("contactHeading").textContent = c.contact_heading;
+  } else {
+    $("contactHeading").textContent = c.brand_name || "Sophie Adventures";
+  }
   if (c.contact_subtitle !== undefined) $("contactSubtitle").textContent = c.contact_subtitle;
 }
 

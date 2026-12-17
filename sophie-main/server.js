@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import express from 'express';
 import path from 'path';
 import os from 'os';
@@ -55,7 +56,7 @@ const ADMIN_COOKIE_NAME = 'sws_admin_session';
 const revokedTokens = new Set();
 
 const DEFAULT_CONTENTS = {
-  brand_name: 'Safari with Sophie',
+  brand_name: 'Sophie Adventures',
   hero_headline: 'Karibu. See Kenya with Sophie.',
   hero_subtitle: '',
   hero_primary_cta: 'Plan my trip',
@@ -64,7 +65,7 @@ const DEFAULT_CONTENTS = {
   gallery_heading: 'Moments from the trail',
   gallery_subtitle: "Recent mornings across Kenya's parks, reserves, and coast.",
   plan_heading: 'Build your trip, then send it to Sophie',
-  contact_heading: 'Talk to Sophie',
+  contact_heading: 'Sophie Adventures',
   contact_subtitle: 'Ask about dates, routes or prices.',
 };
 

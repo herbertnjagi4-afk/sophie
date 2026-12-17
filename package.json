@@ -1,0 +1,9 @@
+{
+  "name": "sophie",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix sophie-main run dev",
+    "start": "npm --prefix sophie-main run start",
+    "build": "npm --prefix sophie-main run build"
+  }
+}

@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "safari-with-sophie",
+      "name": "sophie-adventures",
       "dependencies": {
         "@supabase/supabase-js": "^2.120.1",
         "cookie-parser": "^1.4.7",
