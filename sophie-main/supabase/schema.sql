@@ -187,16 +187,3 @@ create policy "Public read gallery storage"
 -- Seed initial site contents and contacts
 insert into public.site_contents (id) values (1) on conflict (id) do nothing;
 insert into public.contact_info (id) values (1) on conflict (id) do nothing;
-
--- Seed default tours only if empty
-insert into public.tours (name, category, duration, description, color_top, color_bottom, sort_order)
-select * from (
-  values
-    ('Maasai Mara safari', 'Wildlife', '3 to 4 days', 'Big cats on open plains. The wildebeest migration usually passes between July and October.', '#f7a23b', '#8a3b1f', 1),
-    ('Amboseli elephants', 'Wildlife', '2 to 3 days', 'Large elephant herds, with Kilimanjaro behind them on a clear morning.', '#8fb8e8', '#4a5a3a', 2),
-    ('Nairobi in a day', 'City and culture', '1 day', 'Nairobi National Park, the Giraffe Centre and a local lunch.', '#b9a6e0', '#3d3566', 3),
-    ('Diani beach escape', 'Coast', '3 to 5 days', 'White sand, dhow sailing and Swahili cooking on the south coast.', '#7fe0dc', '#0f6f86', 4),
-    ('Lake Nakuru and rhinos', 'Wildlife', '1 to 2 days', 'A Rift Valley park known for rhinos and abundant birdlife.', '#f4a6b8', '#2f5d6b', 5),
-    ('Hell''s Gate on two wheels', 'Active', '1 day', 'Cycle among zebra and walk the gorges near Lake Naivasha.', '#ffd27a', '#a2452a', 6)
-) as seed(name, category, duration, description, color_top, color_bottom, sort_order)
-where not exists (select 1 from public.tours limit 1);

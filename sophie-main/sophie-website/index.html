@@ -26,7 +26,6 @@ h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800}
 h3{font-size:1.3rem;font-weight:600}
 nav{position:relative;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px}
 .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);min-width:0}
-.brand-mark{width:42px;height:42px;flex:0 0 42px;color:var(--red);filter:drop-shadow(0 5px 10px rgba(184,31,52,.14))}
 .brand-copy{display:flex;flex-direction:column;align-items:flex-start;gap:1px;line-height:.9;white-space:nowrap}
 .brand-sophie{position:relative;font:800 1.28rem var(--display);letter-spacing:-.045em;color:var(--fg)}
 .brand-sophie::first-letter{font-family:Georgia,"Times New Roman",serif;font-size:1.38em;font-style:italic;font-weight:800;color:var(--red);margin-right:.015em}
@@ -229,7 +228,6 @@ a.contact-value:hover,a.contact-value:focus-visible{color:var(--sun);border-colo
 @media (max-width:680px){
   nav{padding-block:12px}
   .brand{max-width:calc(100vw - 126px)}
-  .brand-mark{width:36px;height:36px;flex-basis:36px}
   .brand-sophie{font-size:clamp(.94rem,4vw,1.12rem)}
   .brand-sophie::first-letter{font-size:1.34em}
   .brand-adventures{font-size:.52rem;letter-spacing:.21em}
@@ -274,14 +272,6 @@ a.contact-value:hover,a.contact-value:focus-visible{color:var(--sun);border-colo
 
 <nav class="wrap">
   <a class="brand" href="/" id="brandName" aria-label="Sophie Adventures">
-    <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <circle cx="24" cy="24" r="22" fill="currentColor"/>
-      <circle cx="24" cy="24" r="17" stroke="#fff" stroke-opacity=".78" stroke-width="1.5"/>
-      <path d="M10.5 30.5c5.3-7.1 9.1-10.6 13.3-10.6 4.5 0 8.2 3.5 13.7 10.6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M17.5 26.8c2.2-3 4.1-4.6 6.5-4.6 2.5 0 4.7 1.8 7.1 4.8" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
-      <circle cx="24" cy="15.5" r="3.2" fill="#ffb81c"/>
-      <path d="M24 8.5v-3M17.3 10.2l-2-2.3M30.7 10.2l2-2.3" stroke="#ffb81c" stroke-width="1.8" stroke-linecap="round"/>
-    </svg>
     <span class="brand-copy"><span class="brand-sophie">Sophie</span><span class="brand-adventures">Adventures</span></span>
   </a>
   <div class="nav-right">
@@ -507,14 +497,7 @@ a.contact-value:hover,a.contact-value:focus-visible{color:var(--sun);border-colo
 const $ = id => document.getElementById(id);
 
 let SOPHIE = { whatsapp: "", email: "", phone_display: "", phone_labels: [], location: "Nairobi, Kenya", hours: "Daily, 7:00 AM - 8:00 PM EAT" };
-let TOURS = [
-  { name: "Maasai Mara safari", category: "Wildlife", duration: "3 to 4 days", description: "Big cats on open plains. The wildebeest migration usually passes between July and October.", color_top: "#f7a23b", color_bottom: "#8a3b1f" },
-  { name: "Amboseli elephants", category: "Wildlife", duration: "2 to 3 days", description: "Large elephant herds, with Kilimanjaro behind them on a clear morning.", color_top: "#8fb8e8", color_bottom: "#4a5a3a" },
-  { name: "Nairobi in a day", category: "City and culture", duration: "1 day", description: "Nairobi National Park, the Giraffe Centre and a local lunch.", color_top: "#b9a6e0", color_bottom: "#3d3566" },
-  { name: "Diani beach escape", category: "Coast", duration: "3 to 5 days", description: "White sand, dhow sailing and Swahili cooking on the south coast.", color_top: "#7fe0dc", color_bottom: "#0f6f86" },
-  { name: "Lake Nakuru and rhinos", category: "Wildlife", duration: "1 to 2 days", description: "A Rift Valley park known for rhinos and abundant birdlife.", color_top: "#f4a6b8", color_bottom: "#2f5d6b" },
-  { name: "Hell's Gate on two wheels", category: "Active", duration: "1 day", description: "Cycle among zebra and walk the gorges near Lake Naivasha.", color_top: "#ffd27a", color_bottom: "#a2452a" }
-];
+let TOURS = [];
 let GALLERY = [];
 let SOCIALS = [];
 let ADVERTS = [];
@@ -629,7 +612,10 @@ function renderTours() {
   if (vis === 0) {
     emptyBox.hidden = false;
     reqBar.hidden = true;
-    if (rawQuery) {
+    if (TOURS.length === 0) {
+      $("toursEmptyText").textContent = "No adventures have been added yet. Check back soon for new tours.";
+      $("requestCustomBtn").textContent = "Request a custom adventure";
+    } else if (rawQuery) {
       $("toursEmptyText").textContent = `No listed tours match "${rawQuery}". Tell Sophie where you'd like to go and she can plan a custom safari for you.`;
       $("requestCustomBtn").textContent = `Request a tour to "${rawQuery}"`;
     } else {
@@ -1433,7 +1419,7 @@ async function hydrateFromServer() {
     if (data.contacts) {
       SOPHIE = { ...SOPHIE, ...data.contacts };
     }
-    if (Array.isArray(data.tours) && data.tours.length) {
+    if (Array.isArray(data.tours)) {
       TOURS = data.tours;
     }
     if (Array.isArray(data.gallery)) {
