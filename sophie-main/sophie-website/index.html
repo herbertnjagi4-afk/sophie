@@ -55,13 +55,6 @@ nav{position:relative;z-index:40;display:flex;justify-content:space-between;alig
 .nav-dropdown a:hover,.nav-dropdown a:focus-visible{background:color-mix(in srgb,var(--red) 9%,var(--bg));color:var(--red)}
 .nav-dropdown a.admin-link{margin-top:4px;padding-top:11px;border-top:1px solid var(--line);border-radius:0 0 10px 10px;color:var(--muted);font-size:.93rem}
 .nav-dropdown a.admin-link:hover,.nav-dropdown a.admin-link:focus-visible{color:var(--red)}
-.hero{position:relative;overflow:hidden}
-#scene{display:block;width:100%;height:clamp(135px,16vw,200px);animation:sceneIn .8s var(--ease) both}
-.canopy{transform-box:fill-box;transform-origin:center bottom;animation:breeze 7s ease-in-out infinite}
-.canopy-2{animation-delay:-3.2s;animation-duration:8.5s}
-.sun-glow{transform-box:fill-box;transform-origin:center;animation:sunPulse 5.5s ease-in-out infinite}
-.birds{animation:soar 22s linear infinite}
-.giraffe-head{transform-box:fill-box;transform-origin:20% 90%;animation:giraffeNod 8s ease-in-out infinite}
 .intro{display:grid;gap:28px;padding-block:32px 12px;align-items:center}
 @media (min-width:820px){.intro{grid-template-columns:minmax(0,1.12fr) minmax(300px,.88fr);gap:36px}}
 .intro-copy{display:grid;gap:18px;align-content:center}
@@ -76,15 +69,15 @@ nav{position:relative;z-index:40;display:flex;justify-content:space-between;alig
 .africa-map{width:100%;max-width:410px;height:auto;display:block;filter:drop-shadow(0 18px 34px rgba(23,32,58,.14));transition:transform .4s var(--ease)}
 .africa-map:hover{transform:translateY(-4px) scale(1.015)}
 .africa-map .map-halo{transform-box:view-box;transform-origin:center;animation:mapHalo 18s linear infinite}
-.africa-map .africa-continent{transform-box:fill-box;transform-origin:center;animation:mapDrift 7s ease-in-out infinite alternate}
-.africa-map .continent-outline{stroke-dasharray:850;stroke-dashoffset:850;animation:mapOutlineDraw 1.8s var(--ease) .25s forwards}
-.africa-map .madagascar-outline{stroke-dasharray:260;stroke-dashoffset:260;animation:mapOutlineDraw 1.2s var(--ease) 1.05s forwards}
+.africa-map .africa-continent{transform-box:fill-box;transform-origin:center;animation:mapDrift 12s linear infinite}
+.africa-map .continent-outline{stroke-dasharray:24 12;stroke-dashoffset:0;animation:mapOutlineTravel 7s linear infinite}
+.africa-map .madagascar-outline{stroke-dasharray:14 8;stroke-dashoffset:0;animation:mapOutlineTravel 5s linear infinite reverse}
 .africa-map .kenya-marker{transform-box:fill-box;transform-origin:center;animation:kenyaFloat 3.2s ease-in-out infinite}
-.kenya-pulse{transform-box:fill-box;transform-origin:center;animation:beacon 2.8s ease-out infinite}
-@keyframes beacon{0%{transform:scale(.85);opacity:.9}75%,100%{transform:scale(2.1);opacity:0}}
+.kenya-pulse{transform-box:fill-box;transform-origin:center;animation:beacon 2.8s linear infinite}
+@keyframes beacon{0%{transform:scale(.85);opacity:.95}50%{transform:scale(1.55);opacity:.45}100%{transform:scale(2.1);opacity:0}}
 @keyframes mapHalo{to{transform:rotate(360deg)}}
-@keyframes mapDrift{0%{transform:translate(-2px,-1px) scale(1)}100%{transform:translate(4px,3px) scale(1.018)}}
-@keyframes mapOutlineDraw{to{stroke-dashoffset:0}}
+@keyframes mapDrift{0%{transform:translate(-2px,-1px) scale(1)}25%{transform:translate(2px,-3px) scale(1.012)}50%{transform:translate(4px,3px) scale(1.018)}75%{transform:translate(0,5px) scale(1.008)}100%{transform:translate(-2px,-1px) scale(1)}}
+@keyframes mapOutlineTravel{to{stroke-dashoffset:-72}}
 @keyframes kenyaFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .btn{font:700 1rem var(--body);border:2px solid transparent;border-radius:999px;padding:11px 22px;cursor:pointer;text-decoration:none;display:inline-block;background:var(--red);color:#fff;white-space:nowrap;transition:transform .18s var(--ease),background-color .18s var(--ease),border-color .18s var(--ease),box-shadow .18s var(--ease)}
@@ -92,10 +85,6 @@ nav{position:relative;z-index:40;display:flex;justify-content:space-between;alig
 .btn:active{transform:translateY(0) scale(.98);box-shadow:none}
 .btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
 .btn.ghost:hover{border-color:var(--fg);box-shadow:0 6px 16px rgba(23,32,58,.08)}
-.sky{position:absolute;left:0;right:0;top:12px;display:flex;justify-content:center;animation:fadeDown .6s var(--ease) .15s both}
-.sky label{background:var(--night);color:var(--on-night);border-radius:999px;padding:6px 16px;display:flex;gap:10px;align-items:center;font-size:.85rem;box-shadow:0 6px 18px rgba(8,12,25,.25);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
-.sky label:hover,.sky label:focus-within{transform:translateY(-1px);box-shadow:0 10px 24px rgba(8,12,25,.35)}
-input[type=range]{accent-color:var(--sun);cursor:pointer}
 .check{height:18px;background:repeating-linear-gradient(90deg,transparent 0 18px,rgba(23,32,58,.75) 18px 24px,transparent 24px 30px,rgba(255,184,28,.9) 30px 33px,transparent 33px 48px),#b81f34}
 section{padding-block:56px}
 .section-sub{color:var(--muted);margin:10px 0 0;max-width:60ch}
@@ -232,10 +221,6 @@ a.contact-value:hover,a.contact-value:focus-visible{color:var(--sun);border-colo
 @keyframes fadeDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
 @keyframes sceneIn{from{opacity:0;transform:scale(1.02)}to{opacity:1;transform:scale(1)}}
 @keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
-@keyframes breeze{0%,100%{transform:rotate(0deg)}50%{transform:rotate(1.4deg)}}
-@keyframes sunPulse{0%,100%{transform:scale(1);opacity:.26}50%{transform:scale(1.14);opacity:.42}}
-@keyframes soar{from{transform:translateX(-140px)}to{transform:translateX(1340px)}}
-@keyframes giraffeNod{0%,100%{transform:rotate(0deg)}45%{transform:rotate(-2.5deg)}75%{transform:rotate(1.5deg)}}
 @keyframes pulseHighlight{0%{box-shadow:0 0 0 0 rgba(255,184,28,.55);border-color:var(--sun)}100%{box-shadow:0 0 0 10px rgba(255,184,28,0);border-color:var(--line)}}
 @keyframes brandMapFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
 @keyframes brandMapPulse{0%,100%{transform:scale(.98)}50%{transform:scale(1.04)}}
@@ -252,10 +237,6 @@ a.contact-value:hover,a.contact-value:focus-visible{color:var(--sun);border-colo
   .nav-social{width:38px;height:38px}
   .nav-dots-btn{width:40px;height:40px}
   .nav-dropdown a{min-height:44px}
-  #scene{height:135px;min-height:0}
-  .sky{top:8px}
-  .sky label{padding:5px 12px;gap:8px;font-size:.78rem;max-width:calc(100vw - 24px)}
-  .sky input[type=range]{width:clamp(92px,32vw,150px)}
   .intro{padding-block:20px 8px;gap:20px}
   .intro h1{font-size:clamp(2.1rem,9.5vw,3.3rem)}
   .africa-map{max-width:min(300px,82vw)}
@@ -332,28 +313,6 @@ a.contact-value:hover,a.contact-value:focus-visible{color:var(--sun);border-colo
   </div>
 </nav>
 
-<div class="hero">
-<svg id="scene" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Savanna with acacia trees and giraffes under a changing sky">
-<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0" stop-color="#3b3a78"/><stop id="s2" offset="1" stop-color="#ffb06a"/></linearGradient></defs>
-<rect width="1200" height="240" fill="url(#g)"/>
-<circle id="sunGlow" class="sun-glow" cx="320" cy="120" r="46" fill="#ffd36b" opacity=".28"/>
-<circle id="sun" cx="320" cy="120" r="30" fill="#ffd36b"/>
-<g class="birds" fill="none" stroke="#20152a" stroke-width="2" stroke-linecap="round" opacity=".55">
-<path d="M0 64q6-6 12 0q6-6 12 0"/>
-<path d="M34 76q5-5 10 0q5-5 10 0"/>
-<path d="M18 88q4-4 8 0q4-4 8 0"/>
-</g>
-<path id="h1" d="M0 172Q200 132 420 166T820 160T1200 148V240H0Z" fill="#7a4a63"/>
-<path id="h2" d="M0 200Q300 176 600 198T1200 188V240H0Z" fill="#3a2438"/>
-<g fill="#20152a" stroke="#20152a">
-<g transform="translate(880 196) scale(.62)"><path d="M-7 0L-3-90L-40-130M0-80L30-135M-2-60L-60-118" fill="none" stroke-width="8"/><path class="canopy" d="M-120-122Q-50-175 5-145Q70-180 125-132Q50-118 0-130Q-60-108-120-122Z"/></g>
-<g transform="translate(180 212) scale(.42)"><path d="M-6 0L0-100M0-80L-35-125M0-85L32-130" fill="none" stroke-width="10"/><path class="canopy canopy-2" d="M-105-122Q0-185 110-125Q0-108-105-122Z"/></g>
-<g id="gir" transform="translate(690 202) scale(.66)"><path d="M-30-48L-34 0M-14-46L-12 0M16-46L14 0M30-50L36 0" fill="none" stroke-width="6"/><ellipse cx="0" cy="-55" rx="38" ry="18"/><path d="M-36-58L-46-28" fill="none" stroke-width="3"/><g class="giraffe-head"><path d="M18-62L52-138L64-134L38-50Z"/><path d="M50-140L76-134L74-124L52-126Z"/><path d="M55-138L53-150M62-137L63-149" fill="none" stroke-width="3"/></g></g>
-<g transform="translate(615 212) scale(.38)"><path d="M-30-48L-34 0M-14-46L-12 0M16-46L14 0M30-50L36 0" fill="none" stroke-width="7"/><ellipse cx="0" cy="-55" rx="38" ry="18"/><path d="M18-62L52-138L64-134L38-50Z"/><path d="M50-140L76-134L74-124L52-126Z"/></g>
-</g>
-</svg>
-<div class="sky"><label for="time"><span>Dawn</span><input type="range" id="time" min="0" max="100" value="15" aria-label="Time of day"><span>Dusk</span></label></div>
-</div>
 <div class="check" aria-hidden="true"></div>
 
 <header class="wrap intro">
@@ -1411,19 +1370,6 @@ document.addEventListener("keydown", e => {
   }
 });
 
-const mix = (a, b, t) => "#" + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, "0")).join("");
-function sky() {
-  const v = $("time").value / 100, pick = (a, b, c) => v < .5 ? mix(a, b, v * 2) : mix(b, c, v * 2 - 1);
-  $("s1").setAttribute("stop-color", pick("#3b3a78", "#3f8fd2", "#2b1f55"));
-  $("s2").setAttribute("stop-color", pick("#ffb06a", "#cdeaff", "#f2603b"));
-  const sx = 200 + v * 800, sy = 155 - Math.sin(v * Math.PI) * 75;
-  $("sun").setAttribute("cx", sx); $("sun").setAttribute("cy", sy);
-  $("sunGlow").setAttribute("cx", sx); $("sunGlow").setAttribute("cy", sy);
-  $("h1").setAttribute("fill", pick("#7a4a63", "#b98a45", "#6b2f4a"));
-  $("h2").setAttribute("fill", pick("#3a2438", "#6d5a2a", "#2e1730"));
-}
-$("time").oninput = sky;
-
 const reveals = document.querySelectorAll(".reveal");
 if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const io = new IntersectionObserver(entries => {
@@ -1488,7 +1434,6 @@ renderTours();
 renderGallery();
 renderSocials();
 applyContacts();
-sky();
 hydrateFromServer();
 </script>
 
