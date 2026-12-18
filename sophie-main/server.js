@@ -56,7 +56,7 @@ const ADMIN_COOKIE_NAME = 'sws_admin_session';
 const revokedTokens = new Set();
 
 const DEFAULT_CONTENTS = {
-  brand_name: 'Sophie Adventures',
+  brand_name: 'Sophie Adventure',
   hero_headline: 'Karibu. See Kenya with Sophie.',
   hero_subtitle: '',
   hero_primary_cta: 'Plan my trip',
@@ -65,16 +65,16 @@ const DEFAULT_CONTENTS = {
   gallery_heading: 'Moments from the trail',
   gallery_subtitle: "Recent mornings across Kenya's parks, reserves, and coast.",
   plan_heading: 'Build your trip, then send it to Sophie',
-  contact_heading: 'Sophie Adventures',
+  contact_heading: 'Sophie Adventure',
   contact_subtitle: 'Ask about dates, routes or prices.',
 };
 
 const DEFAULT_CONTACTS = {
   whatsapp: '',
-  email: '',
+  email: 'sophie.nganga22@gmail.com',
   phone_display: '',
   phone_labels: [],
-  location: 'Nairobi, Kenya',
+  location: "Hell's Gate National Park, Naivasha, Kenya",
   hours: 'Daily, 7:00 AM - 8:00 PM EAT',
 };
 
@@ -513,7 +513,13 @@ async function saveStoredPasscodeHash(hash) {
     const { error } = await supabase
       .from('admin_config')
       .upsert({ id: 1, passcode_hash: hash, updated_at: new Date().toISOString() }, { onConflict: 'id' });
-    if (error) throw error;
+    if (error) {
+      if (isMissingTableError(error)) {
+        memoryStore.adminPasscodeHash = hash;
+        return;
+      }
+      throw error;
+    }
     return;
   }
   memoryStore.adminPasscodeHash = hash;
@@ -709,7 +715,10 @@ app.post('/api/admin/login', async (req, res) => {
     } else {
       const storedHash = await getStoredPasscodeHash();
       if (!storedHash) {
-        return res.status(409).json({ error: 'Admin passcode is not set up yet.' });
+        return res.status(409).json({
+          error: 'Admin passcode is not set up yet.',
+          needsSetup: true,
+        });
       }
       valid = verifyPasscodeHash(passcodeCheck.value, storedHash);
     }

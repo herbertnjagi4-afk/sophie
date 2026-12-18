@@ -1,4 +1,4 @@
-# Sophie Adventures
+# Sophie Adventure
 
 A one-page website where tourists browse tours and contact Sophie directly.
 

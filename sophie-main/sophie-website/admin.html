@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Admin portal for Sophie Adventures.">
-<title>Admin Portal · Sophie Adventures</title>
+<meta name="description" content="Admin portal for Sophie Adventure.">
+<title>Admin Portal · Sophie Adventure</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 [hidden]{display:none!important}
@@ -113,8 +113,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box
 <div class="check" aria-hidden="true"></div>
 <header>
   <div class="wrap topbar">
-    <a class="brand" href="/" aria-label="Sophie Adventures admin">
-      <span class="admin-brand-name"><span class="admin-sophie">Sophie</span><span class="admin-adventures">Adventures</span></span>
+    <a class="brand" href="/" aria-label="Sophie Adventure admin">
+      <span class="admin-brand-name"><span class="admin-sophie">Sophie</span><span class="admin-adventures">Adventure</span></span>
       <span class="admin-brand-badge">Admin</span>
     </a>
     <div class="row">
@@ -144,7 +144,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box
     <div class="row" style="justify-content:space-between;align-items:flex-end">
       <div>
         <h1>Manage Website</h1>
-        <p class="muted">Changes save directly and appear on the public Sophie Adventures site.</p>
+        <p class="muted">Changes save directly and appear on the public Sophie Adventure site.</p>
       </div>
     </div>
 
@@ -304,7 +304,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box
             <input type="text" id="kWhatsapp" maxlength="24" placeholder="2547XXXXXXXX">
           </label>
           <label class="f" for="kEmail">Email address
-            <input type="email" id="kEmail" maxlength="160" placeholder="sophie@example.com">
+            <input type="email" id="kEmail" maxlength="160" placeholder="sophie.nganga22@gmail.com">
           </label>
         </div>
         <div class="f">
@@ -316,7 +316,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box
         </div>
         <div class="grid-2">
           <label class="f" for="kLocation">Base location
-            <input type="text" id="kLocation" maxlength="120" placeholder="Nairobi, Kenya">
+            <input type="text" id="kLocation" maxlength="120" placeholder="Hell's Gate National Park, Naivasha, Kenya">
           </label>
           <label class="f" for="kHours">Availability hours
             <input type="text" id="kHours" maxlength="120" placeholder="Daily, 7:00 AM - 8:00 PM EAT">
@@ -772,6 +772,8 @@ async function api(url, options = {}) {
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     const err = new Error(data.error || "Request failed.");
+    err.status = res.status;
+    err.needsSetup = Boolean(data.needsSetup);
     const isAuthEndpoint = url === "/api/admin/login" || url === "/api/admin/setup";
     if (res.status === 401 && !isAuthEndpoint) {
       err.isAuthError = true;
@@ -871,6 +873,11 @@ $("authForm").onsubmit = async e => {
   } catch (err) {
     adminToken = null;
     localStorage.removeItem("sws_admin_token");
+    if (err.needsSetup || (err.status === 409 && err.message === "Admin passcode is not set up yet.")) {
+      authNeedsSetup = true;
+      showAuthGate("No admin passcode is configured yet. Create one below.");
+      return;
+    }
     $("authNotice").textContent = err.message;
     $("authNotice").hidden = false;
   } finally {
@@ -1105,7 +1112,7 @@ function fillContentsForm() {
   $("cContactHeading").value =
     c.contact_heading && c.contact_heading !== "Talk to Sophie"
       ? c.contact_heading
-      : c.brand_name || "Sophie Adventures";
+      : c.brand_name || "Sophie Adventure";
   $("cContactSub").value = c.contact_subtitle || "";
 }
 
@@ -1875,7 +1882,7 @@ function initStudioContactLine() {
     ? k.phone_labels[0]
     : (k.whatsapp ? `+${k.whatsapp}` : "");
   const parts = [phone, k.email, k.location].filter(Boolean);
-  $("stContactLine").value = parts.join("  ·  ") || "Nairobi, Kenya  ·  Ask Sophie directly";
+  $("stContactLine").value = parts.join("  ·  ") || "Hell's Gate National Park, Naivasha, Kenya  ·  Ask Sophie directly";
 }
 
 function populateStudioSources() {
@@ -2095,7 +2102,7 @@ function drawFlyer() {
   drawCheckStrip(ctx, 0, 0, W, 16);
 
   // Brand line
-  const brand = (siteState.contents?.brand_name || "Sophie Adventures").toUpperCase();
+  const brand = (siteState.contents?.brand_name || "Sophie Adventure").toUpperCase();
   ctx.fillStyle = theme.accent;
   ctx.font = `800 ${Math.round(W * 0.026)}px "Bricolage Grotesque", system-ui, sans-serif`;
   ctx.fillText(brand, pad, pad + 18);

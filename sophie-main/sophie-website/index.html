@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Plan a Kenya tour and contact your guide Sophie directly.">
-<title>Sophie Adventures</title>
+<title>Sophie Adventure</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 [hidden]{display:none!important}
@@ -271,8 +271,8 @@ a.contact-value:hover,a.contact-value:focus-visible{color:var(--sun);border-colo
 <body>
 
 <nav class="wrap">
-  <a class="brand" href="/" id="brandName" aria-label="Sophie Adventures">
-    <span class="brand-copy"><span class="brand-sophie">Sophie</span><span class="brand-adventures">Adventures</span></span>
+  <a class="brand" href="/" id="brandName" aria-label="Sophie Adventure">
+    <span class="brand-copy"><span class="brand-sophie">Sophie</span><span class="brand-adventures">Adventure</span></span>
   </a>
   <div class="nav-right">
     <div class="nav-socials" id="navSocials" aria-label="Social media links"></div>
@@ -455,7 +455,7 @@ a.contact-value:hover,a.contact-value:focus-visible{color:var(--sun);border-colo
 <div class="wrap reveal">
   <div class="contact-top">
     <div>
-      <h2 id="contactHeading">Sophie Adventures</h2>
+      <h2 id="contactHeading">Sophie Adventure</h2>
       <p id="contactSubtitle" class="contact-sub">Ask about dates, routes or prices.</p>
     </div>
     <div class="row"><a class="btn" id="wa2" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn ghost" id="mail">Email Sophie</a></div>
@@ -496,7 +496,7 @@ a.contact-value:hover,a.contact-value:focus-visible{color:var(--sun);border-colo
 <script>
 const $ = id => document.getElementById(id);
 
-let SOPHIE = { whatsapp: "", email: "", phone_display: "", phone_labels: [], location: "Nairobi, Kenya", hours: "Daily, 7:00 AM - 8:00 PM EAT" };
+let SOPHIE = { whatsapp: "", email: "", phone_display: "", phone_labels: [], location: "Hell's Gate National Park, Naivasha, Kenya", hours: "Daily, 7:00 AM - 8:00 PM EAT" };
 let TOURS = [];
 let GALLERY = [];
 let SOCIALS = [];
@@ -1114,7 +1114,7 @@ function applyContacts() {
   if (waDigits) {
     $("wa").hidden = false;
     $("wa2").hidden = false;
-    $("wa2").href = `https://wa.me/${waDigits}?text=${encodeURIComponent("Hello Sophie, I have a question about a tour.")}`;
+    $("wa2").href = `https://wa.me/${waDigits}?text=${encodeURIComponent("Hello Sophie, I have a question about a tour, Pricing and services offered.")}`;
   } else {
     $("wa").hidden = true;
     $("wa2").hidden = true;
@@ -1191,7 +1191,7 @@ function applyContents(c) {
   if (c.contact_heading && c.contact_heading !== "Talk to Sophie") {
     $("contactHeading").textContent = c.contact_heading;
   } else {
-    $("contactHeading").textContent = c.brand_name || "Sophie Adventures";
+    $("contactHeading").textContent = c.brand_name || "Sophie Adventure";
   }
   if (c.contact_subtitle !== undefined) $("contactSubtitle").textContent = c.contact_subtitle;
 }
