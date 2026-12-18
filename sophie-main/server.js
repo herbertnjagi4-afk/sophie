@@ -21,12 +21,13 @@ const publicSnapshotPath = path.join(staticDir, 'site-data.json');
 
 const SUPABASE_URL = (process.env['SUPABASE_URL'] || '').trim();
 const SUPABASE_SERVICE_ROLE_KEY = (process.env['SUPABASE_SERVICE_ROLE_KEY'] || '').trim();
-const ENV_ADMIN_PASSCODE = (process.env['ADMIN_PASSCODE'] || '').trim();
+const ENV_ADMIN_EMAIL = (process.env['ADMIN_EMAIL'] || '').trim().toLowerCase();
+const ENV_ADMIN_PASSWORD_HASH = (process.env['ADMIN_PASSWORD_HASH'] || '').trim();
 
 function resolveSessionSecret() {
   const explicit = (process.env['SESSION_SECRET'] || '').trim();
   if (explicit) return explicit;
-  const sharedMaterial = [SUPABASE_SERVICE_ROLE_KEY, ENV_ADMIN_PASSCODE].filter(Boolean).join('|');
+  const sharedMaterial = [SUPABASE_SERVICE_ROLE_KEY, ENV_ADMIN_EMAIL, ENV_ADMIN_PASSWORD_HASH].filter(Boolean).join('|');
   if (sharedMaterial) {
     return crypto.createHmac('sha256', 'safari-with-sophie-session-v1').update(sharedMaterial).digest('hex');
   }
@@ -114,7 +115,8 @@ const memoryStore = {
   adverts: [],
   trendPosts: [],
   facebookPages: [],
-  adminPasscodeHash: null,
+  adminEmail: null,
+  adminPasswordHash: null,
   media: new Map(),
 };
 
@@ -313,30 +315,24 @@ app.use('/api/admin', (req, res, next) => {
 app.use('/assets/images', express.static(assetsImagesDir));
 app.use(express.static(staticDir));
 
-function hashPasscode(passcode) {
+function hashPassword(password) {
   const salt = crypto.randomBytes(16).toString('hex');
-  const derived = crypto.scryptSync(passcode, salt, 64).toString('hex');
+  const derived = crypto.scryptSync(password, salt, 64).toString('hex');
   return `${salt}:${derived}`;
 }
 
-function verifyPasscodeHash(passcode, stored) {
+function verifyPasswordHash(password, stored) {
   if (!stored || typeof stored !== 'string' || !stored.includes(':')) return false;
   const [salt, expectedHex] = stored.split(':');
   if (!salt || !expectedHex) return false;
   try {
-    const derived = crypto.scryptSync(passcode, salt, 64);
+    const derived = crypto.scryptSync(password, salt, 64);
     const expected = Buffer.from(expectedHex, 'hex');
     if (derived.length !== expected.length) return false;
     return crypto.timingSafeEqual(derived, expected);
   } catch {
     return false;
   }
-}
-
-function verifyPlainPasscode(input, target) {
-  const a = crypto.createHash('sha256').update(String(input)).digest();
-  const b = crypto.createHash('sha256').update(String(target)).digest();
-  return crypto.timingSafeEqual(a, b);
 }
 
 function getAdminCookieOptions(req, includeMaxAge = true) {
@@ -492,37 +488,44 @@ function handleStorageError(res, error, fallbackMessage) {
   return res.status(500).json({ error: fallbackMessage });
 }
 
-async function getStoredPasscodeHash() {
+async function getStoredAdminCredentials() {
   if (supabase) {
     const { data, error } = await supabase
       .from('admin_config')
-      .select('passcode_hash')
+      .select('email,password_hash')
       .eq('id', 1)
       .maybeSingle();
     if (error) {
-      if (isMissingTableError(error)) return memoryStore.adminPasscodeHash;
+      if (isMissingTableError(error)) {
+        return { email: memoryStore.adminEmail, passwordHash: memoryStore.adminPasswordHash };
+      }
       throw error;
     }
-    return data?.passcode_hash || null;
+    return {
+      email: data?.email ? String(data.email).trim().toLowerCase() : null,
+      passwordHash: data?.password_hash || null,
+    };
   }
-  return memoryStore.adminPasscodeHash;
+  return { email: memoryStore.adminEmail, passwordHash: memoryStore.adminPasswordHash };
 }
 
-async function saveStoredPasscodeHash(hash) {
+async function saveStoredAdminCredentials(email, passwordHash) {
   if (supabase) {
     const { error } = await supabase
       .from('admin_config')
-      .upsert({ id: 1, passcode_hash: hash, updated_at: new Date().toISOString() }, { onConflict: 'id' });
+      .upsert({ id: 1, email, password_hash: passwordHash, updated_at: new Date().toISOString() }, { onConflict: 'id' });
     if (error) {
       if (isMissingTableError(error)) {
-        memoryStore.adminPasscodeHash = hash;
+        memoryStore.adminEmail = email;
+        memoryStore.adminPasswordHash = passwordHash;
         return;
       }
       throw error;
     }
     return;
   }
-  memoryStore.adminPasscodeHash = hash;
+  memoryStore.adminEmail = email;
+  memoryStore.adminPasswordHash = passwordHash;
 }
 
 function detectImageMagic(buf, mimeType) {
@@ -660,8 +663,10 @@ app.get('/api/site', async (req, res) => {
 app.get('/api/admin/status', async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   try {
-    const storedHash = ENV_ADMIN_PASSCODE ? null : await getStoredPasscodeHash();
-    const needsSetup = !ENV_ADMIN_PASSCODE && !storedHash;
+    const credentials = ENV_ADMIN_EMAIL
+      ? { email: ENV_ADMIN_EMAIL, passwordHash: ENV_ADMIN_PASSWORD_HASH }
+      : await getStoredAdminCredentials();
+    const needsSetup = !credentials.email || !credentials.passwordHash;
     const verified = verifyRequestAdmin(req);
     const authenticated = Boolean(verified);
     return res.json({
@@ -675,63 +680,74 @@ app.get('/api/admin/status', async (req, res) => {
   }
 });
 
-// One-time first-run passcode setup when ADMIN_PASSCODE env var is not configured
+// One-time first-run email/password setup when environment credentials are not configured
 app.post('/api/admin/setup', async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
-  if (ENV_ADMIN_PASSCODE) {
-    return res.status(409).json({ error: 'Admin passcode is managed by environment configuration.' });
+  if (ENV_ADMIN_EMAIL && ENV_ADMIN_PASSWORD_HASH) {
+    return res.status(409).json({ error: 'Admin login is managed by environment configuration.' });
   }
-  const passcodeCheck = cleanStr(req.body?.passcode, 128, true);
-  if (passcodeCheck.error) return res.status(400).json({ error: passcodeCheck.error });
-  if (passcodeCheck.value.length < 8) {
-    return res.status(400).json({ error: 'Passcode must be at least 8 characters.' });
+  const emailCheck = validateEmail(req.body?.email);
+  if (emailCheck.error) return res.status(400).json({ error: emailCheck.error });
+  const passwordCheck = cleanStr(req.body?.password, 128, true);
+  if (passwordCheck.error) return res.status(400).json({ error: passwordCheck.error });
+  if (passwordCheck.value.length < 8) {
+    return res.status(400).json({ error: 'Password must be at least 8 characters.' });
   }
 
   try {
-    const existing = await getStoredPasscodeHash();
-    if (existing) {
-      return res.status(409).json({ error: 'Admin passcode is already configured.' });
+    const existing = await getStoredAdminCredentials();
+    if (existing.email && existing.passwordHash) {
+      return res.status(409).json({ error: 'Admin login is already configured.' });
     }
-    const hash = hashPasscode(passcodeCheck.value);
-    await saveStoredPasscodeHash(hash);
+    const email = emailCheck.value.toLowerCase();
+    const passwordHash = hashPassword(passwordCheck.value);
+    await saveStoredAdminCredentials(email, passwordHash);
     const token = signToken();
     res.cookie(ADMIN_COOKIE_NAME, token, getAdminCookieOptions(req, true));
     return res.status(201).json({ token });
   } catch (error) {
-    return handleStorageError(res, error, 'Unable to save admin passcode.');
+    return handleStorageError(res, error, 'Unable to save admin login.');
   }
 });
 
 // Admin login
 app.post('/api/admin/login', async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
-  const passcodeCheck = cleanStr(req.body?.passcode, 128, true);
-  if (passcodeCheck.error) return res.status(400).json({ error: 'Passcode is required.' });
+  const emailCheck = validateEmail(req.body?.email);
+  if (emailCheck.error) return res.status(400).json({ error: 'A valid email address is required.' });
+  const passwordCheck = cleanStr(req.body?.password, 128, true);
+  if (passwordCheck.error) return res.status(400).json({ error: 'Password is required.' });
 
   try {
     let valid = false;
-    if (ENV_ADMIN_PASSCODE) {
-      valid = verifyPlainPasscode(passcodeCheck.value, ENV_ADMIN_PASSCODE);
+    if (ENV_ADMIN_EMAIL && ENV_ADMIN_PASSWORD_HASH) {
+      const emailMatches = crypto.timingSafeEqual(
+        crypto.createHash('sha256').update(emailCheck.value.toLowerCase()).digest(),
+        crypto.createHash('sha256').update(ENV_ADMIN_EMAIL).digest()
+      );
+      valid = emailMatches && verifyPasswordHash(passwordCheck.value, ENV_ADMIN_PASSWORD_HASH);
     } else {
-      const storedHash = await getStoredPasscodeHash();
-      if (!storedHash) {
+      const credentials = await getStoredAdminCredentials();
+      if (!credentials.email || !credentials.passwordHash) {
         return res.status(409).json({
-          error: 'Admin passcode is not set up yet.',
+          error: 'Admin login is not set up yet.',
           needsSetup: true,
         });
       }
-      valid = verifyPasscodeHash(passcodeCheck.value, storedHash);
+      valid =
+        emailCheck.value.toLowerCase() === credentials.email &&
+        verifyPasswordHash(passwordCheck.value, credentials.passwordHash);
     }
 
     if (!valid) {
-      return res.status(401).json({ error: 'Incorrect passcode.' });
+      return res.status(401).json({ error: 'Incorrect email or password.' });
     }
 
     const token = signToken();
     res.cookie(ADMIN_COOKIE_NAME, token, getAdminCookieOptions(req, true));
     return res.json({ token });
   } catch (error) {
-    return handleStorageError(res, error, 'Unable to verify passcode.');
+    return handleStorageError(res, error, 'Unable to verify admin login.');
   }
 });
 

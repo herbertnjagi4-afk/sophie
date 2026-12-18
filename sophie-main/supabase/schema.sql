@@ -98,10 +98,11 @@ create table if not exists public.trend_posts (
   created_at timestamptz not null default now()
 );
 
--- 8. Admin Passcode Hash (server-only access; RLS blocks public access)
+-- 8. Admin Credentials (server-only access; RLS blocks public access)
 create table if not exists public.admin_config (
   id integer primary key default 1 check (id = 1),
-  passcode_hash text not null,
+  email text not null,
+  password_hash text not null,
   updated_at timestamptz not null default now()
 );
 

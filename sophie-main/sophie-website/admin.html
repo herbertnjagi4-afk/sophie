@@ -127,13 +127,16 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box
 <main class="wrap">
   <section id="authSection" class="auth-wrap" hidden>
     <h1 id="authTitle">Admin Sign In</h1>
-    <p class="muted" id="authHint">Enter your admin passcode to manage gallery photos, site contents, contacts, and social links.</p>
+    <p class="muted" id="authHint">Enter your admin email and password to manage gallery photos, site contents, contacts, and social links.</p>
     <form id="authForm" class="list-stack">
-      <label class="f" for="passcodeInput">Admin passcode
-        <input type="password" id="passcodeInput" autocomplete="current-password" required minlength="4">
+      <label class="f" for="emailInput">Admin email
+        <input type="email" id="emailInput" autocomplete="username" required maxlength="160">
       </label>
-      <label class="f" for="passcodeConfirm" id="confirmWrap" hidden>Confirm passcode
-        <input type="password" id="passcodeConfirm" autocomplete="new-password" minlength="8">
+      <label class="f" for="passwordInput">Password
+        <input type="password" id="passwordInput" autocomplete="current-password" required minlength="8">
+      </label>
+      <label class="f" for="passwordConfirm" id="confirmWrap" hidden>Confirm password
+        <input type="password" id="passwordConfirm" autocomplete="new-password" minlength="8">
       </label>
       <div id="authNotice" class="banner err" hidden role="alert"></div>
       <button type="submit" class="btn" id="authSubmit">Sign in</button>
@@ -799,24 +802,25 @@ function showAuthGate(noticeMsg = "") {
   } else {
     $("authNotice").hidden = true;
   }
-  $("passcodeInput").value = "";
-  $("passcodeConfirm").value = "";
+  $("emailInput").value = "";
+  $("passwordInput").value = "";
+  $("passwordConfirm").value = "";
 
   if (authNeedsSetup) {
-    $("authTitle").textContent = "Create Admin Passcode";
-    $("authHint").textContent = "Set your admin passcode (at least 8 characters) to lock this portal before managing content.";
+    $("authTitle").textContent = "Create Admin Login";
+    $("authHint").textContent = "Set an admin email and password (at least 8 characters) to manage website content.";
     $("confirmWrap").hidden = false;
-    $("passcodeConfirm").required = true;
-    $("passcodeInput").minLength = 8;
-    $("passcodeInput").autocomplete = "new-password";
-    $("authSubmit").textContent = "Save Passcode & Enter";
+    $("passwordConfirm").required = true;
+    $("passwordInput").minLength = 8;
+    $("passwordInput").autocomplete = "new-password";
+    $("authSubmit").textContent = "Save Login & Enter";
   } else {
     $("authTitle").textContent = "Admin Sign In";
-    $("authHint").textContent = "Enter your admin passcode to manage gallery photos, site contents, contacts, and social links.";
+    $("authHint").textContent = "Enter your admin email and password to manage gallery photos, site contents, contacts, and social links.";
     $("confirmWrap").hidden = true;
-    $("passcodeConfirm").required = false;
-    $("passcodeInput").minLength = 4;
-    $("passcodeInput").autocomplete = "current-password";
+    $("passwordConfirm").required = false;
+    $("passwordInput").minLength = 8;
+    $("passwordInput").autocomplete = "current-password";
     $("authSubmit").textContent = "Sign in";
   }
 }
@@ -853,9 +857,10 @@ async function initAuth() {
 $("authForm").onsubmit = async e => {
   e.preventDefault();
   $("authNotice").hidden = true;
-  const passcode = $("passcodeInput").value;
-  if (authNeedsSetup && passcode !== $("passcodeConfirm").value) {
-    $("authNotice").textContent = "Passcodes do not match.";
+  const email = $("emailInput").value.trim();
+  const password = $("passwordInput").value;
+  if (authNeedsSetup && password !== $("passwordConfirm").value) {
+    $("authNotice").textContent = "Passwords do not match.";
     $("authNotice").hidden = false;
     return;
   }
@@ -865,7 +870,7 @@ $("authForm").onsubmit = async e => {
   $("authSubmit").textContent = "Signing in...";
   try {
     const endpoint = authNeedsSetup ? "/api/admin/setup" : "/api/admin/login";
-    const data = await api(endpoint, { method: "POST", body: JSON.stringify({ passcode }) });
+    const data = await api(endpoint, { method: "POST", body: JSON.stringify({ email, password }) });
     adminToken = data.token;
     localStorage.setItem("sws_admin_token", data.token);
     authNeedsSetup = false;
@@ -873,9 +878,9 @@ $("authForm").onsubmit = async e => {
   } catch (err) {
     adminToken = null;
     localStorage.removeItem("sws_admin_token");
-    if (err.needsSetup || (err.status === 409 && err.message === "Admin passcode is not set up yet.")) {
+    if (err.needsSetup || (err.status === 409 && err.message === "Admin login is not set up yet.")) {
       authNeedsSetup = true;
-      showAuthGate("No admin passcode is configured yet. Create one below.");
+      showAuthGate("No admin login is configured yet. Create it below.");
       return;
     }
     $("authNotice").textContent = err.message;
