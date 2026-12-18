@@ -138,9 +138,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box
       <label class="f" for="passwordInput">Password
         <input type="password" id="passwordInput" autocomplete="current-password" required minlength="8">
       </label>
-      <label class="f" for="passwordConfirm" id="confirmWrap" hidden>Confirm password
-        <input type="password" id="passwordConfirm" autocomplete="new-password" minlength="8">
-      </label>
       <div id="authNotice" class="banner err" hidden role="alert"></div>
       <button type="submit" class="btn" id="authSubmit">Sign in</button>
     </form>
@@ -858,21 +855,16 @@ function showAuthGate(noticeMsg = "") {
   }
   $("emailInput").value = "";
   $("passwordInput").value = "";
-  $("passwordConfirm").value = "";
 
   if (authNeedsSetup) {
     $("authTitle").textContent = "Create Admin Login";
     $("authHint").textContent = "Set an admin email and password (at least 8 characters) to manage website content.";
-    $("confirmWrap").hidden = false;
-    $("passwordConfirm").required = true;
     $("passwordInput").minLength = 8;
     $("passwordInput").autocomplete = "new-password";
     $("authSubmit").textContent = "Save Login & Enter";
   } else {
     $("authTitle").textContent = "Admin Sign In";
     $("authHint").textContent = "Enter your admin email and password to manage gallery photos, site contents, contacts, and social links.";
-    $("confirmWrap").hidden = true;
-    $("passwordConfirm").required = false;
     $("passwordInput").minLength = 8;
     $("passwordInput").autocomplete = "current-password";
     $("authSubmit").textContent = "Sign in";
@@ -914,11 +906,6 @@ $("authForm").onsubmit = async e => {
   $("authNotice").hidden = true;
   const email = $("emailInput").value.trim();
   const password = $("passwordInput").value;
-  if (authNeedsSetup && password !== $("passwordConfirm").value) {
-    $("authNotice").textContent = "Passwords do not match.";
-    $("authNotice").hidden = false;
-    return;
-  }
 
   $("authSubmit").disabled = true;
   const origLabel = $("authSubmit").textContent;
@@ -945,6 +932,24 @@ $("authForm").onsubmit = async e => {
     $("authSubmit").textContent = origLabel;
   }
 };
+
+function tryAutomaticAdminLogin() {
+  if ($("authSection").hidden || $("authSubmit").disabled) return;
+  const email = $("emailInput").value.trim();
+  const password = $("passwordInput").value;
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && password.length >= 8) {
+    $("authForm").requestSubmit();
+  }
+}
+
+$("emailInput").addEventListener("change", tryAutomaticAdminLogin);
+$("passwordInput").addEventListener("change", tryAutomaticAdminLogin);
+$("passwordInput").addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    tryAutomaticAdminLogin();
+  }
+});
 
 $("logoutBtn").onclick = async () => {
   try { await api("/api/admin/logout", { method: "POST" }); } catch {}
