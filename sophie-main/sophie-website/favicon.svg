@@ -1,10 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#17203a"/>
-  <path d="M18 7l8-1 5-2 4 4 6 2 8 1 4 6 4 8 3 6 8 2-3 8-7 5-2 9-3 8-6 8-7 7-4-3-2-8-2-9-2-8-3-3-6-1-7-1-4-5-3-5 3-7 5-7z"
-    fill="#b81f34" stroke="#ffb81c" stroke-width="2.5" stroke-linejoin="round"/>
-  <path d="M57 40l4 2-2 11-5-2z" fill="#b81f34" stroke="#ffb81c" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M20 20l8 5 9-7 10 6M16 32l10 4 10-3 12 5M15 44l10-2 11 5 9-3"
-    fill="none" stroke="#ffb81c" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>
-  <circle cx="48" cy="31" r="4.5" fill="#ffb81c"/>
-  <circle cx="48" cy="31" r="2" fill="#17203a"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 430">
+  <defs>
+    <clipPath id="africaClip">
+      <path d="M126 32L170 28L198 22L216 40L248 48L294 50L314 78L334 114L348 140L392 146L376 184L342 208L334 248L322 296L294 344L256 382L224 396L204 384L194 344L184 294L180 250L168 214L154 196L122 192L88 186L66 164L48 138L62 104L88 68Z"/>
+      <path d="M362 270L382 278L374 344L350 336L354 292Z"/>
+    </clipPath>
+    <pattern id="kentePattern" width="60" height="60" patternUnits="userSpaceOnUse">
+      <rect width="60" height="60" fill="#b81f34"/>
+      <rect y="0" width="60" height="12" fill="#17203a"/>
+      <rect y="12" width="60" height="6" fill="#ffb81c"/>
+      <rect y="28" width="60" height="12" fill="#2d6a4f"/>
+      <rect y="40" width="60" height="6" fill="#e07a2f"/>
+      <rect y="52" width="60" height="8" fill="#17203a"/>
+      <path d="M0 12L15 24L30 12L45 24L60 12" fill="none" stroke="#ffb81c" stroke-width="2.5"/>
+      <path d="M0 46L15 34L30 46L45 34L60 46" fill="none" stroke="#fff3c4" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <circle cx="222" cy="208" r="176" fill="none" stroke="#ffb81c" stroke-width="1.5" stroke-dasharray="6 8" opacity=".55">
+    <animateTransform attributeName="transform" type="rotate" from="0 222 208" to="360 222 208" dur="18s" repeatCount="indefinite"/>
+  </circle>
+  <g clip-path="url(#africaClip)">
+    <animateTransform attributeName="transform" type="translate" values="-2 -1;2 -3;4 3;0 5;-2 -1" keyTimes="0;0.25;0.5;0.75;1" dur="12s" repeatCount="indefinite"/>
+    <rect width="420" height="430" fill="url(#kentePattern)"/>
+  </g>
+  <path d="M126 32L170 28L198 22L216 40L248 48L294 50L314 78L334 114L348 140L392 146L376 184L342 208L334 248L322 296L294 344L256 382L224 396L204 384L194 344L184 294L180 250L168 214L154 196L122 192L88 186L66 164L48 138L62 104L88 68Z"
+    fill="none" stroke="#ffb81c" stroke-width="7" stroke-linejoin="round" stroke-dasharray="24 12" stroke-dashoffset="0">
+    <animate attributeName="stroke-dashoffset" from="0" to="-72" dur="7s" repeatCount="indefinite"/>
+  </path>
+  <path d="M362 270L382 278L374 344L350 336L354 292Z"
+    fill="none" stroke="#ffb81c" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="328" cy="202" r="18" fill="#ffb81c" opacity=".75">
+    <animate attributeName="r" values="14;26;14" dur="2.8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values=".95;.45;0;.95" dur="2.8s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="328" cy="202" r="11" fill="#17203a" stroke="#ffb81c" stroke-width="3"/>
+  <circle cx="328" cy="202" r="4" fill="#b81f34"/>
 </svg>
