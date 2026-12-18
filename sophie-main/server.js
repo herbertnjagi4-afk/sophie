@@ -312,6 +312,35 @@ app.use('/api/admin', (req, res, next) => {
   next();
 });
 
+app.get('/sitemap.xml', (req, res) => {
+  const configuredBase = (process.env['PUBLIC_SITE_URL'] || '').trim().replace(/\/+$/, '');
+  const forwardedProto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim();
+  const protocol = forwardedProto || (req.secure ? 'https' : 'http');
+  const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim();
+  const baseUrl = configuredBase || (host ? `${protocol}://${host}` : '');
+  const loc = baseUrl ? `${baseUrl}/` : '/';
+  const escapedLoc = loc
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&apos;');
+  res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${escapedLoc}</loc>\n  </url>\n</urlset>\n`);
+});
+
+app.get('/robots.txt', (req, res) => {
+  const configuredBase = (process.env['PUBLIC_SITE_URL'] || '').trim().replace(/\/+$/, '');
+  const forwardedProto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim();
+  const protocol = forwardedProto || (req.secure ? 'https' : 'http');
+  const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim();
+  const baseUrl = configuredBase || (host ? `${protocol}://${host}` : '');
+  res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.send(`User-agent: *\nAllow: /\n\nDisallow: /admin\nDisallow: /api/\n\nSitemap: ${baseUrl ? `${baseUrl}/sitemap.xml` : '/sitemap.xml'}\n`);
+});
+
 app.use('/assets/images', express.static(assetsImagesDir));
 app.use(express.static(staticDir));
 
