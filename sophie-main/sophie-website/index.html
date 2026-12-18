@@ -18,13 +18,13 @@ img{max-width:100%}
 :root[data-theme="dark"]{--bg:#0e1426;--card:#19213a;--fg:#eef1f7;--muted:#aab2c8;--line:#303a58;--red:#e0485c;--night:#080c19;color-scheme:dark}
 @media (max-width:768px){:root{--bg:#f4f6f8;--card:#fff;--fg:#17203a;--muted:#545d75;--line:#d9dee8;--red:#b81f34;--sun:#ffb81c;--night:#17203a;--on-night:#f4f6f8;color-scheme:light}}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--fg);font:400 16px/1.6 var(--body);overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.6 var(--body);overflow-x:hidden;animation:pageEnter .7s var(--ease) both}
 *{box-sizing:border-box}
 .wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 h1,h2,h3{font-family:var(--display);line-height:1.08;text-wrap:balance;margin:0}
 h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800}
 h3{font-size:1.3rem;font-weight:600}
-nav{position:relative;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px}
+nav{position:relative;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px;animation:navEnter .55s var(--ease) both}
 .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);min-width:0}
 .brand-copy{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:1px;line-height:.9;white-space:nowrap;padding-right:16px}
 .brand-sophie{position:relative;font:800 1.28rem var(--display);letter-spacing:-.045em;color:var(--fg)}
@@ -96,6 +96,8 @@ nav{position:relative;z-index:40;display:flex;justify-content:space-between;alig
 .footer-links a:hover,.footer-links button:hover{color:var(--sun)}
 .policy-dialog{width:min(680px,calc(100% - 24px));border:1px solid var(--line);border-radius:16px;padding:0;background:var(--card);color:var(--fg);box-shadow:0 24px 70px rgba(8,12,25,.28)}
 .policy-dialog::backdrop{background:rgba(8,12,25,.72)}
+.policy-dialog[open]{animation:dialogEnter .28s var(--ease) both}
+.policy-dialog[open]::backdrop{animation:fadeIn .28s var(--ease) both}
 .policy-dialog-inner{padding:22px}
 .policy-dialog-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:12px}
 .privacy-dialog-body{display:grid;gap:14px;color:var(--muted)}
@@ -110,6 +112,8 @@ nav{position:relative;z-index:40;display:flex;justify-content:space-between;alig
 .consent-row input{width:auto;min-height:auto;margin-top:5px;accent-color:var(--red)}
 .policy-inline-button{border:0;background:transparent;padding:0;color:var(--red);font:700 inherit;text-decoration:underline;cursor:pointer}
 section{padding-block:56px}
+.section-reveal{opacity:0;transform:translateY(22px) scale(.995);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.section-reveal.in{opacity:1;transform:none}
 .section-sub{color:var(--muted);margin:10px 0 0;max-width:60ch}
 .tour-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0 14px}
 .search-box{position:relative;flex:1 1 280px;display:flex;align-items:center;min-width:0}
@@ -234,8 +238,12 @@ a.contact-value:hover,a.contact-value:focus-visible{color:var(--sun);border-colo
 .social-link:hover{transform:translateY(-2px);border-color:var(--sun);background:rgba(255,255,255,.06)}
 .social-badge{width:24px;height:24px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
 .social-badge svg{width:13px;height:13px}
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .55s var(--ease),transform .55s var(--ease);transition-delay:var(--reveal-delay,0ms)}
 .reveal.in{opacity:1;transform:none}
+.reveal[data-motion="left"]{transform:translateX(-24px)}
+.reveal[data-motion="right"]{transform:translateX(24px)}
+.reveal[data-motion="scale"]{transform:translateY(10px) scale(.96)}
+.reveal[data-motion="left"].in,.reveal[data-motion="right"].in,.reveal[data-motion="scale"].in{transform:none}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 @keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes wordRise{from{opacity:0;transform:translateY(112%) rotate(1.5deg)}to{opacity:1;transform:none}}
@@ -248,6 +256,9 @@ a.contact-value:hover,a.contact-value:focus-visible{color:var(--sun);border-colo
 @keyframes brandMapFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
 @keyframes brandMapPulse{0%,100%{transform:scale(.98)}50%{transform:scale(1.04)}}
 @keyframes brandKenyaPulse{0%{transform:scale(.75);opacity:.95}75%,100%{transform:scale(1.8);opacity:0}}
+@keyframes pageEnter{from{opacity:0}to{opacity:1}}
+@keyframes navEnter{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@keyframes dialogEnter{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
 @media (max-width:680px){
   nav{padding-block:12px}
   .cookie-banner{left:10px;right:10px;bottom:10px;align-items:flex-start;flex-direction:column}
@@ -1524,14 +1535,48 @@ document.addEventListener("keydown", e => {
   }
 });
 
-const reveals = document.querySelectorAll(".reveal");
-if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
-  }, { threshold: 0.05, rootMargin: "0px 0px -12px 0px" });
-  reveals.forEach(el => io.observe(el));
-} else {
-  reveals.forEach(el => el.classList.add("in"));
+document.querySelectorAll("section[id], #contact, .site-footer").forEach(el => el.classList.add("section-reveal"));
+document.querySelectorAll(".intro-copy").forEach(copy => {
+  Array.from(copy.children).forEach((el, index) => {
+    el.classList.add("reveal");
+    el.dataset.motion = index === 0 ? "left" : index === 1 ? "scale" : "right";
+  });
+});
+
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const revealObserver = "IntersectionObserver" in window && !reducedMotion
+  ? new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("in");
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -8% 0px" })
+  : null;
+
+function observeReveals(root = document) {
+  root.querySelectorAll(".reveal, .section-reveal").forEach((el, index) => {
+    if (reducedMotion) {
+      el.classList.add("in");
+      return;
+    }
+    el.style.setProperty("--reveal-delay", `${Math.min(index, 6) * 70}ms`);
+    revealObserver.observe(el);
+  });
+}
+
+observeReveals();
+
+if ("MutationObserver" in window) {
+  const revealMutationObserver = new MutationObserver(mutations => {
+    mutations.forEach(mutation => {
+      mutation.addedNodes.forEach(node => {
+        if (!(node instanceof Element)) return;
+        observeReveals(node.matches(".reveal, .section-reveal") ? node.parentElement : node);
+      });
+    });
+  });
+  revealMutationObserver.observe(document.body, { childList: true, subtree: true });
 }
 
 async function fetchJsonSafe(url) {
