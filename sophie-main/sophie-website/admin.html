@@ -157,6 +157,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box
     </div>
 
     <div class="tabs" role="tablist" aria-label="Admin sections">
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="documentation">Documentation</button>
       <button type="button" class="tab" role="tab" aria-selected="true" data-tab="gallery">Gallery</button>
       <button type="button" class="tab" role="tab" aria-selected="false" data-tab="contents">Site Contents & Tours</button>
       <button type="button" class="tab" role="tab" aria-selected="false" data-tab="adverts">Adverts</button>
@@ -171,6 +172,19 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box
       Run the updated <code>supabase/schema.sql</code> in your Supabase SQL Editor to enable saving Adverts, Kenya Tour Trends, and connected Facebook Pages in Supabase.
     </div>
     <div id="globalNotice" class="banner" hidden role="status" style="margin-bottom:18px"></div>
+
+    <!-- ADMIN ONLY: WEBSITE DOCUMENTATION -->
+    <div id="tab-documentation" class="panel" role="tabpanel" hidden>
+      <div class="card">
+        <div>
+          <h2>Website Documentation</h2>
+          <p class="muted">Download the complete PDF guide for the Sophie Adventure public website, administration tools, security, visitor cards, deployment, and maintenance.</p>
+        </div>
+        <div class="row">
+          <a class="btn" id="downloadDocumentationBtn" href="/api/admin/documentation.pdf" download="sophie-adventure-website-documentation.pdf" target="_blank" rel="noopener">Download Documentation (PDF)</a>
+        </div>
+      </div>
+    </div>
 
     <!-- TAB 1: GALLERY -->
     <div id="tab-gallery" class="panel" role="tabpanel">

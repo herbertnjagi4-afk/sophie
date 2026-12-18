@@ -8,6 +8,7 @@ import crypto from 'crypto';
 import cookieParser from 'cookie-parser';
 import { fileURLToPath } from 'url';
 import { createClient } from '@supabase/supabase-js';
+import PDFDocument from 'pdfkit';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -2098,6 +2099,93 @@ app.post('/api/admin/facebook/publish', requireAdmin, async (req, res) => {
 });
 
 // Admin Portal route
+app.get('/api/admin/documentation.pdf', requireAdmin, (_req, res) => {
+  res.setHeader('Content-Type', 'application/pdf');
+  res.setHeader('Content-Disposition', 'attachment; filename="sophie-adventure-website-documentation.pdf"');
+  res.setHeader('Cache-Control', 'no-store');
+
+  const doc = new PDFDocument({ size: 'A4', margin: 48, info: {
+    Title: 'Sophie Adventure Website Documentation',
+    Author: 'Sophie Adventure',
+    Subject: 'Website administration and public feature guide',
+  } });
+  doc.pipe(res);
+
+  doc.fillColor('#17203a').fontSize(24).text('Sophie Adventure', { continued: false });
+  doc.fillColor('#b81f34').fontSize(15).text('Website Documentation');
+  doc.moveDown();
+  doc.fillColor('#545d75').fontSize(10).text(`Generated: ${new Date().toLocaleString('en-GB', { timeZone: 'Africa/Nairobi' })} (EAT)`);
+  doc.moveDown(1.5);
+
+  const section = (title, paragraphs) => {
+    doc.addPage();
+    doc.fillColor('#17203a').fontSize(17).text(title);
+    doc.moveDown(0.7);
+    doc.fillColor('#30384a').fontSize(11);
+    for (const paragraph of paragraphs) {
+      doc.text(paragraph, { align: 'left', lineGap: 4 });
+      doc.moveDown(0.55);
+    }
+  };
+
+  section('Website Overview', [
+    'Sophie Adventure is a public safari and tour website for displaying Kenyan destinations, gallery moments, adverts, trends, contact information, and visitor enquiries.',
+    'The public website is located at /. It includes tour discovery, filters and search, a trip planner, WhatsApp and email booking links, social links, and a visitor-facing map of Africa.',
+    'The protected administration portal is located at /admin. Only the authorized administrator can access editing and download features.',
+  ]);
+
+  section('Public Website Features', [
+    'Tour and destination browsing: visitors can search tours, filter categories, view tour details, and select a tour in the trip planner.',
+    'Gallery: published gallery items appear as photo cards and open in a lightbox.',
+    'Adverts and Kenya Tour Trends: public advert and trend content can be published or kept inactive by the administrator.',
+    'Trip planner: visitors enter name, tour, arrival date, number of days and travellers, and notes. The summary can be sent by WhatsApp, email, or copied.',
+    'Contact and consent: the site shows configured phone numbers, email, location, operating hours, and social links. Booking consent is required before sharing trip details.',
+    'Policy pages: the footer and booking area provide privacy, consent, cookie, terms, store policy, FAQ, ODPC, and other legal guidance links.',
+  ]);
+
+  section('Admin Portal Features', [
+    'Gallery: add, edit, upload, preview, and delete gallery photographs.',
+    'Site Contents and Tours: edit brand text, hero content, tour headings, tour cards, and public contact details.',
+    'Adverts: create, edit, activate, and remove promotional offers.',
+    'Kenya Tour Trends: publish and manage informational travel updates.',
+    'Flyer and Post Studio: design downloadable promotional images and generate platform-ready social posts.',
+    'Visitor Neck Card: enter visitor details and optionally attach a photo, preview the card, and download a 1080 x 1500 PNG.',
+    'Facebook: connect a Facebook Page and publish directly from the studio where configured.',
+  ]);
+
+  section('Administration and Security', [
+    'The administration portal requires the configured administrator email and password.',
+    'Admin mutations require an authenticated server session. Public visitors cannot edit website content or download protected admin-only documents.',
+    'The admin setup route is disabled. Never share the password or place it in public HTML, public JavaScript, or image metadata.',
+    'Sign out after each session on a shared device. Admin credentials and API keys should remain in server environment variables.',
+  ]);
+
+  section('Visitor Neck Card Procedure', [
+    'Open the Admin Portal and select Visitor Card.',
+    'Enter the visitor name, pass or booking ID, visit date, tour or group, guide, nationality, and emergency contact.',
+    'Optionally upload a visitor photograph.',
+    'Review the 1080 x 1500 preview and download it as a PNG for printing or laminating.',
+  ]);
+
+  section('Deployment and Maintenance', [
+    'Run the application from sophie-main with npm run start or an approved hosting process.',
+    'Configure SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY for persistent content storage.',
+    'Configure PUBLIC_SITE_URL to define the canonical absolute sitemap and robots URLs.',
+    'Run supabase/schema.sql in Supabase SQL Editor when setting up or updating database tables.',
+    'Build validation: npm run build.',
+    'Public crawler files are available at /robots.txt and /sitemap.xml.',
+  ]);
+
+  section('Contact and Hosting Details', [
+    'Brand: Sophie Adventure',
+    'Email: sophie.nganga22@gmail.com',
+    'Location: Hell\'s Gate National Park, Naivasha, Kenya',
+    'The public and admin layouts should be tested on mobile and desktop after updates.',
+  ]);
+
+  doc.end();
+});
+
 app.get('/admin', (_req, res) => {
   res.sendFile(path.join(staticDir, 'admin.html'));
 });
