@@ -21,8 +21,10 @@ const publicSnapshotPath = path.join(staticDir, 'site-data.json');
 
 const SUPABASE_URL = (process.env['SUPABASE_URL'] || '').trim();
 const SUPABASE_SERVICE_ROLE_KEY = (process.env['SUPABASE_SERVICE_ROLE_KEY'] || '').trim();
-const ENV_ADMIN_EMAIL = (process.env['ADMIN_EMAIL'] || '').trim().toLowerCase();
-const ENV_ADMIN_PASSWORD_HASH = (process.env['ADMIN_PASSWORD_HASH'] || '').trim();
+const DEFAULT_ADMIN_EMAIL = 'sophie.nganga22@gmail.com';
+const DEFAULT_ADMIN_PASSWORD_HASH = '890ae653a79df7d5451bd2653649d7c8:46a552fee673a63ffe966a16755ca3c695c3e77c0c413b3671f63045f822830ac162c8b419982299f8ee7f4d8a5be0155813ea8824d851e98bcea7ddcaf9f5e6';
+const ENV_ADMIN_EMAIL = (process.env['ADMIN_EMAIL'] || DEFAULT_ADMIN_EMAIL).trim().toLowerCase();
+const ENV_ADMIN_PASSWORD_HASH = (process.env['ADMIN_PASSWORD_HASH'] || DEFAULT_ADMIN_PASSWORD_HASH).trim();
 
 function resolveSessionSecret() {
   const explicit = (process.env['SESSION_SECRET'] || '').trim();
