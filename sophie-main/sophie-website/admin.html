@@ -777,7 +777,6 @@ const $ = id => document.getElementById(id);
 
 // Token kept strictly in memory (never stored in localStorage/sessionStorage)
 let adminToken = localStorage.getItem("sws_admin_token") || null;
-let authNeedsSetup = false;
 let siteState = { contents: {}, contacts: {}, gallery: [], socialLinks: [], tours: [], adverts: [], trendPosts: [] };
 let editingGalleryId = null;
 let editingSocialId = null;
@@ -830,7 +829,7 @@ async function api(url, options = {}) {
     const err = new Error(data.error || "Request failed.");
     err.status = res.status;
     err.needsSetup = Boolean(data.needsSetup);
-    const isAuthEndpoint = url === "/api/admin/login" || url === "/api/admin/setup";
+    const isAuthEndpoint = url === "/api/admin/login";
     if (res.status === 401 && !isAuthEndpoint) {
       err.isAuthError = true;
       const wasLoggedIn = Boolean(adminToken || !$("portalSection").hidden);
@@ -858,19 +857,11 @@ function showAuthGate(noticeMsg = "") {
   $("emailInput").value = "";
   $("passwordInput").value = "";
 
-  if (authNeedsSetup) {
-    $("authTitle").textContent = "Create Admin Login";
-    $("authHint").textContent = "Set an admin email and password (at least 8 characters) to manage website content.";
-    $("passwordInput").minLength = 8;
-    $("passwordInput").autocomplete = "new-password";
-    $("authSubmit").textContent = "Save Login & Enter";
-  } else {
-    $("authTitle").textContent = "Admin Sign In";
-    $("authHint").textContent = "Enter your admin email and password to manage gallery photos, site contents, contacts, and social links.";
-    $("passwordInput").minLength = 8;
-    $("passwordInput").autocomplete = "current-password";
-    $("authSubmit").textContent = "Sign in";
-  }
+  $("authTitle").textContent = "Admin Sign In";
+  $("authHint").textContent = "Enter the authorized admin email and password.";
+  $("passwordInput").minLength = 8;
+  $("passwordInput").autocomplete = "current-password";
+  $("authSubmit").textContent = "Sign in";
 }
 
 async function showPortal() {
@@ -884,7 +875,6 @@ async function showPortal() {
 async function initAuth() {
   try {
     const status = await api("/api/admin/status");
-    authNeedsSetup = Boolean(status.needsSetup);
     if (status.authenticated) {
       if (status.token && !adminToken) {
         adminToken = status.token;
@@ -913,20 +903,13 @@ $("authForm").onsubmit = async e => {
   const origLabel = $("authSubmit").textContent;
   $("authSubmit").textContent = "Signing in...";
   try {
-    const endpoint = authNeedsSetup ? "/api/admin/setup" : "/api/admin/login";
-    const data = await api(endpoint, { method: "POST", body: JSON.stringify({ email, password }) });
+    const data = await api("/api/admin/login", { method: "POST", body: JSON.stringify({ email, password }) });
     adminToken = data.token;
     localStorage.setItem("sws_admin_token", data.token);
-    authNeedsSetup = false;
     await showPortal();
   } catch (err) {
     adminToken = null;
     localStorage.removeItem("sws_admin_token");
-    if (err.needsSetup || (err.status === 409 && err.message === "Admin login is not set up yet.")) {
-      authNeedsSetup = true;
-      showAuthGate("No admin login is configured yet. Create it below.");
-      return;
-    }
     $("authNotice").textContent = err.message;
     $("authNotice").hidden = false;
   } finally {

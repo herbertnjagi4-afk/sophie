@@ -115,8 +115,6 @@ const memoryStore = {
   adverts: [],
   trendPosts: [],
   facebookPages: [],
-  adminEmail: null,
-  adminPasswordHash: null,
   media: new Map(),
 };
 
@@ -488,45 +486,6 @@ function handleStorageError(res, error, fallbackMessage) {
   return res.status(500).json({ error: fallbackMessage });
 }
 
-async function getStoredAdminCredentials() {
-  if (supabase) {
-    const { data, error } = await supabase
-      .from('admin_config')
-      .select('email,password_hash')
-      .eq('id', 1)
-      .maybeSingle();
-    if (error) {
-      if (isMissingTableError(error)) {
-        return { email: memoryStore.adminEmail, passwordHash: memoryStore.adminPasswordHash };
-      }
-      throw error;
-    }
-    return {
-      email: data?.email ? String(data.email).trim().toLowerCase() : null,
-      passwordHash: data?.password_hash || null,
-    };
-  }
-  return { email: memoryStore.adminEmail, passwordHash: memoryStore.adminPasswordHash };
-}
-
-async function saveStoredAdminCredentials(email, passwordHash) {
-  if (supabase) {
-    const { error } = await supabase
-      .from('admin_config')
-      .upsert({ id: 1, email, password_hash: passwordHash, updated_at: new Date().toISOString() }, { onConflict: 'id' });
-    if (error) {
-      if (isMissingTableError(error)) {
-        memoryStore.adminEmail = email;
-        memoryStore.adminPasswordHash = passwordHash;
-        return;
-      }
-      throw error;
-    }
-    return;
-  }
-  memoryStore.adminEmail = email;
-  memoryStore.adminPasswordHash = passwordHash;
-}
 
 function detectImageMagic(buf, mimeType) {
   if (buf.length < 12) return false;
@@ -663,15 +622,14 @@ app.get('/api/site', async (req, res) => {
 app.get('/api/admin/status', async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   try {
-    const credentials = ENV_ADMIN_EMAIL
-      ? { email: ENV_ADMIN_EMAIL, passwordHash: ENV_ADMIN_PASSWORD_HASH }
-      : await getStoredAdminCredentials();
-    const needsSetup = !credentials.email || !credentials.passwordHash;
+    const needsSetup = false;
     const verified = verifyRequestAdmin(req);
     const authenticated = Boolean(verified);
+    const configured = Boolean(ENV_ADMIN_EMAIL && ENV_ADMIN_PASSWORD_HASH);
     return res.json({
       needsSetup,
       authenticated,
+      configured,
       supabaseConfigured: hasSupabase,
       ...(verified ? { token: verified.token } : {}),
     });
@@ -680,64 +638,28 @@ app.get('/api/admin/status', async (req, res) => {
   }
 });
 
-// One-time first-run email/password setup when environment credentials are not configured
 app.post('/api/admin/setup', async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
-  if (ENV_ADMIN_EMAIL && ENV_ADMIN_PASSWORD_HASH) {
-    return res.status(409).json({ error: 'Admin login is managed by environment configuration.' });
-  }
-  const emailCheck = validateEmail(req.body?.email);
-  if (emailCheck.error) return res.status(400).json({ error: emailCheck.error });
-  const passwordCheck = cleanStr(req.body?.password, 128, true);
-  if (passwordCheck.error) return res.status(400).json({ error: passwordCheck.error });
-  if (passwordCheck.value.length < 8) {
-    return res.status(400).json({ error: 'Password must be at least 8 characters.' });
-  }
-
-  try {
-    const existing = await getStoredAdminCredentials();
-    if (existing.email && existing.passwordHash) {
-      return res.status(409).json({ error: 'Admin login is already configured.' });
-    }
-    const email = emailCheck.value.toLowerCase();
-    const passwordHash = hashPassword(passwordCheck.value);
-    await saveStoredAdminCredentials(email, passwordHash);
-    const token = signToken();
-    res.cookie(ADMIN_COOKIE_NAME, token, getAdminCookieOptions(req, true));
-    return res.status(201).json({ token });
-  } catch (error) {
-    return handleStorageError(res, error, 'Unable to save admin login.');
-  }
+  return res.status(403).json({ error: 'Admin account setup is disabled.' });
 });
 
 // Admin login
 app.post('/api/admin/login', async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
+  if (!ENV_ADMIN_EMAIL || !ENV_ADMIN_PASSWORD_HASH) {
+    return res.status(503).json({ error: 'Admin login is not configured on this server.' });
+  }
   const emailCheck = validateEmail(req.body?.email);
   if (emailCheck.error) return res.status(400).json({ error: 'A valid email address is required.' });
   const passwordCheck = cleanStr(req.body?.password, 128, true);
   if (passwordCheck.error) return res.status(400).json({ error: 'Password is required.' });
 
   try {
-    let valid = false;
-    if (ENV_ADMIN_EMAIL && ENV_ADMIN_PASSWORD_HASH) {
-      const emailMatches = crypto.timingSafeEqual(
-        crypto.createHash('sha256').update(emailCheck.value.toLowerCase()).digest(),
-        crypto.createHash('sha256').update(ENV_ADMIN_EMAIL).digest()
-      );
-      valid = emailMatches && verifyPasswordHash(passwordCheck.value, ENV_ADMIN_PASSWORD_HASH);
-    } else {
-      const credentials = await getStoredAdminCredentials();
-      if (!credentials.email || !credentials.passwordHash) {
-        return res.status(409).json({
-          error: 'Admin login is not set up yet.',
-          needsSetup: true,
-        });
-      }
-      valid =
-        emailCheck.value.toLowerCase() === credentials.email &&
-        verifyPasswordHash(passwordCheck.value, credentials.passwordHash);
-    }
+    const emailMatches = crypto.timingSafeEqual(
+      crypto.createHash('sha256').update(emailCheck.value.toLowerCase()).digest(),
+      crypto.createHash('sha256').update(ENV_ADMIN_EMAIL).digest()
+    );
+    const valid = emailMatches && verifyPasswordHash(passwordCheck.value, ENV_ADMIN_PASSWORD_HASH);
 
     if (!valid) {
       return res.status(401).json({ error: 'Incorrect email or password.' });
