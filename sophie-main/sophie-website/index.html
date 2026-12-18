@@ -86,6 +86,29 @@ nav{position:relative;z-index:40;display:flex;justify-content:space-between;alig
 .btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
 .btn.ghost:hover{border-color:var(--fg);box-shadow:0 6px 16px rgba(23,32,58,.08)}
 .check{height:18px;background:repeating-linear-gradient(90deg,transparent 0 18px,rgba(23,32,58,.75) 18px 24px,transparent 24px 30px,rgba(255,184,28,.9) 30px 33px,transparent 33px 48px),#b81f34}
+.site-footer{background:var(--night);color:var(--on-night);padding:26px 0}
+.footer-grid{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:18px 32px}
+.footer-brand{display:grid;gap:4px}
+.footer-brand strong{font-family:var(--display);font-size:1.05rem}
+.footer-brand span,.footer-links a,.footer-links button{color:color-mix(in srgb,var(--on-night) 72%,transparent);font-size:.88rem}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px 16px;max-width:760px}
+.footer-links a,.footer-links button{text-decoration:none;border:0;background:transparent;padding:0;cursor:pointer;font:500 .88rem var(--body)}
+.footer-links a:hover,.footer-links button:hover{color:var(--sun)}
+.policy-dialog{width:min(680px,calc(100% - 24px));border:1px solid var(--line);border-radius:16px;padding:0;background:var(--card);color:var(--fg);box-shadow:0 24px 70px rgba(8,12,25,.28)}
+.policy-dialog::backdrop{background:rgba(8,12,25,.72)}
+.policy-dialog-inner{padding:22px}
+.policy-dialog-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:12px}
+.privacy-dialog-body{display:grid;gap:14px;color:var(--muted)}
+.privacy-dialog-body p{margin:0}
+.policy-grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:14px}
+.policy-grid a,.policy-grid button{display:block;width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:var(--card);color:var(--fg);text-decoration:none;font:700 .95rem var(--body);text-align:left;cursor:pointer;transition:border-color .18s var(--ease),transform .18s var(--ease)}
+.policy-grid a:hover,.policy-grid button:hover{border-color:var(--sun);transform:translateY(-1px)}
+.cookie-banner{position:fixed;z-index:70;left:16px;right:16px;bottom:16px;margin:auto;max-width:760px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 16px 40px rgba(23,32,58,.22)}
+.cookie-banner p{margin:0;color:var(--muted);font-size:.92rem}
+.cookie-banner .row{flex-shrink:0}
+.consent-row{display:flex;align-items:flex-start;gap:9px;color:var(--muted);font-size:.88rem}
+.consent-row input{width:auto;min-height:auto;margin-top:5px;accent-color:var(--red)}
+.policy-inline-button{border:0;background:transparent;padding:0;color:var(--red);font:700 inherit;text-decoration:underline;cursor:pointer}
 section{padding-block:56px}
 .section-sub{color:var(--muted);margin:10px 0 0;max-width:60ch}
 .tour-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0 14px}
@@ -227,6 +250,9 @@ a.contact-value:hover,a.contact-value:focus-visible{color:var(--sun);border-colo
 @keyframes brandKenyaPulse{0%{transform:scale(.75);opacity:.95}75%,100%{transform:scale(1.8);opacity:0}}
 @media (max-width:680px){
   nav{padding-block:12px}
+  .cookie-banner{left:10px;right:10px;bottom:10px;align-items:flex-start;flex-direction:column}
+  .cookie-banner .row{width:100%;justify-content:flex-end}
+  .footer-grid{align-items:flex-start}
   .brand{max-width:calc(100vw - 126px)}
   .brand-sophie{font-size:clamp(.94rem,4vw,1.12rem)}
   .brand-sophie::first-letter{font-size:1.34em}
@@ -414,6 +440,10 @@ a.contact-value:hover,a.contact-value:focus-visible{color:var(--sun);border-colo
 <label class="f" for="days"><span>Days: <output id="daysOut">3</output></span><input type="range" id="days" min="1" max="14" value="3"></label>
 <label class="f" for="people"><span>Travellers: <output id="peopleOut">2</output></span><input type="range" id="people" min="1" max="20" value="2"></label>
 <label class="f" for="notes">Anything she should know?<textarea id="notes" rows="3" placeholder="Children, photography, diet, mobility"></textarea></label>
+<label class="consent-row" for="bookingConsent">
+  <input type="checkbox" id="bookingConsent" required>
+  <span>I consent to Sophie Adventure using these booking details to respond to my enquiry. <button type="button" class="policy-inline-button" data-policy="privacy">Privacy policy</button></span>
+</label>
 </form>
 <div class="booking-card reveal" id="previewCard" aria-live="polite">
   <div class="check" style="height:8px" aria-hidden="true"></div>
@@ -473,6 +503,65 @@ a.contact-value:hover,a.contact-value:focus-visible{color:var(--sun);border-colo
   <div class="socials" id="socialLinks" hidden></div>
 </div>
 </section>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <strong>Sophie Adventure</strong>
+      <span>&copy; <span id="footerYear"></span> All rights reserved.</span>
+    </div>
+    <nav class="footer-links" aria-label="Policies and legal information">
+      <button type="button" data-policy="privacy">Privacy policy</button>
+      <a href="https://kenyawebsitedesigners.co.ke/must-have-legal-pages-for-kenyan-websites/#consent" target="_blank" rel="noopener noreferrer">Consent</a>
+      <button type="button" data-policy="cookies">Cookie notice</button>
+      <a href="https://kenyawebsitedesigners.co.ke/must-have-legal-pages-for-kenyan-websites/#terms" target="_blank" rel="noopener noreferrer">Terms &amp; conditions</a>
+      <a href="https://kenyawebsitedesigners.co.ke/must-have-legal-pages-for-kenyan-websites/#returns" target="_blank" rel="noopener noreferrer">Store policies</a>
+      <a href="https://kenyawebsitedesigners.co.ke/must-have-legal-pages-for-kenyan-websites/#faq" target="_blank" rel="noopener noreferrer">FAQs</a>
+      <button type="button" data-policy="all">All legal pages</button>
+    </nav>
+  </div>
+</footer>
+
+<dialog class="policy-dialog" id="policyDialog" aria-labelledby="policyTitle">
+  <div class="policy-dialog-inner">
+    <div class="policy-dialog-head">
+      <h2 id="policyTitle">Legal &amp; policy information</h2>
+      <button type="button" class="btn ghost sm" id="policyClose">Close</button>
+    </div>
+    <p class="muted">Review the legal requirements and recommended policies for Sophie Adventure.</p>
+    <div class="policy-grid">
+      <button type="button" data-policy="privacy">Privacy policy</button>
+      <a href="https://kenyawebsitedesigners.co.ke/must-have-legal-pages-for-kenyan-websites/#consent" target="_blank" rel="noopener noreferrer">Consent</a>
+      <a href="https://kenyawebsitedesigners.co.ke/must-have-legal-pages-for-kenyan-websites/#cookies" target="_blank" rel="noopener noreferrer">Cookie notice</a>
+      <a href="https://kenyawebsitedesigners.co.ke/must-have-legal-pages-for-kenyan-websites/#terms" target="_blank" rel="noopener noreferrer">Terms &amp; conditions</a>
+      <a href="https://kenyawebsitedesigners.co.ke/must-have-legal-pages-for-kenyan-websites/#returns" target="_blank" rel="noopener noreferrer">Store policies</a>
+      <a href="https://kenyawebsitedesigners.co.ke/must-have-legal-pages-for-kenyan-websites/#other" target="_blank" rel="noopener noreferrer">Other pages</a>
+      <a href="https://kenyawebsitedesigners.co.ke/must-have-legal-pages-for-kenyan-websites/#odpc" target="_blank" rel="noopener noreferrer">ODPC registration</a>
+      <a href="https://kenyawebsitedesigners.co.ke/must-have-legal-pages-for-kenyan-websites/#mistakes" target="_blank" rel="noopener noreferrer">Common mistakes</a>
+      <a href="https://kenyawebsitedesigners.co.ke/must-have-legal-pages-for-kenyan-websites/#faq" target="_blank" rel="noopener noreferrer">FAQs</a>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="policy-dialog" id="privacyDialog" aria-labelledby="privacyTitle">
+  <div class="policy-dialog-inner">
+    <div class="policy-dialog-head">
+      <h2 id="privacyTitle">Privacy Policy</h2>
+      <button type="button" class="btn ghost sm" id="privacyClose">Close</button>
+    </div>
+    <div class="privacy-dialog-body">
+      <p>We are using your consent to enhance the betterment of the website and keep your personal details private.</p>
+      <p>We only use information you voluntarily provide through our booking form or direct contact options to respond to enquiries, plan visits, and improve your experience. We do not sell or publicly share your personal details.</p>
+    </div>
+  </div>
+</dialog>
+
+<aside class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie notice" hidden>
+  <p>We use essential cookies and browser storage to operate this website and remember your choices. Read our <button type="button" class="policy-inline-button" data-policy="cookies">cookie notice</button>.</p>
+  <div class="row">
+    <button type="button" class="btn sm-btn" id="acceptCookies">Accept</button>
+  </div>
+</aside>
+
 <div class="check" style="height:12px" aria-hidden="true"></div>
 
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lbTitle">
@@ -1335,6 +1424,71 @@ function setStatus(text) {
 $("copy").onclick = () => {
   const fail = () => { getSelection().selectAllChildren($("msg")); setStatus("Message selected. Press copy on your device."); };
   try { navigator.clipboard.writeText(message()).then(() => setStatus("Message copied."), fail); } catch { fail(); }
+};
+
+function requireBookingConsent(event) {
+  if ($("bookingConsent").checked) return true;
+  event.preventDefault();
+  setStatus("Please confirm consent before sending or copying your booking details.");
+  $("bookingConsent").focus();
+  return false;
+}
+
+$("wa").addEventListener("click", requireBookingConsent);
+$("mailBooking").addEventListener("click", requireBookingConsent);
+const originalCopyHandler = $("copy").onclick;
+$("copy").onclick = event => {
+  if (!requireBookingConsent(event)) return;
+  originalCopyHandler();
+};
+
+$("footerYear").textContent = new Date().getFullYear();
+
+const policyDialog = $("policyDialog");
+$("policyClose").onclick = () => policyDialog.close();
+policyDialog.addEventListener("click", event => {
+  if (event.target === policyDialog) policyDialog.close();
+});
+
+const privacyDialog = $("privacyDialog");
+$("privacyClose").onclick = () => privacyDialog.close();
+privacyDialog.addEventListener("click", event => {
+  if (event.target === privacyDialog) privacyDialog.close();
+});
+
+document.querySelectorAll("[data-policy]").forEach(button => {
+  button.onclick = event => {
+    event.preventDefault();
+    if (button.dataset.policy === "privacy") {
+      const privacyDialog = $("privacyDialog");
+      if (typeof privacyDialog.showModal === "function") {
+        privacyDialog.showModal();
+      } else {
+        privacyDialog.setAttribute("open", "");
+      }
+      return;
+    }
+    if (typeof policyDialog.showModal === "function") {
+      policyDialog.showModal();
+    } else {
+      policyDialog.setAttribute("open", "");
+    }
+  };
+});
+
+try {
+  if (localStorage.getItem("sws_cookie_choice") !== "accepted") {
+    $("cookieBanner").hidden = false;
+  }
+} catch {
+  $("cookieBanner").hidden = false;
+}
+
+$("acceptCookies").onclick = () => {
+  try {
+    localStorage.setItem("sws_cookie_choice", "accepted");
+  } catch {}
+  $("cookieBanner").hidden = true;
 };
 
 $("lbClose").onclick = () => { $("lightbox").hidden = true; };
