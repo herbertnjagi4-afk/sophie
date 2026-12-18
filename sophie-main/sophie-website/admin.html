@@ -92,6 +92,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box
 .studio-layout{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
 .flyer-preview-wrap{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:12px;justify-items:center}
 #flyerCanvas{width:100%;max-width:460px;height:auto;border-radius:10px;display:block;box-shadow:0 12px 30px rgba(23,32,58,.14)}
+ .visitor-card-layout{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
+ .visitor-card-preview{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:12px;justify-items:center}
+ #visitorCardCanvas{width:100%;max-width:390px;height:auto;border-radius:10px;display:block;box-shadow:0 12px 30px rgba(23,32,58,.14)}
 .status-tag{font-size:.78rem;font-weight:700;color:var(--muted)}
 .status-tag.live{color:#1d623b}
 @media (prefers-color-scheme:dark) and (min-width:769px){.status-tag.live{color:#8ae2ad}}
@@ -157,6 +160,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box
       <button type="button" class="tab" role="tab" aria-selected="false" data-tab="adverts">Adverts</button>
       <button type="button" class="tab" role="tab" aria-selected="false" data-tab="trends">Kenya Tour Trends</button>
       <button type="button" class="tab" role="tab" aria-selected="false" data-tab="studio">Flyer & Post Studio</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="visitor-card">Visitor Card</button>
       <button type="button" class="tab" role="tab" aria-selected="false" data-tab="contacts">Contacts</button>
       <button type="button" class="tab" role="tab" aria-selected="false" data-tab="social">Social Media</button>
     </div>
@@ -717,6 +721,55 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box
         </div>
       </form>
     </div>
+
+    <!-- ADMIN ONLY: VISITOR NECK CARD -->
+    <div id="tab-visitor-card" class="panel" role="tabpanel" hidden>
+      <div class="card">
+        <div>
+          <h2>Visitor Neck Card</h2>
+          <p class="muted">Create a downloadable portrait visitor card with the Sophie Adventure logo for printed or laminated neck-strips.</p>
+        </div>
+
+        <div class="visitor-card-layout">
+          <form id="visitorCardForm" class="list-stack">
+            <label class="f" for="vcName">Visitor name
+              <input type="text" id="vcName" maxlength="80" required placeholder="Full name">
+            </label>
+            <div class="grid-2">
+              <label class="f" for="vcPassId">Pass / booking ID
+                <input type="text" id="vcPassId" maxlength="30" placeholder="SA-0001">
+              </label>
+              <label class="f" for="vcVisitDate">Visit date
+                <input type="date" id="vcVisitDate">
+              </label>
+            </div>
+            <label class="f" for="vcTour">Tour / group
+              <input type="text" id="vcTour" maxlength="100" placeholder="Maasai Mara Safari">
+            </label>
+            <div class="grid-2">
+              <label class="f" for="vcGuide">Guide
+                <input type="text" id="vcGuide" maxlength="60" placeholder="Sophie">
+              </label>
+              <label class="f" for="vcNationality">Nationality
+                <input type="text" id="vcNationality" maxlength="50" placeholder="Optional">
+              </label>
+            </div>
+            <label class="f" for="vcEmergency">Emergency contact
+              <input type="text" id="vcEmergency" maxlength="120" placeholder="Name and phone number">
+            </label>
+            <label class="f" for="vcPhoto">Visitor photo <small>Optional; stays in this browser</small>
+              <input type="file" id="vcPhoto" accept="image/jpeg,image/png,image/webp">
+            </label>
+            <button type="button" class="btn ghost sm" id="vcClearPhotoBtn" hidden>Remove photo</button>
+          </form>
+
+          <div class="visitor-card-preview">
+            <canvas id="visitorCardCanvas" width="1080" height="1500" aria-label="Visitor neck card preview"></canvas>
+            <button type="button" class="btn" id="downloadVisitorCardBtn">Download Visitor Card (PNG)</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -738,6 +791,7 @@ let fbPagesState = [];
 let fbAuthState = { oauthConfigured: false, connected: false, userName: "", availablePages: [] };
 let fbPopupRef = null;
 let fbPollTimer = null;
+let visitorCardPhoto = null;
 
 function safeUrl(raw, allowRelativeAsset) {
   if (typeof raw !== "string") return "";
@@ -830,6 +884,7 @@ async function showPortal() {
   $("authSection").hidden = true;
   $("portalSection").hidden = false;
   $("logoutBtn").hidden = false;
+  initializeVisitorCard();
 }
 
 async function initAuth() {
@@ -2816,6 +2871,187 @@ $("fbPublishCard").onsubmit = async e => {
     btn.disabled = false;
     btn.textContent = "Publish Directly to Facebook";
   }
+};
+
+function drawVisitorCard() {
+  const canvas = $("visitorCardCanvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const W = 1080;
+  const H = 1500;
+  canvas.width = W;
+  canvas.height = H;
+
+  ctx.fillStyle = "#f7f3ea";
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "#17203a";
+  ctx.fillRect(0, 0, W, 355);
+  drawCheckStrip(ctx, 0, 337, W, 18);
+
+  ctx.fillStyle = "#080c19";
+  ctx.beginPath();
+  ctx.arc(W / 2, 66, 34, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#f7f3ea";
+  ctx.beginPath();
+  ctx.arc(W / 2, 66, 19, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.save();
+  ctx.translate(82, 95);
+  ctx.scale(0.22, 0.22);
+  ctx.beginPath();
+  ctx.moveTo(126,32); ctx.lineTo(170,28); ctx.lineTo(198,22); ctx.lineTo(216,40); ctx.lineTo(248,48);
+  ctx.lineTo(294,50); ctx.lineTo(314,78); ctx.lineTo(334,114); ctx.lineTo(348,140); ctx.lineTo(392,146);
+  ctx.lineTo(376,184); ctx.lineTo(342,208); ctx.lineTo(334,248); ctx.lineTo(322,296); ctx.lineTo(294,344);
+  ctx.lineTo(256,382); ctx.lineTo(224,396); ctx.lineTo(204,384); ctx.lineTo(194,344); ctx.lineTo(184,294);
+  ctx.lineTo(180,250); ctx.lineTo(168,214); ctx.lineTo(154,196); ctx.lineTo(122,192); ctx.lineTo(88,186);
+  ctx.lineTo(66,164); ctx.lineTo(48,138); ctx.lineTo(62,104); ctx.lineTo(88,68); ctx.closePath();
+  ctx.fillStyle = "#b81f34";
+  ctx.fill();
+  ctx.strokeStyle = "#ffb81c";
+  ctx.lineWidth = 12;
+  ctx.stroke();
+  ctx.restore();
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = '800 58px "Bricolage Grotesque", system-ui, sans-serif';
+  ctx.fillText("Sophie", 205, 190);
+  ctx.fillStyle = "#ffb81c";
+  ctx.font = '800 28px "Figtree", system-ui, sans-serif';
+  ctx.fillText("ADVENTURE", 208, 238);
+  ctx.font = '800 34px "Figtree", system-ui, sans-serif';
+  ctx.fillText("VISITOR  PASS", 205, 292);
+
+  const visitorName = ($("vcName").value || "VISITOR NAME").trim();
+  const passId = ($("vcPassId").value || "SA-VISITOR").trim();
+  const visitDate = $("vcVisitDate").value || "";
+  const tour = ($("vcTour").value || "Sophie Adventure Tour").trim();
+  const guide = ($("vcGuide").value || "Sophie").trim();
+  const nationality = ($("vcNationality").value || "").trim();
+  const emergency = ($("vcEmergency").value || "").trim();
+
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(82, 430, 360, 430);
+  ctx.strokeStyle = "#d9dee8";
+  ctx.lineWidth = 5;
+  ctx.strokeRect(82, 430, 360, 430);
+  if (visitorCardPhoto) {
+    const scale = Math.max(360 / visitorCardPhoto.width, 430 / visitorCardPhoto.height);
+    const dw = visitorCardPhoto.width * scale;
+    const dh = visitorCardPhoto.height * scale;
+    ctx.drawImage(visitorCardPhoto, 82 + (360 - dw) / 2, 430 + (430 - dh) / 2, dw, dh);
+  } else {
+    ctx.fillStyle = "#b81f34";
+    ctx.beginPath();
+    ctx.arc(262, 590, 78, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#f7f3ea";
+    ctx.beginPath();
+    ctx.arc(262, 565, 42, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillRect(202, 620, 120, 90);
+  }
+
+  ctx.fillStyle = "#17203a";
+  ctx.font = '800 31px "Figtree", system-ui, sans-serif';
+  ctx.fillText("VISITOR", 500, 462);
+  ctx.font = '800 52px "Bricolage Grotesque", system-ui, sans-serif';
+  const nameLines = wrapCanvasLines(ctx, visitorName.toUpperCase(), 490, 2);
+  nameLines.slice(0, 2).forEach((line, i) => ctx.fillText(line, 500, 530 + i * 64));
+
+  const details = [
+    ["TOUR / GROUP", tour],
+    ["DATE", visitDate ? new Date(`${visitDate}T00:00:00`).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) : "To be confirmed"],
+    ["PASS ID", passId],
+    ["GUIDE", guide],
+    ["NATIONALITY", nationality || "Not specified"],
+    ["EMERGENCY", emergency || "Please contact tour guide"],
+  ];
+  let detailY = 650;
+  for (const [label, value] of details) {
+    ctx.fillStyle = "#b81f34";
+    ctx.font = '800 20px "Figtree", system-ui, sans-serif';
+    ctx.fillText(label, 500, detailY);
+    ctx.fillStyle = "#17203a";
+    ctx.font = '700 34px "Figtree", system-ui, sans-serif';
+    const valueLines = wrapCanvasLines(ctx, value, 490, 2);
+    valueLines.slice(0, 2).forEach((line, i) => ctx.fillText(line, 500, detailY + 45 + i * 38));
+    detailY += 105;
+  }
+
+  ctx.fillStyle = "#b81f34";
+  ctx.fillRect(0, 1275, W, 225);
+  drawCheckStrip(ctx, 0, 1275, W, 18);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = '800 36px "Figtree", system-ui, sans-serif';
+  ctx.fillText("KEEP THIS CARD WITH YOU", 82, 1365);
+  ctx.font = '500 26px "Figtree", system-ui, sans-serif';
+  ctx.fillText("Follow your guide · Respect wildlife · Enjoy Kenya", 82, 1410);
+
+  ctx.fillStyle = "#17203a";
+  ctx.fillRect(82, 1450, 916, 18);
+  ctx.fillStyle = "#ffb81c";
+  for (let i = 0; i < 34; i++) {
+    const x = 82 + i * 27;
+    const width = i % 4 === 0 ? 12 : i % 3 === 0 ? 18 : 7;
+    ctx.fillRect(x, 1450, width, 18);
+  }
+}
+
+function initializeVisitorCard() {
+  if (!$("vcVisitDate").value) {
+    const today = new Date();
+    $("vcVisitDate").value = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+  }
+  if (!$("vcPassId").value) {
+    const today = $("vcVisitDate").value.replaceAll("-", "");
+    $("vcPassId").value = `SA-${today}-${Math.floor(1000 + Math.random() * 9000)}`;
+  }
+  drawVisitorCard();
+}
+
+$("visitorCardForm").addEventListener("input", drawVisitorCard);
+$("visitorCardForm").addEventListener("change", drawVisitorCard);
+
+$("vcPhoto").addEventListener("change", e => {
+  const file = e.target.files?.[0];
+  if (!file) {
+    visitorCardPhoto = null;
+    $("vcClearPhotoBtn").hidden = true;
+    drawVisitorCard();
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      visitorCardPhoto = img;
+      $("vcClearPhotoBtn").hidden = false;
+      drawVisitorCard();
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+$("vcClearPhotoBtn").onclick = () => {
+  visitorCardPhoto = null;
+  $("vcPhoto").value = "";
+  $("vcClearPhotoBtn").hidden = true;
+  drawVisitorCard();
+};
+
+$("downloadVisitorCardBtn").onclick = () => {
+  drawVisitorCard();
+  const name = ($("vcName").value || "visitor").trim().toLowerCase();
+  const slug = name.replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "visitor";
+  const passId = ($("vcPassId").value || "pass").trim().replace(/[^a-z0-9-]+/gi, "-");
+  const a = document.createElement("a");
+  a.download = `${slug}-${passId || "pass"}-neck-card.png`;
+  a.href = $("visitorCardCanvas").toDataURL("image/png");
+  a.click();
+  showNotice("Visitor neck card downloaded as PNG.", "ok");
 };
 
 initAuth();
