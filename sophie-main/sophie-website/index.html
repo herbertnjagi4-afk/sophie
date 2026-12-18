@@ -26,9 +26,12 @@ h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800}
 h3{font-size:1.3rem;font-weight:600}
 nav{position:relative;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px}
 .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);min-width:0}
-.brand-copy{display:flex;flex-direction:column;align-items:flex-start;gap:1px;line-height:.9;white-space:nowrap}
+.brand-copy{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:1px;line-height:.9;white-space:nowrap;padding-right:16px}
 .brand-sophie{position:relative;font:800 1.28rem var(--display);letter-spacing:-.045em;color:var(--fg)}
 .brand-sophie::first-letter{font-family:Georgia,"Times New Roman",serif;font-size:1.38em;font-style:italic;font-weight:800;color:var(--red);margin-right:.015em}
+.brand-africa-map{position:absolute;z-index:2;top:-12px;left:64px;width:30px;height:31px;overflow:visible;filter:drop-shadow(0 3px 5px rgba(23,32,58,.16));animation:brandMapFloat 3.6s ease-in-out infinite}
+.brand-africa-map .brand-continent{transform-origin:center;animation:brandMapPulse 5s ease-in-out infinite}
+.brand-africa-map .brand-kenya{animation:brandKenyaPulse 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
 .brand-adventures{display:flex;align-items:center;gap:5px;font:800 .61rem var(--body);letter-spacing:.28em;text-transform:uppercase;color:var(--red);padding-left:1px}
 .brand-adventures::before{content:"";width:18px;height:2px;border-radius:999px;background:var(--sun);box-shadow:0 0 0 1px rgba(184,31,52,.08)}
 .nav-right{display:flex;align-items:center;gap:10px}
@@ -72,8 +75,17 @@ nav{position:relative;z-index:40;display:flex;justify-content:space-between;alig
 .africa-side{display:flex;justify-content:center;align-items:center;animation:riseIn .75s var(--ease) .24s both}
 .africa-map{width:100%;max-width:410px;height:auto;display:block;filter:drop-shadow(0 18px 34px rgba(23,32,58,.14));transition:transform .4s var(--ease)}
 .africa-map:hover{transform:translateY(-4px) scale(1.015)}
+.africa-map .map-halo{transform-box:view-box;transform-origin:center;animation:mapHalo 18s linear infinite}
+.africa-map .africa-continent{transform-box:fill-box;transform-origin:center;animation:mapDrift 7s ease-in-out infinite alternate}
+.africa-map .continent-outline{stroke-dasharray:850;stroke-dashoffset:850;animation:mapOutlineDraw 1.8s var(--ease) .25s forwards}
+.africa-map .madagascar-outline{stroke-dasharray:260;stroke-dashoffset:260;animation:mapOutlineDraw 1.2s var(--ease) 1.05s forwards}
+.africa-map .kenya-marker{transform-box:fill-box;transform-origin:center;animation:kenyaFloat 3.2s ease-in-out infinite}
 .kenya-pulse{transform-box:fill-box;transform-origin:center;animation:beacon 2.8s ease-out infinite}
 @keyframes beacon{0%{transform:scale(.85);opacity:.9}75%,100%{transform:scale(2.1);opacity:0}}
+@keyframes mapHalo{to{transform:rotate(360deg)}}
+@keyframes mapDrift{0%{transform:translate(-2px,-1px) scale(1)}100%{transform:translate(4px,3px) scale(1.018)}}
+@keyframes mapOutlineDraw{to{stroke-dashoffset:0}}
+@keyframes kenyaFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .btn{font:700 1rem var(--body);border:2px solid transparent;border-radius:999px;padding:11px 22px;cursor:pointer;text-decoration:none;display:inline-block;background:var(--red);color:#fff;white-space:nowrap;transition:transform .18s var(--ease),background-color .18s var(--ease),border-color .18s var(--ease),box-shadow .18s var(--ease)}
 .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(184,31,52,.22)}
@@ -225,11 +237,15 @@ a.contact-value:hover,a.contact-value:focus-visible{color:var(--sun);border-colo
 @keyframes soar{from{transform:translateX(-140px)}to{transform:translateX(1340px)}}
 @keyframes giraffeNod{0%,100%{transform:rotate(0deg)}45%{transform:rotate(-2.5deg)}75%{transform:rotate(1.5deg)}}
 @keyframes pulseHighlight{0%{box-shadow:0 0 0 0 rgba(255,184,28,.55);border-color:var(--sun)}100%{box-shadow:0 0 0 10px rgba(255,184,28,0);border-color:var(--line)}}
+@keyframes brandMapFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes brandMapPulse{0%,100%{transform:scale(.98)}50%{transform:scale(1.04)}}
+@keyframes brandKenyaPulse{0%{transform:scale(.75);opacity:.95}75%,100%{transform:scale(1.8);opacity:0}}
 @media (max-width:680px){
   nav{padding-block:12px}
   .brand{max-width:calc(100vw - 126px)}
   .brand-sophie{font-size:clamp(.94rem,4vw,1.12rem)}
   .brand-sophie::first-letter{font-size:1.34em}
+  .brand-africa-map{top:-10px;left:58px;width:26px;height:27px}
   .brand-adventures{font-size:.52rem;letter-spacing:.21em}
   .brand-adventures::before{width:12px;height:1.5px}
   .nav-right{gap:8px;flex-shrink:0}
@@ -272,7 +288,27 @@ a.contact-value:hover,a.contact-value:focus-visible{color:var(--sun);border-colo
 
 <nav class="wrap">
   <a class="brand" href="/" id="brandName" aria-label="Sophie Adventure">
-    <span class="brand-copy"><span class="brand-sophie">Sophie</span><span class="brand-adventures">Adventure</span></span>
+    <span class="brand-copy">
+      <span class="brand-sophie">Sophie</span>
+      <svg class="brand-africa-map" viewBox="0 0 420 430" role="img" aria-label="Small map of Africa">
+        <defs>
+          <clipPath id="brandAfricaClip">
+            <path d="M126 32L170 28L198 22L216 40L248 48L294 50L314 78L334 114L348 140L392 146L376 184L342 208L334 248L322 296L294 344L256 382L224 396L204 384L194 344L184 294L180 250L168 214L154 196L122 192L88 186L66 164L48 138L62 104L88 68Z"/>
+            <path d="M362 270L382 278L374 344L350 336L354 292Z"/>
+          </clipPath>
+        </defs>
+        <g clip-path="url(#brandAfricaClip)">
+          <rect class="brand-continent" width="420" height="430" fill="#b81f34"/>
+          <path d="M126 32L170 28L198 22L216 40L248 48L294 50L314 78L334 114L348 140L392 146L376 184L342 208L334 248L322 296L294 344L256 382L224 396L204 384L194 344L184 294L180 250L168 214L154 196L122 192L88 186L66 164L48 138L62 104L88 68Z" fill="#2d6a4f" opacity=".45"/>
+          <path d="M0 70H420M0 145H420M0 220H420M0 295H420M0 370H420" stroke="#ffb81c" stroke-width="10" opacity=".72"/>
+        </g>
+        <path d="M126 32L170 28L198 22L216 40L248 48L294 50L314 78L334 114L348 140L392 146L376 184L342 208L334 248L322 296L294 344L256 382L224 396L204 384L194 344L184 294L180 250L168 214L154 196L122 192L88 186L66 164L48 138L62 104L88 68Z" fill="none" stroke="#17203a" stroke-width="10" stroke-linejoin="round"/>
+        <circle cx="328" cy="202" r="22" fill="#ffb81c" opacity=".75"/>
+        <circle class="brand-kenya" cx="328" cy="202" r="22" fill="#ffb81c" opacity=".85"/>
+        <circle cx="328" cy="202" r="10" fill="#17203a"/>
+      </svg>
+      <span class="brand-adventures">Adventure</span>
+    </span>
   </a>
   <div class="nav-right">
     <div class="nav-socials" id="navSocials" aria-label="Social media links"></div>
@@ -347,18 +383,18 @@ a.contact-value:hover,a.contact-value:focus-visible{color:var(--sun);border-colo
         </pattern>
       </defs>
       <!-- Subtle warm sun halo behind the continent -->
-      <circle cx="222" cy="208" r="176" fill="none" stroke="#ffb81c" stroke-width="1.5" stroke-dasharray="6 8" opacity=".55"/>
+      <circle class="map-halo" cx="222" cy="208" r="176" fill="none" stroke="#ffb81c" stroke-width="1.5" stroke-dasharray="6 8" opacity=".55"/>
       <circle cx="222" cy="208" r="150" fill="#ffb81c" opacity=".1"/>
       <!-- Africa & Madagascar filled with cultural textile pattern -->
-      <g clip-path="url(#africaClip)">
+      <g class="africa-continent" clip-path="url(#africaClip)">
         <rect width="420" height="430" fill="url(#kentePattern)"/>
         <rect width="420" height="430" fill="#000" opacity=".06"/>
       </g>
       <!-- Continent outline -->
-      <path d="M126 32L170 28L198 22L216 40L248 48L294 50L314 78L334 114L348 140L392 146L376 184L342 208L334 248L322 296L294 344L256 382L224 396L204 384L194 344L184 294L180 250L168 214L154 196L122 192L88 186L66 164L48 138L62 104L88 68Z" fill="none" stroke="#ffb81c" stroke-width="3.5" stroke-linejoin="round"/>
-      <path d="M362 270L382 278L374 344L350 336L354 292Z" fill="none" stroke="#ffb81c" stroke-width="3" stroke-linejoin="round"/>
+      <path class="continent-outline" d="M126 32L170 28L198 22L216 40L248 48L294 50L314 78L334 114L348 140L392 146L376 184L342 208L334 248L322 296L294 344L256 382L224 396L204 384L194 344L184 294L180 250L168 214L154 196L122 192L88 186L66 164L48 138L62 104L88 68Z" fill="none" stroke="#ffb81c" stroke-width="3.5" stroke-linejoin="round"/>
+      <path class="madagascar-outline" d="M362 270L382 278L374 344L350 336L354 292Z" fill="none" stroke="#ffb81c" stroke-width="3" stroke-linejoin="round"/>
       <!-- Kenya highlighted marker -->
-      <a href="#tours" aria-label="Explore tours in Kenya">
+      <a class="kenya-marker" href="#tours" aria-label="Explore tours in Kenya">
         <circle class="kenya-pulse" cx="328" cy="202" r="14" fill="#ffb81c" opacity=".75"/>
         <circle cx="328" cy="202" r="9" fill="#17203a" stroke="#ffb81c" stroke-width="2.5"/>
         <circle cx="328" cy="202" r="3.5" fill="#b81f34"/>
