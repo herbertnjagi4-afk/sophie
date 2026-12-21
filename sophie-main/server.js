@@ -291,14 +291,6 @@ loadPublicSnapshotSync();
 app.use(express.json({ limit: '6mb' }));
 app.use(cookieParser());
 
-app.use((req, res, next) => {
-  const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim().toLowerCase();
-  if (host === 'www.sophieadventure.co.ke') {
-    return res.redirect(308, `https://sophieadventure.co.ke${req.originalUrl}`);
-  }
-  next();
-});
-
 app.use((_req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
