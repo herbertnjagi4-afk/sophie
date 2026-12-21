@@ -177,16 +177,10 @@ input[type=search]:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3
 .chip:active{transform:scale(.97)}
 .chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
-.services-grid{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:24px}
-.service-card{min-height:218px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--service-accent,var(--sun));border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 22px rgba(23,32,58,.04);transition:transform .24s var(--ease),box-shadow .24s var(--ease),border-color .24s var(--ease)}
-.service-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(23,32,58,.1);border-color:color-mix(in srgb,var(--red) 30%,var(--line))}
-.service-icon{width:42px;height:42px;border-radius:10px;background:color-mix(in srgb,var(--service-accent,var(--sun)) 18%,var(--card));color:var(--night);display:grid;place-items:center}
-.service-icon svg{width:22px;height:22px;stroke:currentColor}
-.service-card h3{font-size:1.12rem;line-height:1.25}.service-card p{margin:0;color:var(--muted);font-size:.93rem}
-.service-card a{margin-top:auto;align-self:flex-start;color:var(--red);font-weight:700;text-decoration:none;font-size:.92rem}
-.service-card a:hover{text-decoration:underline}
-@media(max-width:820px){.services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.services-grid{grid-template-columns:1fr}.service-card{min-height:0}}
+.services-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:20px;border-top:1px solid var(--line)}
+.services-grid li{list-style:none;margin:0;padding:15px 0;border-bottom:1px solid var(--line);font-weight:700;color:var(--fg);line-height:1.35;position:relative;padding-left:18px}
+.services-grid li::before{content:"";position:absolute;left:0;top:22px;width:6px;height:6px;border-radius:50%;background:var(--red)}
+@media(max-width:560px){.services-grid{grid-template-columns:1fr;gap:0}.services-grid li{padding-block:13px}.services-grid li::before{top:20px}}
 .tour-empty{margin-top:18px;padding:24px;border:1px dashed var(--line);border-radius:14px;background:var(--card);display:grid;gap:12px;justify-items:start;animation:riseIn .28s var(--ease)}
 .tour-empty p{margin:0;color:var(--muted);max-width:56ch}
 .tour-request-bar{margin-top:20px;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;animation:riseIn .25s var(--ease)}
@@ -471,45 +465,15 @@ a.contact-value:hover,a.contact-value:focus-visible{color:var(--sun);border-colo
 
 <section id="services" class="wrap">
   <h2 class="reveal">Kenya Tour Guide &amp; Travel Experiences</h2>
-  <p class="section-sub reveal">Discover guided tours in Kenya tailored to wildlife, culture, nature, and your preferred pace.</p>
-  <div class="services-grid reveal">
-    <article class="service-card" style="--service-accent:#ffb81c">
-      <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M8 10h.01M12 10h.01M16 10h.01"/></svg></span>
-      <h3>Guided Tours &amp; Sightseeing</h3>
-      <p>Explore Kenya's highlights with an experienced tour guide in Kenya, from Nairobi landmarks to national parks and scenic destinations.</p>
-      <a href="#plan">Plan guided tours in Kenya</a>
-    </article>
-    <article class="service-card" style="--service-accent:#b81f34">
-      <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3c3 3 4 6 4 9s-1 6-4 9c-3-3-4-6-4-9s1-6 4-9ZM3 12h18"/></svg></span>
-      <h3>Cultural &amp; Heritage Tours</h3>
-      <p>Take part in respectful cultural tours in Kenya featuring local communities, heritage sites, traditions, food, music, and crafts.</p>
-      <a href="#plan">Explore cultural experiences</a>
-    </article>
-    <article class="service-card" style="--service-accent:#2d6a4f">
-      <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6-9 4 5 3-4 5 8H3Z"/><circle cx="17" cy="5" r="2"/></svg></span>
-      <h3>Nature &amp; Adventure Experiences</h3>
-      <p>Book adventure tours in Kenya for hiking, lakes, forests, gorges, beaches, scenic drives, and active outdoor experiences.</p>
-      <a href="#tours">Browse adventure tours</a>
-    </article>
-    <article class="service-card" style="--service-accent:#e07a2f">
-      <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18c3-5 5-8 8-8 2 0 3 1 4 3l4 5M8 10l1-3M17 13l2-4M8 18v3M16 18v3"/><circle cx="9" cy="7" r="1.5"/></svg></span>
-      <h3>Wildlife &amp; Safari Experiences</h3>
-      <p>Enjoy wildlife safari experiences in Kenya with flexible game drives and trips to reserves, parks, conservancies, and coast destinations.</p>
-      <a href="#tours">Discover safari experiences</a>
-    </article>
-    <article class="service-card" style="--service-accent:#3b3a78">
-      <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-4 2-6 5-6s5 2 5 6M14 20c0-3 1-5 3-5 2.5 0 4 2 4 5"/></svg></span>
-      <h3>Private &amp; Group Tours</h3>
-      <p>Choose private Kenya travel experiences for families or couples, or arrange coordinated group tours with flexible departures and transport.</p>
-      <a href="#plan">Arrange a private or group tour</a>
-    </article>
-    <article class="service-card" style="--service-accent:#00af87">
-      <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M8 14h3M14 14h3M8 17h3"/></svg></span>
-      <h3>Travel Planning &amp; Itinerary Assistance</h3>
-      <p>Get practical help planning a Kenya trip, including destinations, dates, budgets, routes, accommodation, and custom itineraries.</p>
-      <a href="#plan">Request itinerary planning</a>
-    </article>
-  </div>
+  <p class="section-sub reveal">Professional guided tours and travel experiences across Kenya.</p>
+  <ul class="services-grid reveal">
+    <li>Guided Tours &amp; Sightseeing</li>
+    <li>Cultural &amp; Heritage Tours</li>
+    <li>Nature &amp; Adventure Experiences</li>
+    <li>Wildlife &amp; Safari Experiences</li>
+    <li>Private &amp; Group Tours</li>
+    <li>Travel Planning &amp; Itinerary Assistance</li>
+  </ul>
 </section>
 
 <section id="tours" class="wrap">
