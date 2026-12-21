@@ -55,6 +55,8 @@ const supabase = hasSupabase
     })
   : null;
 
+const isProduction = (process.env.NODE_ENV || '').trim().toLowerCase() === 'production';
+
 const TOKEN_MAX_AGE_MS = 10 * 365 * 24 * 60 * 60 * 1000;
 const ADMIN_COOKIE_NAME = 'sws_admin_session';
 const revokedTokens = new Set();
@@ -943,6 +945,11 @@ app.delete('/api/admin/social/:id', requireAdmin, async (req, res) => {
 
 // Upload gallery photo (to Supabase Storage when configured, else local media map)
 app.post('/api/admin/upload', requireAdmin, async (req, res) => {
+  if (isProduction && !supabase) {
+    return res.status(503).json({
+      error: 'Gallery storage is not configured. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in the hosting environment.',
+    });
+  }
   const { filename, mimeType, dataBase64 } = req.body || {};
   const allowedMimes = {
     'image/jpeg': 'jpg',
@@ -992,6 +999,11 @@ app.post('/api/admin/upload', requireAdmin, async (req, res) => {
 
 // Gallery items CRUD
 app.post('/api/admin/gallery', requireAdmin, async (req, res) => {
+  if (isProduction && !supabase) {
+    return res.status(503).json({
+      error: 'Gallery storage is not configured. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in the hosting environment.',
+    });
+  }
   const b = req.body || {};
   const title = cleanStr(b.title, 120, false);
   const location = cleanStr(b.location, 100, false);
@@ -1027,6 +1039,11 @@ app.post('/api/admin/gallery', requireAdmin, async (req, res) => {
 });
 
 app.put('/api/admin/gallery/:id', requireAdmin, async (req, res) => {
+  if (isProduction && !supabase) {
+    return res.status(503).json({
+      error: 'Gallery storage is not configured. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in the hosting environment.',
+    });
+  }
   const id = req.params.id;
   if (!id || id.length > 80) return res.status(400).json({ error: 'Invalid gallery ID.' });
 
@@ -1066,6 +1083,11 @@ app.put('/api/admin/gallery/:id', requireAdmin, async (req, res) => {
 });
 
 app.delete('/api/admin/gallery/:id', requireAdmin, async (req, res) => {
+  if (isProduction && !supabase) {
+    return res.status(503).json({
+      error: 'Gallery storage is not configured. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in the hosting environment.',
+    });
+  }
   const id = req.params.id;
   if (!id || id.length > 80) return res.status(400).json({ error: 'Invalid gallery ID.' });
 

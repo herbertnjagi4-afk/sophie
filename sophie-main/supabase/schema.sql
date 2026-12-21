@@ -56,6 +56,17 @@ create table if not exists public.gallery_items (
   created_at timestamptz not null default now()
 );
 
+alter table public.gallery_items
+  alter column title set default '',
+  alter column location set default '',
+  alter column caption set default '';
+
+update public.gallery_items
+set title = coalesce(title, '')
+where title is null;
+
+alter table public.gallery_items alter column title set not null;
+
 -- 5. Tours
 create table if not exists public.tours (
   id uuid primary key default gen_random_uuid(),
