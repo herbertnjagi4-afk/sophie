@@ -7,7 +7,7 @@ create extension if not exists pgcrypto;
 create table if not exists public.site_contents (
   id integer primary key default 1 check (id = 1),
   brand_name text not null default 'Sophie Adventure',
-  hero_headline text not null default 'Karibu. See Kenya with Sophie.',
+  hero_headline text not null default 'Tembea Kenya with Sophie Adventure',
   hero_subtitle text not null default '',
   hero_primary_cta text not null default 'Plan my trip',
   hero_secondary_cta text not null default 'Browse tours',

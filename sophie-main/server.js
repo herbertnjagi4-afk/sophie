@@ -63,7 +63,7 @@ const revokedTokens = new Set();
 
 const DEFAULT_CONTENTS = {
   brand_name: 'Sophie Adventure',
-  hero_headline: 'Karibu. See Kenya with Sophie.',
+  hero_headline: 'Tembea Kenya with Sophie Adventure',
   hero_subtitle: '',
   hero_primary_cta: 'Plan my trip',
   hero_secondary_cta: 'Browse tours',
