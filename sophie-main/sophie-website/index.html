@@ -162,7 +162,18 @@ input[type=search]:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3
 .tour p{margin:0;color:var(--muted)}
 .tour small{font-weight:700;color:var(--red)}
 .tour button{margin-top:auto;align-self:flex-start}
-.gallery-grid{margin-top:24px;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.gallery-carousel{position:relative;margin-top:24px}
+.gallery-grid{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:2px 2px 14px}
+.gallery-grid::-webkit-scrollbar{display:none}
+.gallery-grid .gal-card{flex:0 0 calc((100% - 36px)/3);scroll-snap-align:start}
+.gallery-arrow{position:absolute;z-index:3;top:calc(50% - 30px);width:42px;height:42px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);box-shadow:0 8px 20px rgba(23,32,58,.16);font-size:28px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:transform .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease)}
+.gallery-arrow:hover{transform:translateY(-2px);border-color:var(--red);color:var(--red)}
+.gallery-prev{left:-14px}.gallery-next{right:-14px}
+.gallery-dots{display:flex;justify-content:center;gap:7px;min-height:12px}
+.gallery-dot{width:8px;height:8px;border:0;border-radius:999px;padding:0;background:var(--line);cursor:pointer;transition:width .25s var(--ease),background-color .25s var(--ease)}
+.gallery-dot.active{width:24px;background:var(--red)}
+@media(max-width:820px){.gallery-grid .gal-card{flex-basis:calc((100% - 18px)/2)}}
+@media(max-width:560px){.gallery-grid .gal-card{flex-basis:100%}.gallery-prev{left:6px}.gallery-next{right:6px}}
 .gal-card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .24s var(--ease),box-shadow .24s var(--ease),border-color .24s var(--ease);animation:cardIn .45s var(--ease) both;animation-delay:calc(var(--i,0) * 60ms)}
 .gal-card:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--red) 35%,var(--line));box-shadow:0 14px 28px rgba(23,32,58,.1)}
 .gal-media{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,#3b3a78,#b81f34);overflow:hidden;cursor:pointer;border:0;padding:0;width:100%;display:block;text-align:left}
@@ -453,7 +464,12 @@ a.contact-value:hover,a.contact-value:focus-visible{color:var(--sun);border-colo
 <section id="gallery" class="wrap">
 <h2 class="reveal" id="galleryHeading">Moments from the trail</h2>
 <p class="section-sub reveal" id="gallerySubtitle">Recent mornings across Kenya's parks, reserves, and coast.</p>
-<div class="gallery-grid" id="galleryGrid"></div>
+<div class="gallery-carousel" id="galleryCarousel">
+  <button type="button" class="gallery-arrow gallery-prev" id="galleryPrev" aria-label="Previous gallery photos">&#8249;</button>
+  <div class="gallery-grid" id="galleryGrid"></div>
+  <button type="button" class="gallery-arrow gallery-next" id="galleryNext" aria-label="Next gallery photos">&#8250;</button>
+  <div class="gallery-dots" id="galleryDots" aria-label="Gallery pages"></div>
+</div>
 <p class="gal-empty" id="galleryEmpty" hidden>Photos from recent safaris will appear here soon.</p>
 </section>
 
@@ -763,15 +779,19 @@ function populateTourSelect() {
 function renderGallery() {
   const grid = $("galleryGrid");
   const empty = $("galleryEmpty");
+  const carousel = $("galleryCarousel");
   grid.textContent = "";
   if (!GALLERY.length) {
+    carousel.hidden = true;
     empty.hidden = false;
     return;
   }
+  carousel.hidden = false;
   empty.hidden = true;
 
   GALLERY.forEach((item, idx) => {
     const src = safeUrl(item.image_url, true);
+    const displayTitle = item.title || "Gallery photo";
     const card = document.createElement("article");
     card.className = "gal-card";
     card.style.setProperty("--i", String(idx));
@@ -779,17 +799,17 @@ function renderGallery() {
     const mediaBtn = document.createElement("button");
     mediaBtn.type = "button";
     mediaBtn.className = "gal-media";
-    mediaBtn.setAttribute("aria-label", `View ${item.title}`);
+    mediaBtn.setAttribute("aria-label", `View ${displayTitle}`);
 
     const fallback = document.createElement("div");
     fallback.className = "gal-fallback";
-    fallback.textContent = item.title;
+    fallback.textContent = displayTitle;
     fallback.hidden = Boolean(src);
 
     if (src) {
       const img = document.createElement("img");
       img.src = src;
-      img.alt = item.title;
+      img.alt = item.title || "Gallery photo";
       img.loading = "lazy";
       img.referrerPolicy = "no-referrer";
       img.onerror = () => { img.hidden = true; fallback.hidden = false; };
@@ -800,9 +820,10 @@ function renderGallery() {
     mediaBtn.onclick = () => {
       if (!src) return;
       $("lbImg").src = src;
-      $("lbImg").alt = item.title;
-      $("lbTitle").textContent = item.location ? `${item.title} · ${item.location}` : item.title;
+      $("lbImg").alt = item.title || "Gallery photo";
+      $("lbTitle").textContent = item.location ? `${item.title || displayTitle} · ${item.location}` : (item.title || "");
       $("lbCaption").textContent = item.caption || "";
+      $("lbCaption").hidden = !item.caption;
       $("lightbox").hidden = false;
       $("lbClose").focus();
     };
@@ -815,18 +836,58 @@ function renderGallery() {
       meta.textContent = item.location;
       body.appendChild(meta);
     }
-    const h3 = document.createElement("h3");
-    h3.textContent = item.title;
-    body.appendChild(h3);
+    if (item.title) {
+      const h3 = document.createElement("h3");
+      h3.textContent = item.title;
+      body.appendChild(h3);
+    }
     if (item.caption) {
       const p = document.createElement("p");
       p.textContent = item.caption;
       body.appendChild(p);
     }
 
-    card.append(mediaBtn, body);
+    card.append(mediaBtn);
+    if (body.childElementCount) card.appendChild(body);
     grid.appendChild(card);
   });
+
+  const prev = $("galleryPrev");
+  const next = $("galleryNext");
+  const dots = $("galleryDots");
+  const getStep = () => {
+    const card = grid.querySelector(".gal-card");
+    if (!card) return grid.clientWidth;
+    const gap = parseFloat(getComputedStyle(grid).gap) || 0;
+    return card.getBoundingClientRect().width + gap;
+  };
+  const updateDots = () => {
+    const maxScroll = Math.max(0, grid.scrollWidth - grid.clientWidth);
+    if (maxScroll < 2) {
+      dots.textContent = "";
+      prev.hidden = true;
+      next.hidden = true;
+      return;
+    }
+    prev.hidden = false;
+    next.hidden = false;
+    const step = getStep();
+    const pageCount = Math.ceil(maxScroll / step) + 1;
+    const active = Math.min(pageCount - 1, Math.round(grid.scrollLeft / step));
+    dots.textContent = "";
+    for (let i = 0; i < pageCount; i++) {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = `gallery-dot${i === active ? " active" : ""}`;
+      dot.setAttribute("aria-label", `Go to gallery page ${i + 1}`);
+      dot.onclick = () => grid.scrollTo({ left: i * step, behavior: "smooth" });
+      dots.appendChild(dot);
+    }
+  };
+  prev.onclick = () => grid.scrollBy({ left: -getStep(), behavior: "smooth" });
+  next.onclick = () => grid.scrollBy({ left: getStep(), behavior: "smooth" });
+  grid.onscroll = updateDots;
+  requestAnimationFrame(updateDots);
 }
 
 function socialBrandClass(platform) {

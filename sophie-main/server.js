@@ -993,7 +993,7 @@ app.post('/api/admin/upload', requireAdmin, async (req, res) => {
 // Gallery items CRUD
 app.post('/api/admin/gallery', requireAdmin, async (req, res) => {
   const b = req.body || {};
-  const title = cleanStr(b.title, 120, true);
+  const title = cleanStr(b.title, 120, false);
   const location = cleanStr(b.location, 100, false);
   const caption = cleanStr(b.caption, 400, false);
   const image_url = validateUrl(b.image_url, true);
@@ -1031,7 +1031,7 @@ app.put('/api/admin/gallery/:id', requireAdmin, async (req, res) => {
   if (!id || id.length > 80) return res.status(400).json({ error: 'Invalid gallery ID.' });
 
   const b = req.body || {};
-  const title = cleanStr(b.title, 120, true);
+  const title = cleanStr(b.title, 120, false);
   const location = cleanStr(b.location, 100, false);
   const caption = cleanStr(b.caption, 400, false);
   const image_url = validateUrl(b.image_url, true);

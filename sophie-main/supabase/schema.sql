@@ -48,7 +48,7 @@ create table if not exists public.social_links (
 -- 4. Safari Gallery Items
 create table if not exists public.gallery_items (
   id uuid primary key default gen_random_uuid(),
-  title text not null,
+  title text not null default '',
   location text not null default '',
   caption text not null default '',
   image_url text not null,
