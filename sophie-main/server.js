@@ -2094,8 +2094,18 @@ app.post('/api/admin/facebook/publish', requireAdmin, async (req, res) => {
 
     const fbData = await fbResp.json().catch(() => ({}));
     if (!fbResp.ok || fbData.error) {
+      const fbError = fbData?.error;
+      const deprecatedPermission =
+        fbError?.code === 200 ||
+        /publish_actions|pages_manage_posts/i.test(String(fbError?.message || ''));
+      if (deprecatedPermission) {
+        return res.status(403).json({
+          error:
+            'Facebook rejected Page publishing. publish_actions is deprecated and no longer usable. Reconnect the Page with pages_manage_posts, complete Meta App Review for pages_manage_posts, switch the Meta App to Live mode, and reconnect this Facebook Page.',
+        });
+      }
       return res.status(400).json({
-        error: fbData?.error?.message || 'Facebook rejected the post. Verify Page permissions and token.',
+        error: fbError?.message || 'Facebook rejected the post. Verify the Page token and its publishing permission.',
       });
     }
 
