@@ -30,50 +30,72 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "TravelAgency",
-  "name": "Sophie Adventure",
-  "url": "https://sophieadventure.co.ke/",
-  "logo": "https://sophieadventure.co.ke/favicon.svg",
-  "image": "https://sophieadventure.co.ke/favicon.svg",
-  "description": "Kenya safari and custom tour operator offering Maasai Mara wildlife safaris, Amboseli elephant tours, Diani beach holidays, cultural heritage tours, and direct travel planning with guide Sophie.",
-  "email": "sophie.nganga22@gmail.com",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Hell's Gate National Park",
-    "addressLocality": "Naivasha",
-    "addressRegion": "Nakuru",
-    "addressCountry": "KE"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": "-0.9167",
-    "longitude": "36.3500"
-  },
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": [
-      "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
-    ],
-    "opens": "07:00",
-    "closes": "20:00"
-  },
-  "priceRange": "$$",
-  "areaServed": {
-    "@type": "Country",
-    "name": "Kenya"
-  },
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Kenya Safari and Tour Services",
-    "itemListElement": [
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Maasai Mara Wildlife Safaris"}},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Amboseli National Park Tours"}},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Diani Beach & Coast Excursions"}},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Cultural and Heritage Tours"}},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Private and Group Adventure Tours"}},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Direct Itinerary Planning with Guide Sophie"}}
-    ]
-  }
+  "@graph": [
+    {
+      "@type": "TravelAgency",
+      "@id": "https://sophieadventure.co.ke/#travelagency",
+      "name": "Sophie Adventure",
+      "url": "https://sophieadventure.co.ke/",
+      "logo": "https://sophieadventure.co.ke/favicon.svg",
+      "image": "https://sophieadventure.co.ke/favicon.svg",
+      "description": "Kenya safari and custom tour operator offering Maasai Mara wildlife safaris, Amboseli elephant tours, Diani beach holidays, cultural heritage tours, and direct travel planning with guide Sophie.",
+      "email": "sophie.nganga22@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Hell's Gate National Park",
+        "addressLocality": "Naivasha",
+        "addressRegion": "Nakuru",
+        "addressCountry": "KE"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": "-0.9167",
+        "longitude": "36.3500"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
+        ],
+        "opens": "07:00",
+        "closes": "20:00"
+      },
+      "priceRange": "$$",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Kenya"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Kenya Safari and Tour Services",
+        "itemListElement": [
+          {"@type":"Offer","itemOffered":{"@type":"Service","name":"Maasai Mara Wildlife Safaris"}},
+          {"@type":"Offer","itemOffered":{"@type":"Service","name":"Amboseli National Park Tours"}},
+          {"@type":"Offer","itemOffered":{"@type":"Service","name":"Diani Beach & Coast Excursions"}},
+          {"@type":"Offer","itemOffered":{"@type":"Service","name":"Cultural and Heritage Tours"}},
+          {"@type":"Offer","itemOffered":{"@type":"Service","name":"Private and Group Adventure Tours"}},
+          {"@type":"Offer","itemOffered":{"@type":"Service","name":"Direct Itinerary Planning with Guide Sophie"}}
+        ]
+      }
+    },
+    {
+      "@type": "TouristTrip",
+      "name": "Maasai Mara & Amboseli Kenya Wildlife Safari",
+      "description": "Guided multi-day wildlife and savannah safari experience across Maasai Mara National Reserve and Amboseli National Park co-led by Sophie Adventure.",
+      "touristType": ["Wildlife Enthusiasts", "Adventure Travelers", "Photographers", "Families"],
+      "provider": {
+        "@id": "https://sophieadventure.co.ke/#travelagency"
+      },
+      "itinerary": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {"@type": "Trip", "name": "Maasai Mara National Reserve Game Drives"},
+          {"@type": "Trip", "name": "Amboseli National Park Kilimanjaro Views"},
+          {"@type": "Trip", "name": "Naivasha and Hell's Gate Exploration"}
+        ]
+      }
+    }
+  ]
 }
 </script>
 <style>
