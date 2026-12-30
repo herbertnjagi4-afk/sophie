@@ -1,7 +1,15 @@
+# Sophie Adventure - Kenya Safaris & Tours Crawler Policy
 User-agent: *
 Allow: /
-
 Disallow: /admin
 Disallow: /api/
 
-Sitemap: /sitemap.xml
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+Sitemap: https://sophieadventure.co.ke/sitemap.xml

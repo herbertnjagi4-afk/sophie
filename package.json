@@ -1,9 +1,18 @@
 {
   "name": "sophie",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "npm --prefix sophie-main run dev",
-    "start": "npm --prefix sophie-main run start",
-    "build": "npm --prefix sophie-main run build"
+    "dev": "node sophie-main/server.js",
+    "start": "node sophie-main/server.js",
+    "build": "node --check sophie-main/server.js",
+    "lint": "node --check sophie-main/server.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^18.0.10",
+    "express": "^4.21.2",
+    "pdfkit": "^0.17.2"
   }
 }

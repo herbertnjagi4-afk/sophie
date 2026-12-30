@@ -15,7 +15,7 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 app.set('trust proxy', 1);
-const PORT = Number(process.env.PORT) || 3000;
+const PORT = 3000;
 const staticDir = path.join(__dirname, 'sophie-website');
 const assetsImagesDir = path.join(__dirname, 'src', 'assets', 'images');
 const publicSnapshotPath = path.join(staticDir, 'site-data.json');
@@ -318,22 +318,60 @@ app.use('/api/admin', (req, res, next) => {
 
 app.get('/sitemap.xml', (_req, res) => {
   const baseUrl = 'https://sophieadventure.co.ke';
-  const loc = `${baseUrl}/`;
-  const escapedLoc = loc
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&apos;');
+  const urls = [
+    { loc: `${baseUrl}/`, changefreq: 'daily', priority: '1.0' },
+    { loc: `${baseUrl}/#tours`, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${baseUrl}/#gallery`, changefreq: 'weekly', priority: '0.8' },
+    { loc: `${baseUrl}/#plan`, changefreq: 'monthly', priority: '0.8' },
+    { loc: `${baseUrl}/#contact`, changefreq: 'monthly', priority: '0.7' },
+  ];
+
+  const tours = memoryStore.tours || [];
+  tours.forEach(t => {
+    urls.push({
+      loc: `${baseUrl}/#tour-${t.id}`,
+      changefreq: 'weekly',
+      priority: '0.85',
+    });
+  });
+
+  const posts = memoryStore.trendPosts || [];
+  posts.forEach(p => {
+    if (p.is_published !== false) {
+      urls.push({
+        loc: `${baseUrl}/#post-${p.id}`,
+        changefreq: 'weekly',
+        priority: '0.75',
+      });
+    }
+  });
+
+  const xmlUrls = urls.map(u => `  <url>\n    <loc>${u.loc.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;')}</loc>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`).join('\n');
+
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=3600');
-  res.send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${escapedLoc}</loc>\n  </url>\n</urlset>\n`);
+  res.send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${xmlUrls}\n</urlset>\n`);
 });
 
 app.get('/robots.txt', (_req, res) => {
   res.setHeader('Content-Type', 'text/plain; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=3600');
-  res.send(`User-agent: *\nAllow: /\n\nDisallow: /admin\nDisallow: /api/\n\nSitemap: https://sophieadventure.co.ke/sitemap.xml\n`);
+  res.send(`# Sophie Adventure - Kenya Safaris & Tours Crawler Policy
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+Sitemap: https://sophieadventure.co.ke/sitemap.xml
+`);
 });
 
 app.use('/assets/images', express.static(assetsImagesDir));
