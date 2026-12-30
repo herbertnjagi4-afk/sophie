@@ -320,31 +320,7 @@ app.get('/sitemap.xml', (_req, res) => {
   const baseUrl = 'https://sophieadventure.co.ke';
   const urls = [
     { loc: `${baseUrl}/`, changefreq: 'daily', priority: '1.0' },
-    { loc: `${baseUrl}/#tours`, changefreq: 'weekly', priority: '0.9' },
-    { loc: `${baseUrl}/#gallery`, changefreq: 'weekly', priority: '0.8' },
-    { loc: `${baseUrl}/#plan`, changefreq: 'monthly', priority: '0.8' },
-    { loc: `${baseUrl}/#contact`, changefreq: 'monthly', priority: '0.7' },
   ];
-
-  const tours = memoryStore.tours || [];
-  tours.forEach(t => {
-    urls.push({
-      loc: `${baseUrl}/#tour-${t.id}`,
-      changefreq: 'weekly',
-      priority: '0.85',
-    });
-  });
-
-  const posts = memoryStore.trendPosts || [];
-  posts.forEach(p => {
-    if (p.is_published !== false) {
-      urls.push({
-        loc: `${baseUrl}/#post-${p.id}`,
-        changefreq: 'weekly',
-        priority: '0.75',
-      });
-    }
-  });
 
   const xmlUrls = urls.map(u => `  <url>\n    <loc>${u.loc.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;')}</loc>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`).join('\n');
 
